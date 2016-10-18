@@ -19,4 +19,4 @@ Currently we follow **Review Then Commit (RTC)** philosophy.
 Report Portal has dedicated team of server side and front-end developers, along with QA, BA and UI/UX teams.
 Our team members will review merge requests, comment and accept in order to follow best practices and improve quality.
 
-With collected respect, top contributors will be granted as 'gate keepers', to be able to make commits without review. And review commits of other contributors.
+With collected respect, top contributors will be granted as **gate keepers**, to be able to make commits without review. And review commits of other contributors.
