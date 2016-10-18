@@ -1,5 +1,3 @@
-# Custom Deployment and Production Recommended Set 
-
 - [Production readiness](https://github.com/reportportal/reportportal/blob/master/installation.md#production-readiness)
 - [System requirements](https://github.com/reportportal/reportportal/blob/master/installation.md#system-requirements)
 - [Linux server  tuning](https://github.com/reportportal/reportportal/blob/master/installation.md#linux-server-tuning)
