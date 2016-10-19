@@ -8,7 +8,7 @@ Once new application is created, you will have client ID and client secret.
 <img src="/reportportal/reportportal/raw/master/public/rp_github_client_id.png" width="450x">
 
 
-This two values should be provided to authorization service of ReportPortal. The best option to do that is to use environment variables. Thus, docker-compose block for authorization service will like that:
+This two values should be provided to authorization service of ReportPortal. The best option to do that is to use environment variables. Thus, docker-compose block for authorization service will look like that:
 
 ```yaml
 uat:
