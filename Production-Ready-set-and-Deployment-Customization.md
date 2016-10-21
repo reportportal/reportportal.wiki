@@ -27,11 +27,33 @@ If you want to create your own customized setup take a look at our [other instal
 The ReportPortal server application has the following prerequisites:
 
 - Some modern Linux distribution (Debian Linux, Ubuntu Linux, or CentOS recommended)
+- [Docker](http://docs-stage.docker.com/engine/installation/) 
 - [MongoDB 3.0.+ or later](https://docs.mongodb.com/manual/administration/install-community/) (latest stable version is recommended)
 
 ### System requirements
 
-//TODO
+#### Small Team or Demo set 
+Here only 1 VM can be used. Both application and database deployed at VM.
+
+ | Minimal | Recommended
+--- | ------ | ---
+vCPU | 1    | 2
+RAM  | 2Gb   | 8Gb
+*Storage  | 5GB+   | 40Gb+
+
+> Storage volume in a straight line depends on the number of logs and binary objects you log in. For example, screenshots take most of this volume
+
+#### Production
+Here you should use 2 VMs: first for application, second for database
+
+ | Application VM | Database VM
+---- | ------ | ----
+vCPU | 4    | 4
+RAM  | 16Gb   | 16Gb
+*Storage  | 10GB+   | 100Gb+ 
+
+> This set successfully serves 100 projects 100 active users
+> Storage volume in a straight line depends on the number of logs and binary objects you log in. For example, screenshots take most of this volume
 
 ### Linux server tuning
 >mostly related to server with MongoDB
