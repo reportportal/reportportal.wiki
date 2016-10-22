@@ -1,6 +1,8 @@
 - [Production readiness](https://github.com/reportportal/reportportal/blob/master/installation.md#production-readiness)
+- [Production set](https://github.com/reportportal/reportportal/wiki/Production-Ready-set-and-Deployment-Customization#production-set)
 - [System requirements](https://github.com/reportportal/reportportal/blob/master/installation.md#system-requirements)
 - [Linux server  tuning](https://github.com/reportportal/reportportal/blob/master/installation.md#linux-server-tuning)
+
 
 ### Production readiness
 
@@ -15,7 +17,7 @@ You can use the Report Portal appliances (Docker) for small production setups bu
 
 If you want to create your own customized setup take a look at our [other installation methods]().
 
-### Production set
+### Production set configuration
 
 //TODO
 * description
@@ -39,20 +41,25 @@ Here only 1 VM can be used. Both application and database deployed at VM.
 --- | ------ | ---
 vCPU | 1    | 2
 RAM  | 2Gb   | 8Gb
+AWS shape mapping | m1.small| m1.large
 *Storage  | 5GB+   | 40Gb+
 
 > Storage volume in a straight line depends on the number of logs and binary objects you log in. For example, screenshots take most of this volume
 
 #### Production
-Here you should use 2 VMs: first for application, second for database
+Here you should use 2 VMs: first for application, second for database.
+
+Rather than storing documents on-disk, MongoDB retains them in-memory for more predictable data latencies. And released memory by application containers will be fully used by Mongo engine. 
 
  | Application VM | Database VM
 ---- | ------ | ----
-vCPU | 4    | 4
+virtual CPU | 8    | 8
 RAM  | 16Gb   | 16Gb
+AWS shape mapping | m1.xlarge | m1.xlarge
 *Storage  | 10GB+   | 100Gb+ 
 
 > This set successfully serves 100 projects 100 active users
+
 > Storage volume in a straight line depends on the number of logs and binary objects you log in. For example, screenshots take most of this volume
 
 ### Linux server tuning
