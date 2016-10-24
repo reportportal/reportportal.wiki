@@ -13,6 +13,9 @@ There are many different ways to contribute to Report Portal's development, just
 
 Big features are also welcome but if you want to see your contributions included in Report Portal codebase we strongly recommend you start by initiating a chat though our Team.
 
+__________
+
+### Review Then Commit
 Currently we follow **Review Then Commit (RTC)** philosophy.
 > Review Then Commit (RTC) is more restrictive and demands a mandatory review of all changes before they are committed to the GitHub. The advocates of this model suggest this drill improves the quality of new contributions.
 
