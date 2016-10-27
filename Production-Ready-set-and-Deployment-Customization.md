@@ -39,8 +39,8 @@ Here only 1 VM can be used. Both application and database deployed at VM.
 
  | Minimal | Recommended
 --- | ------ | ---
-vCPU | 1    | 2
-RAM  | 2Gb   | 8Gb
+vCPU | 2    | 2
+RAM  | 4Gb   | 8Gb
 AWS shape mapping | m1.small| m1.large
 *Storage  | 5GB+   | 40Gb+
 
