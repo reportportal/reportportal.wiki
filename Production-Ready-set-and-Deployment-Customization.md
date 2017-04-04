@@ -37,13 +37,12 @@ The ReportPortal server application has the following prerequisites:
 #### Small Team or Demo set 
 Here only 1 VM can be used. Both application and database deployed at VM.
 
- | Minimal | Recommended
---- | ------ | ---
+  / | Minimal | Recommended
+--- | --- | ---
 vCPU | 2    | 2
 RAM  | 4Gb   | 8Gb
 AWS shape mapping | m1.small| m1.large
 *Storage  | 5GB+   | 40Gb+
-
 > Storage volume in a straight line depends on the number of logs and binary objects you log in. For example, screenshots take most of this volume
 
 #### Production
@@ -51,7 +50,7 @@ Here you should use 2 VMs: first for application, second for database.
 
 Rather than storing documents on-disk, MongoDB retains them in-memory for more predictable data latencies. And released memory by application containers will be fully used by Mongo engine. 
 
- | Application VM | Database VM
+/ | Application VM | Database VM
 ---- | ------ | ----
 virtual CPU | 8    | 8
 RAM  | 16Gb   | 16Gb
