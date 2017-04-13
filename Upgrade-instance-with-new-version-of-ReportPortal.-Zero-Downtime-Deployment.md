@@ -1,1 +1,0 @@
-## How to upgrade deployed instance of ReportPortal with newest version. Zero-Downtime Deployment
