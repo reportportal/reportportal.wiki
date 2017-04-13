@@ -1,0 +1,40 @@
+**Major releases:**
+
+1. Backup your data: copy directory mounted to reportportal-data volume (or mongodb data directory in case of some custom location). To find actual path of volume, execute:
+```bash
+docker volume inspect reportportal_reportportal-data | grep "Mountpoint"
+```
+2. Stop and remove existing containers 
+```bash
+docker-compose -p reportportal rm -f
+```
+3. Download the latest version of docker-compose file. 
+```bash
+wget https://github.com/reportportal/reportportal/releases/download/{VERSION}/docker-compose.yml
+```
+4. Start new containers
+```bash
+docker-compose -p reportportal up -d
+```
+to re-create/update all containers. During bootstrap, API service updates database to the latest version automatically.
+
+
+**Minor releases:**
+
+It's allowed to use zero-downtime update scheme if no db changes are required.
+Usually, such approach applicable for minor releases. 
+
+For example, we need to update ui service only. Set of steps would be the following:
+
+1. Update docker compose with the latest version
+2. ```docker-compose scale ui=2``` to create one more instance with latest version, which will be named as 'reportportal_ui_2' ({projectname_containername_number })
+Wait until netstat shows there are active connections to the just created instance.
+```bash
+docker exec reportportal_ui_1 netstat
+```
+2. Remove old container named reportportal_ui_1
+```bash
+docker rm -f reportportal_ui_1
+```
+3. (Optional) You can also rename reportportal_ui_2 to reportportal_ui_1 to make everything clean and tidy 
+
