@@ -1,12 +1,15 @@
 ### Major releases:
-
+1. Recognize docker's project name of ReportPortal:
+```bash
+export RP_DOCKER_PROJECT=$(docker volume ls | grep reportportal-data | awk '{print $2}' | sed 's/\(.*\)_reportportal-data/\1/')
+```
 1. Backup your data: copy directory mounted to reportportal-data volume (or mongodb data directory in case of some custom location). To find actual path of volume, execute:
 ```bash
-docker volume inspect $(docker volume ls | grep reportportal-data | awk '{print $2}') | grep "Mountpoint"
+docker volume inspect "${RP_DOCKER_PROJECT}_reportportal-data" | grep "Mountpoint"
 ```
 2. Stop and remove existing containers 
 ```bash
-docker-compose -p reportportal rm -f
+docker-compose -p "${RP_DOCKER_PROJECT}" rm -f
 ```
 3. Download the latest version of docker-compose file. 
 ```bash
@@ -14,7 +17,7 @@ wget https://github.com/reportportal/reportportal/releases/download/{VERSION}/do
 ```
 4. Start new containers
 ```bash
-docker-compose -p reportportal up -d
+docker-compose -p "${RP_DOCKER_PROJECT}" up -d
 ```
 to re-create/update all containers. During bootstrap, API service updates database to the latest version automatically.
 
