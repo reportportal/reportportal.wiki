@@ -1,4 +1,4 @@
-0. Recognize docker's project name of ReportPortal:
+Recognize docker's project name of ReportPortal:
 ```bash
 export RP_DOCKER_PROJECT=$(docker volume ls | grep reportportal-data | awk '{print $2}' | sed 's/\(.*\)_reportportal-data/\1/')
 ```
@@ -35,11 +35,11 @@ For example, we need to update ui service only. Set of steps would be the follow
 2. ```docker-compose scale ui=2``` to create one more instance with latest version, which will be named as 'reportportal_ui_2' ({projectname_containername_number })
 Wait until netstat shows there are active connections to the just created instance.
 ```bash
-docker exec reportportal_ui_1 netstat
+docker exec "${RP_DOCKER_PROJECT}_ui_1" netstat
 ```
-2. Remove old container named reportportal_ui_1
+2. Remove old container named "${RP_DOCKER_PROJECT}_ui_1"
 ```bash
 docker rm -f reportportal_ui_1
 ```
-3. (Optional) You can also rename reportportal_ui_2 to reportportal_ui_1 to make everything clean and tidy 
+3. (Optional) You can also rename "${RP_DOCKER_PROJECT}_ui_2" to "${RP_DOCKER_PROJECT}_ui_1" to make everything clean and tidy 
 
