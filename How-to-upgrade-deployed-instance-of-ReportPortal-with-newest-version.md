@@ -2,7 +2,7 @@
 
 1. Backup your data: copy directory mounted to reportportal-data volume (or mongodb data directory in case of some custom location). To find actual path of volume, execute:
 ```bash
-docker volume inspect reportportal_reportportal-data | grep "Mountpoint"
+docker volume inspect $(docker volume ls | grep reportportal-data | awk '{print $2}') | grep "Mountpoint"
 ```
 2. Stop and remove existing containers 
 ```bash
