@@ -39,7 +39,7 @@ docker exec "${RP_DOCKER_PROJECT}_ui_1" netstat
 ```
 2. Remove old container named "${RP_DOCKER_PROJECT}_ui_1"
 ```bash
-docker rm -f reportportal_ui_1
+docker rm -f "${RP_DOCKER_PROJECT}_ui_1"
 ```
 3. (Optional) You can also rename "${RP_DOCKER_PROJECT}_ui_2" to "${RP_DOCKER_PROJECT}_ui_1" to make everything clean and tidy 
 
