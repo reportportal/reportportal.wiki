@@ -1,8 +1,10 @@
-### Major releases:
-1. Recognize docker's project name of ReportPortal:
+0. Recognize docker's project name of ReportPortal:
 ```bash
 export RP_DOCKER_PROJECT=$(docker volume ls | grep reportportal-data | awk '{print $2}' | sed 's/\(.*\)_reportportal-data/\1/')
 ```
+
+
+### Major releases:
 1. Backup your data: copy directory mounted to reportportal-data volume (or mongodb data directory in case of some custom location). To find actual path of volume, execute:
 ```bash
 docker volume inspect "${RP_DOCKER_PROJECT}_reportportal-data" | grep "Mountpoint"
