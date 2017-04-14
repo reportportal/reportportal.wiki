@@ -1,4 +1,4 @@
-**Major releases:**
+### Major releases:
 
 1. Backup your data: copy directory mounted to reportportal-data volume (or mongodb data directory in case of some custom location). To find actual path of volume, execute:
 ```bash
@@ -19,7 +19,7 @@ docker-compose -p reportportal up -d
 to re-create/update all containers. During bootstrap, API service updates database to the latest version automatically.
 
 
-**Minor releases:**
+### Minor releases:
 
 It's allowed to use zero-downtime update scheme if no db changes are required.
 Usually, such approach applicable for minor releases. 
