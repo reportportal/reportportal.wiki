@@ -4,7 +4,7 @@ export RP_DOCKER_PROJECT=$(docker volume ls | grep reportportal-data | awk '{pri
 ```
 Docker's project name is basically the **prefix** of your containers. To figure out it manually, you can execute
 ```bash
-docker ps --format="table {{.Names}}\t"
+docker ps --format="table {{.Names}}"
 ```
 For example, for the following output project name would be **'reportportal'**
 ```
