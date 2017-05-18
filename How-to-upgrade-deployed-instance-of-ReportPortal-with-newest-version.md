@@ -1,4 +1,4 @@
-Recognize docker's project name of ReportPortal:
+Recognize docker's project name of ReportPortal, by exporting it into variable `RP_DOCKER_PROJECT`:
 ```bash
 export RP_DOCKER_PROJECT=$(docker volume ls | grep reportportal-data | awk '{print $2}' | sed 's/\(.*\)_reportportal-data/\1/')
 ```
