@@ -27,7 +27,7 @@ echo ${RP_DOCKER_PROJECT}
 This should output single name of project.
 
 If you have few names in it, you should clean unused projects. Mostly it happens if you try to start RP with different compose files.
-You can clean it with `docker system rude` command. **BUT it will remove all unused images**, so keep aware of it if you have other docker projects running. 
+You can clean it with `docker system prune` command. **BUT it will remove all unused images**, so keep aware of it if you have other docker projects running. 
 
 
 ### Major releases:
