@@ -31,7 +31,9 @@ You can clean it with `docker system prune` command. **BUT it will remove all un
 
 
 ### Major releases:
-1. Backup your data: copy directory mounted to reportportal-data volume (or mongodb data directory in case of some custom location). To find actual path of volume, execute:
+1. Backup your data: copy directory mounted to reportportal-data volume (or mongodb data directory in case of some custom location). It will help you to get everything back, in case of update went wrong.
+
+To find actual path of volume, execute:
 ```bash
 docker volume inspect "${RP_DOCKER_PROJECT}_reportportal-data" | grep "Mountpoint"
 ```
