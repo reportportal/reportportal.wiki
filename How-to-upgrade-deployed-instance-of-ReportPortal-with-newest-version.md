@@ -20,6 +20,14 @@ reportportal_jira_1
 reportportal_rally_1
 ```
 
+Check the name in variable by executing:
+```bash
+echo ${RP_DOCKER_PROJECT}
+```
+This should output single name of project.
+
+If you have few names in it, you should clean unused projects. Mostly it happens if you try to start RP with different compose files.
+You can clean it with `docker system rude` command. **BUT it will remove all unused images**, so keep aware of it if you have other docker projects running. 
 
 
 ### Major releases:
@@ -60,4 +68,3 @@ docker exec "${RP_DOCKER_PROJECT}_ui_1" netstat
 docker rm -f "${RP_DOCKER_PROJECT}_ui_1"
 ```
 3. (Optional) You can also rename "${RP_DOCKER_PROJECT}_ui_2" to "${RP_DOCKER_PROJECT}_ui_1" to make everything clean and tidy 
-
