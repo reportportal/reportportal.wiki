@@ -37,9 +37,14 @@ To find actual path of volume, execute:
 ```bash
 docker volume inspect "${RP_DOCKER_PROJECT}_reportportal-data" | grep "Mountpoint"
 ```
-2. Stop and remove existing containers 
+2. Open folder, where your store `docker-compose.yml`. Stop and remove existing containers by
 ```bash
 docker-compose -p "${RP_DOCKER_PROJECT}" rm -f
+```
+if you miss/delete `docker-compose.yml`, then you can stop and delete it with:
+```bash
+docker stop $(docker ps -a -q)
+docker rm $(docker ps -a -q)
 ```
 3. Download the latest version of docker-compose file. 
 ```bash
