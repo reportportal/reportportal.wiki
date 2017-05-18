@@ -2,6 +2,24 @@ Recognize docker's project name of ReportPortal:
 ```bash
 export RP_DOCKER_PROJECT=$(docker volume ls | grep reportportal-data | awk '{print $2}' | sed 's/\(.*\)_reportportal-data/\1/')
 ```
+Docker's project name is basically the **prefix** of your containers. To figure out it manually, you can execute
+```bash
+docker ps --format="table {{.Names}}\t"
+```
+For example, for the following output project name would be **'reportportal'**
+```
+NAMES
+reportportal_ui_1
+reportportal_api_1
+reportportal_mongodb_1
+reportportal_redis_1
+reportportal_registry_1
+reportportal_gateway_1
+reportportal_uat_1
+reportportal_jira_1
+reportportal_rally_1
+```
+
 
 
 ### Major releases:
