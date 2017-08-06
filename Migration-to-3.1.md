@@ -16,7 +16,7 @@ volumes:
 ```
 Such construction asks docker to create new volume for ReportPortal, but does not explicitly mount it to the filesystem. Because of that, clients does not have control over files being created by ReportPortal. In this release, we suggest to start using explicit mappings to filesystem. If you map volumes explicitly and do not use auto-generated 'reportportal-data' volume, feel free to just create backup and skip the rest of this session. 
 
-1. Create backup of database. 
+**1. Create backup of database.**
 ```sh
 mongodump --db reportportal --username {username} --password {password} --out ./rp_dump/ >> ./backup.log
 ```
@@ -25,8 +25,48 @@ If you have no mongodump command installed, you can create temporary container t
 docker run --rm -v $(pwd):/backup  --network reportportal_default mongo bash -c ' mongodump --db reportportal --host mongodb  --out /backup/rp_dump/'
 ```
 Please, pay attention that in the example above the following assumptions were made:
-1. Your docker-compose project's name is 'reportportal'. This is why network has name 'reportportal_default'. In general case docker project name is name of the directory where compose file is located. 
-2. Your database name is 'reportportal'
-3. Authentication on database is disabled. Otherwise, provide username and password.
+* Your docker-compose project's name is 'reportportal'. This is why network has name 'reportportal_default'. In general case docker project name is name of the directory where compose file is located. 
+* Your database name is 'reportportal'
+* Authentication on database is disabled. Otherwise, provide username and password.
 
-2. 
+**2. Stop ReportPortal**
+```sh
+docker-compose -p reportportal stop
+```
+**3. Create directory for your data files **
+Let's place files in current directory. 
+```sh
+mkdir create data
+```
+**4. Copy Mongo Database files in order to migrate volume **
+```sh
+docker cp reportportal_mongodb_1:/data/db ./data/db
+```
+
+Now, you all set! Let's proceed with containers upgrade. 
+
+### **Containers upgrade.**
+
+**1. Remove old containers**
+```sh
+docker-compose -p reportportal rm
+```
+
+**2. Remove old volume**
+```sh
+docker volume rm reportportal_reportportal-data
+```
+
+**3. Rename old docker-compose file**
+```sh
+mv docker-compose.yml docker-compose.yml.old
+```
+
+**4. Download latest docker-compose file**
+```sh
+wget https://raw.githubusercontent.com/reportportal/reportportal/3.1-prepare/docker-compose.yml
+```
+**5. Start new version of ReportPortal**
+```sh
+wget https://raw.githubusercontent.com/reportportal/reportportal/3.1-prepare/docker-compose.yml
+```
