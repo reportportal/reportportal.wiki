@@ -46,7 +46,7 @@ docker cp reportportal_mongodb_1:/data/db ./data/db
 Now, you all set! Let's proceed with containers upgrade. 
 
 ### **Containers upgrade.**
-**Attention. New version of docker-compose file configures containers to store persistent data in current directory (directory docker-compose is being executed from). Please, make sure you have read and understood previous section.**
+**Attention. New version of docker-compose file configures containers to store persistent data in current directory (directory docker-compose command is being executed from). Please, make sure you have read and understood previous section.**
 
 1. Remove old containers
 ```sh
