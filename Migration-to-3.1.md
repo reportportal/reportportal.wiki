@@ -2,9 +2,9 @@
 
 **Notable changes:**
 
-* Registry's image is replaced. Netflix's Eureka has been replaced with Consul. 
+* Registry's image is replaced. Netflix's Eureka is gone in favor of Consul. 
 * Gateway's image is replaced. Instead reportportal/service-gateway which was based on Netflix Zuul we use fabiolb/fabio - golang-based reverse proxy/load balancer
-* service-index - new service is introduced. Previous gateway was basically springboot-based application, it has some logic e.g. handling 404 error, health check aggregation, etc. Since we have migrated to another load balancer, this logic was re-implemented in golang and released as 'service-index' service
+* service-index - new service is introduced. Previous gateway was not only proxy/loadbalancer, basically it was springboot-based application and had some business logic e.g. handling 404 errors, health check aggregation, etc. Since we have migrated to another load balancer, this logic was re-implemented with GO and released as 'service-index' service
 
 ## **Upgrade procedure.**
 ### **Data volumes upgrade.**
@@ -46,6 +46,7 @@ docker cp reportportal_mongodb_1:/data/db ./data/db
 Now, you all set! Let's proceed with containers upgrade. 
 
 ### **Containers upgrade.**
+**Attention. New version of docker-compose file configures containers to store persistent data. Please, make sure you have read and understood previous section.**
 
 **1. Remove old containers**
 ```sh
