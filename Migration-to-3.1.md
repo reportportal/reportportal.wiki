@@ -14,7 +14,7 @@ After number of issues on Github and discussions in slack, we realized that clie
 volumes:
   reportportal-data:
 ```
-Such construction asks docker to create new volume for ReportPortal, but does not explicitly mount it to the filesystem. Because of that, clients does not have control over files being created by ReportPortal. **In this release, we suggest to start using explicit mappings to filesystem**. If you map volumes explicitly and do not use auto-generated 'reportportal-data' volume, feel free to just create backup and skip the rest of this session. 
+Such construction asks docker to create new volume for ReportPortal, but does not explicitly mount it to the filesystem. Because of that, clients does not have control over files being created by ReportPortal. **In this release, we suggest to start using explicit mappings to filesystem**. If you map volumes explicitly and do not use auto-generated `reportportal-data` volume, feel free to just create backup and skip the rest of this session. 
 
 1. Create backup of database.
 ```sh
@@ -25,8 +25,8 @@ If you have no mongodump command installed, you can create temporary container t
 docker run --rm -v $(pwd):/backup  --network reportportal_default mongo bash -c ' mongodump --db reportportal --host mongodb  --out /backup/rp_dump/'
 ```
 Please, pay attention that in the example above the following assumptions were made:
-* Your docker-compose project's name is 'reportportal'. This is why network has name 'reportportal_default'. In general case docker project name is name of the directory where compose file is located. 
-* Your database name is 'reportportal'
+* Your docker-compose project's name is `reportportal`. This is why network has name `reportportal_default`. In general case docker project name is name of the directory where compose file is located. 
+* Your database name is `reportportal`
 * Authentication on database is disabled. Otherwise, provide username and password.
 
 2. Stop ReportPortal
