@@ -69,5 +69,5 @@ wget https://raw.githubusercontent.com/reportportal/reportportal/3.1-prepare/doc
 ```
 5. Start new version of ReportPortal
 ```sh
-wget https://raw.githubusercontent.com/reportportal/reportportal/3.1-prepare/docker-compose.yml
+docker-compose -p reportportal up -d
 ```
