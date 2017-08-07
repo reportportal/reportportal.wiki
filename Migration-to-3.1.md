@@ -1,4 +1,5 @@
-3.1 release introduces some Golang-based services instead of Java-based ones in order to improve memory consumption and application bootstrap time. 
+3.1 release introduces some Golang-based services instead of Java-based ones in order to improve memory consumption and application bootstrap time.
+
 
 **Notable changes:**
 
@@ -70,4 +71,24 @@ wget https://raw.githubusercontent.com/reportportal/reportportal/3.1-prepare/doc
 5. Start new version of ReportPortal
 ```sh
 docker-compose -p reportportal up -d
+```
+
+
+### Bug Tracking Integrations
+
+Bug Tracking Systems integrations (`service-jira`, `service-rally`) disabled by default. 
+
+If you need particular integration, just uncomment corresponding lines at the end of compose file.
+```yml
+#  jira:
+#    image: reportportal/service-jira:3.1.0
+#    environment:
+#      - RP_PROFILES=docker
+#    restart: always
+
+#  rally:
+#    image: reportportal/service-rally:3.1.0
+#    environment:
+#      - RP_PROFILES=docker
+#    restart: always
 ```
