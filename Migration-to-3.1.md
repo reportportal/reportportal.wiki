@@ -3,8 +3,8 @@
 **Notable changes:**
 
 * Registry's image is replaced. Netflix's Eureka is gone in favor of Consul. 
-* Gateway's image is replaced. Instead of reportportal/service-gateway which was based on Netflix Zuul we use [fabio](https://github.com/fabiolb/fabio) - golang-based reverse proxy/load balancer
-* service-index - new service is introduced. Previous gateway was not only proxy/loadbalancer, basically it was springboot-based application and had some business logic e.g. handling 404 errors, health check aggregation, etc. Since we have migrated to another load balancer, this logic was re-implemented with GO and released as 'service-index' service
+* Gateway's image is replaced. Instead of `reportportal/service-gateway` which was based on Netflix Zuul we use [fabio](https://github.com/fabiolb/fabio) - golang-based reverse proxy/load balancer
+* `service-index` - new service is introduced. Previous gateway was not only proxy/loadbalancer, basically it was springboot-based application and had some business logic e.g. handling 404 errors, health check aggregation, etc. Since we have migrated to another load balancer, this logic was re-implemented with GO and released as `service-index` service
 
 ## **Upgrade procedure.**
 ### **Data volumes upgrade.**
