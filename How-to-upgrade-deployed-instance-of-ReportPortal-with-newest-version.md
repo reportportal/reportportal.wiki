@@ -1,6 +1,6 @@
 Recognize docker's project name of ReportPortal, by exporting it into variable `RP_DOCKER_PROJECT`:
 ```bash
-export RP_DOCKER_PROJECT=$(docker volume ls | grep reportportal-data | awk '{print $2}' | sed 's/\(.*\)_reportportal-data/\1/')
+export RP_DOCKER_PROJECT=$(docker ps --filter="name=api" --format="{{.Names}}" | sed 's/\(.*\)_api_[0-9]*/\1/')
 ```
 Docker's project name is basically the **prefix** of your containers. To figure out it manually, you can execute
 ```bash
