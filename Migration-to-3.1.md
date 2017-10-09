@@ -37,7 +37,7 @@ docker-compose -p reportportal stop
 3. Create directory for your data files
 Let's place files in current directory. 
 ```sh
-mkdir create data
+mkdir data
 ```
 4. Copy Mongo Database files in order to migrate volume
 ```sh
