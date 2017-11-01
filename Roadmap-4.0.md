@@ -1,4 +1,4 @@
-![RoadMap]( !screenshot-1.png|thumbnail! )
+![RoadMap](C:\Users\Yauheniya_Labanava\Desktop)
 
 ### Sub-launch view
 This is a principal new view of the launch. You can get a key information about a launch in a short summary page with widgets to get a quick view about launch results.
