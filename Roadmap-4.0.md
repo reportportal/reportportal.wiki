@@ -1,23 +1,77 @@
 ![](https://image.prntscr.com/image/IaPKyWE0StSt7_03ibx2PQ.png)
 
 ### Sub-launch view
-Represent bla bla bla. bla bla bla . bla bla bla  bla bla bla  bla bla bla . bla bla bla . bla bla bla 
+This is a principal new view of the launch. You can get a key information about a launch in a short summary page with widgets to get a quick view about launch results.
+
+Sub launch will includ the following Sub-launch widgets:
+
+*Launch info widget*  with following info: Name, Number of execution, Level: Launches/Debug, Launch ID, Project name, User ref, Description, Start time, End time, Status, Tags, Statistic, Last modified, Mode, Duration, availability of rerun, AA, Availability of retries, In which filters is included (filters are clickable);
+
+*Most time-consuming test cases:* Bar chart (X- axis is a number of a test cases, Y-axis is a duration of a test cases), TOP-20
+
+*Most time-consuming test cases:* Tab view (like most failed widget view), TOP-20
+
+*Pie-chart Passing Rate* (status and defect summary in a donut view (prototype is widget Launch execution and issue statistic: P,FS - 100%, AB, PB, IT, ND and custom bugs - 100% )
+
+*BTS widget* 
+
+*Most failed test cases widget TOP-20* - existed version
+
+*Most flaky test cases widget TOP-20* - existed version
+
+*Trend chart of a launch* - for launch in different executions - existed version
+
+*Launches table widget* for previous and following executions of a chosen launch;
+
+*Issue grouping widget* (to group test cases with similar failed reasons and shows stake trace)
+
+*Rerun widget* widget with a list of reruns
+
+*Reties widget* widget with a list of retries of a launch
+
+You will be able to make following action from a sub launch:
+
+- Move to debug/ Move to All launches
+- Force finish
+- Analysis
+- Delete
+- Export: PDF, XLS, HTML
+- Edit a launch name
+- Refresh page
+
+A launch view can be configured. Widgets can be added or removed from a sublaunch view. 
+
+There should be possibility to choose a function: “Set the same configuration for all launches”
+Each User can configure his own Sub launch view with his preferences.
+By default User can see all widgets on a Sub launch.
+
 Contains:
- - [#222](https://github.com/reportportal) sub view, black black lab lab  
- - [#23](https://github.com/reportportal) sub view, black black lab lab 
- - [#38](https://github.com/reportportal) sub view, black black lab lab 
+- [#26] (https://github.com/reportportal/reportportal/issues/26)
+- [#42] (https://github.com/reportportal/reportportal/issues/42)
+- [#136] (https://github.com/reportportal/reportportal/issues/136)
+- [#96] (https://github.com/reportportal/reportportal/issues/96)
+- [#74] (https://github.com/reportportal/reportportal/issues/74)
+- [#186] (https://github.com/reportportal/reportportal/issues/186)
 
 
-### Management board
-Represent bla bla bla. bla bla bla . bla bla bla  bla bla bla  bla bla bla . bla bla bla . bla bla bla 
+
+### Status Page
+Status page is a default dashboard  with admin information about project. It is the identical page that situated on a Management board. Me plan to refactor that page and  make more useful and informative for Users. 
+After refactoring User can get useful widgets, that show dynamic of launches in the cross-section of releases, monthes or configurable filter.   
+
 Contains:
- - [#222](https://github.com/reportportal) sub view, black black lab lab  
- - [#23](https://github.com/reportportal) sub view, black black lab lab 
- - [#38](https://github.com/reportportal) sub view, black black lab lab 
+ - [#132](https://github.com/reportportal/reportportal/issues/132)
+
+
+### Tree view
+
+Contains:
+ - [#25](https://github.com/reportportal/reportportal/issues/25)
+ - [#53](https://github.com/reportportal/reportportal/issues/53)
+ - [#62](https://github.com/reportportal/reportportal/issues/62)
 
 ### ML 2.0
-Represent bla bla bla. bla bla bla . bla bla bla  bla bla bla  bla bla bla . bla bla bla . bla bla bla 
+New version of Auto Analysis presents new features that make a process of analysis configurable and innovative. So a new version of auto analysis allows to User make thir custom rules, that improves level of results processing and quality of definition defect types.
+ 
 Contains:
- - [#222](https://github.com/reportportal) sub view, black black lab lab  
- - [#23](https://github.com/reportportal) sub view, black black lab lab 
- - [#38](https://github.com/reportportal) sub view, black black lab lab 
+ - [#151](https://github.com/reportportal/reportportal/issues/151) 
