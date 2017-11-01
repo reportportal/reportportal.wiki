@@ -1,4 +1,4 @@
-![](https://image.prntscr.com/image/IaPKyWE0StSt7_03ibx2PQ.png)
+!screenshot-1.png|thumbnail! 
 
 ### Sub-launch view
 This is a principal new view of the launch. You can get a key information about a launch in a short summary page with widgets to get a quick view about launch results.
