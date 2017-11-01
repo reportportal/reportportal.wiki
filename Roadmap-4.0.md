@@ -1,4 +1,4 @@
-![RoadMap](C:\Users\Yauheniya_Labanava\Desktop)
+![image](https://user-images.githubusercontent.com/30413511/32276545-858f343e-bf20-11e7-9f81-8490c20aaf5f.png)
 
 ### Sub-launch view
 This is a principal new view of the launch. You can get a key information about a launch in a short summary page with widgets to get a quick view about launch results.
