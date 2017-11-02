@@ -6,29 +6,29 @@ This is a principal new view of the launch. You can get a key information about 
 
 Sub launch will includ the following Sub-launch widgets:
 
-*Launch info widget*  with following info: Name, Number of execution, Level: Launches/Debug, Launch ID, Project name, User ref, Description, Start time, End time, Status, Tags, Statistic, Last modified, Mode, Duration, availability of rerun, AA, Availability of retries, In which filters is included (filters are clickable);
+**Launch info widget**  with following info: Name, Number of execution, Level: Launches/Debug, Launch ID, Project name, User ref, Description, Start time, End time, Status, Tags, Statistic, Last modified, Mode, Duration, availability of rerun, AA, Availability of retries, In which filters is included (filters are clickable);
 
-*Most time-consuming test cases:* Bar chart (X- axis is a number of a test cases, Y-axis is a duration of a test cases), TOP-20
+**Most time-consuming test cases:** Bar chart (X- axis is a number of a test cases, Y-axis is a duration of a test cases), TOP-20
 
-*Most time-consuming test cases:* Tab view (like most failed widget view), TOP-20
+**Most time-consuming test cases:** Tab view (like most failed widget view), TOP-20
 
-*Pie-chart Passing Rate* (status and defect summary in a donut view (prototype is widget Launch execution and issue statistic: P,FS - 100%, AB, PB, IT, ND and custom bugs - 100% )
+**Pie-chart Passing Rate** (status and defect summary in a donut view (prototype is widget Launch execution and issue statistic: P,FS - 100%, AB, PB, IT, ND and custom bugs - 100% )
 
-*BTS widget* 
+**BTS widget** 
 
-*Most failed test cases widget TOP-20* - existed version
+**Most failed test cases widget TOP-20** - existed version
 
-*Most flaky test cases widget TOP-20* - existed version
+**Most flaky test cases widget TOP-20** - existed version
 
-*Trend chart of a launch* - for launch in different executions - existed version
+**Trend chart of a launch** - for launch in different executions - existed version
 
-*Launches table widget* for previous and following executions of a chosen launch;
+**Launches table widget** for previous and following executions of a chosen launch;
 
-*Issue grouping widget* (to group test cases with similar failed reasons and shows stake trace)
+**Issue grouping widget** (to group test cases with similar failed reasons and shows stake trace)
 
-*Rerun widget* widget with a list of reruns
+**Rerun widget** widget with a list of reruns
 
-*Reties widget* widget with a list of retries of a launch
+**Reties widget** widget with a list of retries of a launch
 
 You will be able to make following action from a sub launch:
 
