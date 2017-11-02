@@ -63,18 +63,18 @@ Status page is a default dashboard  with admin information about project. It is 
 After refactoring User can get useful widgets, that show dynamic of launches in the cross-section of releases, monthes or configurable filter.   
 
 Contains:
- - [#132](https://github.com/reportportal/reportportal/issues/132)
+ - [#132](https://github.com/reportportal/reportportal/issues/132) STATUS page: to have default dashboard for the project 
 
 
 ### Tree view
 
 Contains:
- - [#25](https://github.com/reportportal/reportportal/issues/25)
- - [#53](https://github.com/reportportal/reportportal/issues/53)
- - [#62](https://github.com/reportportal/reportportal/issues/62)
+ - [#25](https://github.com/reportportal/reportportal/issues/25) Add "Tests History" tab 
+ - [#53](https://github.com/reportportal/reportportal/issues/53) Need a hierarchical view with all test suites and test cases with latest results
+ - [#62](https://github.com/reportportal/reportportal/issues/62) I need to find Test Case/Suite by name/tag in ALL launches
 
 ### ML 2.0
 New version of Auto Analysis presents new features that make a process of analysis configurable and innovative. So a new version of auto analysis allows to User make thir custom rules, that improves level of results processing and quality of definition defect types.
  
 Contains:
- - [#151](https://github.com/reportportal/reportportal/issues/151) 
+ - [#151](https://github.com/reportportal/reportportal/issues/151) Add possibility to create custom rules for analyzer
