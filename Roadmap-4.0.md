@@ -4,7 +4,7 @@
 ![image](https://user-images.githubusercontent.com/30413511/32319219-d423fd50-bfca-11e7-80a4-19da1f6de009.png)
 This is a principal new view of the launch. You can get a key information about a launch in a short summary page with widgets to get a quick view about launch results.
 
-Sub launch will includ the following Sub-launch widgets:
+Sub launch will include the following Sub-launch widgets:
 
 **Launch info widget**  with following info: Name, Number of execution, Level: Launches/Debug, Launch ID, Project name, User ref, Description, Start time, End time, Status, Tags, Statistic, Last modified, Mode, Duration, availability of rerun, AA, Availability of retries, In which filters is included (filters are clickable);
 
@@ -47,6 +47,7 @@ Each User can configure his own Sub launch view with his preferences.
 By default User can see all widgets on a Sub launch.
 
 Contains:
+- [259] 9https://github.com/reportportal/reportportal/issues/259)
 - [#26] (https://github.com/reportportal/reportportal/issues/26)
 - [#42] (https://github.com/reportportal/reportportal/issues/42)
 - [#136] (https://github.com/reportportal/reportportal/issues/136)
