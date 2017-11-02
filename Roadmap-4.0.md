@@ -49,14 +49,13 @@ Each User can configure his own Sub launch view with his preferences.
 By default User can see all widgets on a Sub launch.
 
 Contains:
-- [#83](https://github.com/reportportal/reportportal/issues/83)
-- [#26](https://github.com/reportportal/reportportal/issues/26)
-- [#42](https://github.com/reportportal/reportportal/issues/42)
-- [#136](https://github.com/reportportal/reportportal/issues/136)
-- [#96](https://github.com/reportportal/reportportal/issues/96)
-- [#74](https://github.com/reportportal/reportportal/issues/74)
-- [#186](https://github.com/reportportal/reportportal/issues/186)
-- [#259](https://github.com/reportportal/reportportal/issues/259)
+- [#83](https://github.com/reportportal/reportportal/issues/83) [BDD] Have a report (dashboard) which allows to see test scenarios and related features, and tests statistic
+- [#26](https://github.com/reportportal/reportportal/issues/26) Add features to RP from "Cuanto" project
+- [#136](https://github.com/reportportal/reportportal/issues/136) Add a filter for linked bugs
+- [#96](https://github.com/reportportal/reportportal/issues/96) [WIDGETS] The most time-consuming tests 
+- [#74](https://github.com/reportportal/reportportal/issues/74) Create filter based on Test not Launch
+- [#186](https://github.com/reportportal/reportportal/issues/186) [Feature Request] Add possibility to create and save filters based on test name of all tests in launch
+- [#259](https://github.com/reportportal/reportportal/issues/259) Sub launch view: An alternative board shows summary for the current launch 
 
 
 ### Status Page
