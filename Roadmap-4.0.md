@@ -1,7 +1,7 @@
 ![image](https://user-images.githubusercontent.com/30413511/32276545-858f343e-bf20-11e7-9f81-8490c20aaf5f.png)
 
 ### Sub-launch view
-![image](https://user-images.githubusercontent.com/30413511/32319219-d423fd50-bfca-11e7-80a4-19da1f6de009.png)
+
 This is a principal new view of the launch. You can get a key information about a launch in a short summary page with widgets to get a quick view about launch results.
 
 Sub launch will include the following Sub-launch widgets:
