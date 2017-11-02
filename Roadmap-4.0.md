@@ -8,6 +8,8 @@ Sub launch will include the following Sub-launch widgets:
 
 **Launch info widget**  with following info: Name, Number of execution, Level: Launches/Debug, Launch ID, Project name, User ref, Description, Start time, End time, Status, Tags, Statistic, Last modified, Mode, Duration, availability of rerun, AA, Availability of retries, In which filters is included (filters are clickable);
 
+**Widget depended on launch tags**
+
 **Most time-consuming test cases:** Bar chart (X- axis is a number of a test cases, Y-axis is a duration of a test cases), TOP-20
 
 **Most time-consuming test cases:** Tab view (like most failed widget view), TOP-20
@@ -54,7 +56,7 @@ Contains:
 - [#96](https://github.com/reportportal/reportportal/issues/96)
 - [#74](https://github.com/reportportal/reportportal/issues/74)
 - [#186](https://github.com/reportportal/reportportal/issues/186)
--[#259](https://github.com/reportportal/reportportal/issues/259)
+- [#259](https://github.com/reportportal/reportportal/issues/259)
 
 
 ### Status Page
