@@ -10,7 +10,7 @@ That gives capabilities to analyze new launches, considering historical data pre
 
 Additional functions:
 - we changed a mechanism of AA;
-- an analyzer is represented by a separate micro-service, you can configure or remove;
+- an analyzer is represented by a separate micro-service, you can configure or removeit;
 - we added an ignore flag for a test item that is excluded its logs from an Auto-Analysis;
 - we added a special sign "AA" for test items;
 - we added a function to filter test items by AA;
