@@ -2,11 +2,16 @@
 
 ## Auto-Analysis - **October 2017**
 We are working on a new version of the Auto-Analysis which will be based on `Elastic Search` and `Machine Learning`.
-All logs that are 
+All logs higher than an error log of test items with defect type that is not "To investigate" are indexed and saved and stored as a set of indexes. That gives capability to analysis new launches considering previous run. 
 
 
 Additional functions:
-- ignore a test item to future runs of Auto-Analysis;
+- new mechanism of AA;
+- an analyzer is represented by a separate micro-service;
+- ignore a test item for future runs of Auto-Analysis;
+- test items that were analysised by AA will have special sign "AA";
+- added a function to filter test items by AA;
+
 
 Contains:
 - [#48](https://github.com/reportportal/reportportal/issues/48) Add possibility to create custom rules for analyzer 
