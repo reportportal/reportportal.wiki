@@ -34,7 +34,7 @@ Finally we start to implement a view for a BDD strategy. If you follow the link,
 
 https://projects.invisionapp.com/share/6HDXXSBFC#/screens/258229715 
 
-You can see a test item without descendants as a `nested step` of a parent test item. So that statistic should be defined by the parent test. The `nested steps` don`t have a defect type and isn`t calculated in statistics. History line in Log view shows status of a parent test item in different executions. 
+You can see a test item without descendants as a `nested step` of a parent test item. So that statistic should be defined by the parent test. The `nested steps` do not have a defect type and is not calculated in statistics. History line in Log view shows status of a parent test item in different executions. 
 
 Contains:
 - [#5](https://github.com/reportportal/reportportal/issues/5) Is it possible to have test step annotations like Allure reports have ? 
