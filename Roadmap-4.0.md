@@ -147,7 +147,7 @@ Contains:
  - [#62](https://github.com/reportportal/reportportal/issues/62) I need to find Test Case/Suite by name/tag in ALL launches
 
 ## ML 2.0
-New version of Auto Analysis presents new features that make a process of analysis configurable and innovative. So a new version of auto analysis allows to User make thir custom rules, that improves level of results processing and quality of definition defect types.
+Enhancement of ML based Auto-Analysis. Provide ability to configure all related parameters. So a new version of auto analysis allows to User make their custom rules, that improves level of results processing and quality of definition defect types. It will also include additional view in defect editor, with suggestions of related fails and prediction of most equal.
  
 Contains:
  - [#151](https://github.com/reportportal/reportportal/issues/151) Add possibility to create custom rules for analyzer
