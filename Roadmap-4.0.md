@@ -13,7 +13,7 @@ Retries of a test aren`t calculated in statistic and also do not have defect typ
 
 **Rerun**
 
-It is a `retry` on a launch view. This functionality allows a User to update results of the previous launch without `Merge`. Results of a new launch come directly to the already existing launch  with the same name and update the earliest launch with the recent results. 
+It is a `retry` on a launch level. This functionality allows a User to update results of the previous launch without `Merge`. Results of a new launch come directly to the already existing launch  with the same name and update the earliest launch with the recent results. 
 
 Contains:
 - [#13](https://github.com/reportportal/reportportal/issues/13) Add feature to update test results in scope of one launch [re-run functionality]
