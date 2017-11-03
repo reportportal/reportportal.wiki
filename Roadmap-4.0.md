@@ -9,7 +9,7 @@ Additional functions:
 - ignore a test item to future runs of Auto-Analysis;
 
 Contains:
-- [#48] (https://github.com/reportportal/reportportal/issues/48) Add possibility to create custom rules for analyzer 
+- [#48](https://github.com/reportportal/reportportal/issues/48) Add possibility to create custom rules for analyzer 
 - [#227](https://github.com/reportportal/reportportal/issues/227) When fail was investigated during run differently from previous runs the Auto Analysis will change it to previous runs' investigation result 
 
 ## Retry - **November 2017**
