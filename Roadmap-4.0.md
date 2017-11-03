@@ -1,4 +1,26 @@
 ![image](https://user-images.githubusercontent.com/30413511/32276545-858f343e-bf20-11e7-9f81-8490c20aaf5f.png)
+### Auto-Analysis
+
+### Retry
+Retry and Rerun it is a new new opportunities oа Report Portal.
+**Retry**
+New possibility to view logs appears in ReportPortal. In case when User in one launch execute one test a several times, Report Portal will displays such tests as a one step. User can see all test items on Step level with the same Unique ID and different numbers of execution as a one retried test item (retry) as it is shown on a pic. 
+![image](https://user-images.githubusercontent.com/30413511/32366785-c7048524-c090-11e7-92a0-013870a89e46.png)
+Retries of a test aren`t calculated in statistic and also do not have defect type. 
+
+**Rerun**
+It is a `retry` on a launch view. This functionality allows a User to update results of the previous launch without `Merge`. Results of a new launch come directly to the already existing launch  with the same name and update the earliest launch with the recent results. The process is called Rerun.
+
+Contains:
+- [#13](https://github.com/reportportal/reportportal/issues/13) Add feature to update test results in scope of one launch [re-run functionality]
+- [#20](https://github.com/reportportal/reportportal/issues/20) Add feature to update test results in scope of one launch [re-run functionality]
+
+### Nested steps (Behavior Driven Development) - November/ December 2017
+Finally we start to implement a view for a BDD strategy. If you follow the link, you can find future design of a BDD scenario and steps.
+
+https://projects.invisionapp.com/share/6HDXXSBFC#/screens/258229715 
+
+You can see a test item without descendants as a `nested step` of a parent test item. So that statistic should be defined by the parent test. The `nested steps` don`t have a defect type and isn`t calculated in statistics. History line in Log view shows status of a parent test item in different executions. 
 
 ### Sub-launch view
 
