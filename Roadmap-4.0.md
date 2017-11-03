@@ -2,16 +2,15 @@
 
 ## Auto-Analysis - **October 2017**
 We are working on a new version of the Auto-Analysis which will be based on `Elastic Search` and `Machine Learning`.
-All logs higher than an error log of test items with defect type that is not "To investigate" are indexed and saved and stored as a set of indexes. That gives capability to analysis new launches considering previous run. 
+All logs higher than an error log of test items with a defect type that is not "To investigate" are indexed and stored as a set of indexes. That gives capability to analysis new launches considering previous run. A mechanism of analyzer is represented on a scheme:
 
 
 Additional functions:
-- new mechanism of AA;
+- we changed a mechanism of AA;
 - an analyzer is represented by a separate micro-service;
-- ignore a test item for future runs of Auto-Analysis;
-- test items that were analysised by AA will have special sign "AA";
-- added a function to filter test items by AA;
-
+- we added an ignore flag for a test item that is excluded its logs from an Auto-Analysis;
+- we added a special sign "AA" for test items;
+- we added a function to filter test items by AA;
 
 Contains:
 - [#48](https://github.com/reportportal/reportportal/issues/48) Add possibility to create custom rules for analyzer 
@@ -21,25 +20,25 @@ Contains:
 
 **Retry**
 
-In case when a User executes one test several times in one launch, Report Portal will displays such tests as a one step. A User can see all test items on a Step level with the same Unique ID and different numbers of execution as a one retried test item (`retry`) as it is shown on a pic. 
+In case when a User executes a one test several times in a one launch, the Report Portal will display such tests as a one step. A User can see all test items on a Step level with the same Unique ID and different numbers of execution as a one retried test item (`retry`) as it is shown on a pic. 
 ![image](https://user-images.githubusercontent.com/30413511/32368527-0ee1cf5e-c097-11e7-9a18-162f15d1993f.png)
 
-Retries of a test aren`t calculated in statistic and also do not have defect type. 
+Retries of a test aren`t calculated in statistic and also do not have a defect type. 
 
 **Rerun**
 
-It is a `retry` on a launch level. This functionality allows a User to update results of the previous launch without `Merge`. Results of a new launch come directly to the already existing launch  with the same name and update the earliest launch with the recent results. 
+`Rerun` is a `retry` on a launch level. This functionality allows a User to update results of the previous launch without `Merge`. Results of a new launch come directly to the already existing launch  with the same name and update the earliest launch with the recent results. The mechanism is shown on a scheme. 
 
 Contains:
 - [#13](https://github.com/reportportal/reportportal/issues/13) Add feature to update test results in scope of one launch [re-run functionality]
 - [#20](https://github.com/reportportal/reportportal/issues/20) Add feature to update test results in scope of one launch [re-run functionality]
 
-## Nested steps (Behavior Driven Development)  -   **November/ December 2017**
-Finally we start to implement a view for a BDD strategy. If you follow the link, you can find future design of a BDD scenario and steps.
+## Nested steps (BDD)  -   **November/ December 2017**
+Finally, good news for BDD! We start to implement a decision for Behavior Driven Development strategy. If you follow the link, you can find a future design of a `Nested steps`.
 
 https://projects.invisionapp.com/share/6HDXXSBFC#/screens/258229715 
 
-You can see a test item without descendants as a `nested step` of a parent test item. So that statistic should be defined by the parent test. The `nested steps` do not have a defect type and is not calculated in statistics. History line in Log view shows status of a parent test item in different executions. 
+Test item without descendants will be shown as a `Nested step` of a parent test item. Therefore statistic and a defect type will be defined by a parent test. The `Nested steps` will not have a defect type and will not be calculated in statistics. 
 
 Contains:
 - [#5](https://github.com/reportportal/reportportal/issues/5) Is it possible to have test step annotations like Allure reports have ? 
