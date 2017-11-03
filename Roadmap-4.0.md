@@ -1,6 +1,6 @@
 ![image](https://user-images.githubusercontent.com/30413511/32276545-858f343e-bf20-11e7-9f81-8490c20aaf5f.png)
 
-## Auto-Analysis - **October 2017**
+## Auto-Analysis - **October 2017/November**
 We are working on a new version of the Auto-Analysis which will be based on `Elastic Search` and utilize `Machine Learning` algorithms.
 We will index all error (and higher) logs, which belongs to test items, which have Defect type not equal to 'To investigate'.
 That gives capabilities to analyze new launches, considering historical data previous run. A mechanism of analyzer described in presentation:
@@ -10,7 +10,7 @@ That gives capabilities to analyze new launches, considering historical data pre
 
 Additional functions:
 - we changed a mechanism of AA;
-- an analyzer is represented by a separate micro-service;
+- an analyzer is represented by a separate micro-service, you can configure or remove;
 - we added an ignore flag for a test item that is excluded its logs from an Auto-Analysis;
 - we added a special sign "AA" for test items;
 - we added a function to filter test items by AA;
