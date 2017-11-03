@@ -5,7 +5,8 @@ We are working on a new version of the Auto-Analysis which will be based on `Ela
 We will index all error (and higher) logs, which belongs to test items, which have Defect type not equal to 'To investigate'.
 That gives capabilities to analyze new launches, considering historical data previous run. A mechanism of analyzer described in presentation:
 
-[Ru] https://www.youtube.com/watch?v=GsmfLzQdgRs
+[Ru] 
+[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/GsmfLzQdgRs/0.jpg)](https://www.youtube.com/watch?v=GsmfLzQdgRs)
 
 Additional functions:
 - we changed a mechanism of AA;
