@@ -6,7 +6,11 @@ All logs that are
 
 
 Additional functions:
--ignore a test item to future runs of Auto-Analysis;
+- ignore a test item to future runs of Auto-Analysis;
+
+Contains:
+- [#48] (https://github.com/reportportal/reportportal/issues/48) Add possibility to create custom rules for analyzer 
+- [#227](https://github.com/reportportal/reportportal/issues/227) When fail was investigated during run differently from previous runs the Auto Analysis will change it to previous runs' investigation result 
 
 ## Retry - **November 2017**
 
@@ -38,14 +42,19 @@ You can see a test item without descendants as a `nested step` of a parent test 
 
 In a process of a refactoring WS, we a planning to:
 
-*moving from a nonrelational database *Mongo DB* to a relational database *PostgreSQL*;
-*an allotment of synchronization Jobs on individual tires;
-*a creation  an individual tire for WS;
-*providing a new role `GUEST`;
+- moving from a nonrelational database *Mongo DB* to a relational database *PostgreSQL*;
+- an allotment of synchronization Jobs on individual tires;
+- a creation  an individual tire for WS;
+- providing a new role `GUEST`;
 
 Contains:
 - [#2](https://github.com/reportportal/reportportal/issues/2) Provide "guest" user type 
 - [#93](https://github.com/reportportal/reportportal/issues/93) Comparing test duration time between launches
+
+## Test Rail
+
+## Rafatoring BTS
+Jira Oauth
 
 ## Sub-launch view - **March/April 2018**
 
