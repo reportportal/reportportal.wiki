@@ -1,9 +1,11 @@
 ![image](https://user-images.githubusercontent.com/30413511/32276545-858f343e-bf20-11e7-9f81-8490c20aaf5f.png)
 
 ## Auto-Analysis - **October 2017**
-We are working on a new version of the Auto-Analysis which will be based on `Elastic Search` and `Machine Learning`.
-All logs higher than an error log of test items with a defect type that is not "To investigate" are indexed and stored as a set of indexes. That gives capability to analysis new launches considering previous run. A mechanism of analyzer is represented on a scheme:
+We are working on a new version of the Auto-Analysis which will be based on `Elastic Search` and utilize `Machine Learning` algorithms.
+We will index all error (and higher) logs, which belongs to test items, which have Defect type not equal to 'To investigate'.
+That gives capabilities to analyze new launches, considering historical data previous run. A mechanism of analyzer described in presentation:
 
+[Ru] https://www.youtube.com/watch?v=GsmfLzQdgRs
 
 Additional functions:
 - we changed a mechanism of AA;
@@ -46,6 +48,7 @@ Contains:
 - [#13](https://github.com/reportportal/reportportal/issues/13) RP makes each keyword as a separate test in launch 
 
 ## Moving to REACT  - **January/February 2018**
+In order stay on the edge of JS development, and 
 
 ## Refactoring WS - **January/February 2018**
 
