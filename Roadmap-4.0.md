@@ -1,6 +1,12 @@
 ![image](https://user-images.githubusercontent.com/30413511/32276545-858f343e-bf20-11e7-9f81-8490c20aaf5f.png)
 
 ## Auto-Analysis - **October 2017**
+We are working on a new version of the Auto-Analysis which will be based on `Elastic Search` and `Machine Learning`.
+All logs that are 
+
+
+Additional functions:
+-ignore a test item to future runs of Auto-Analysis;
 
 ## Retry - **November 2017**
 
