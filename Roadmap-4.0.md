@@ -49,15 +49,15 @@ Contains:
 - [#13](https://github.com/reportportal/reportportal/issues/13) RP makes each keyword as a separate test in launch 
 
 ## Moving to REACT  - **January/February 2018**
-In order stay on the edge of JS development, and 
+In order stay on the edge of JS development, and extend abilities to build better and more powerful UI, we plan to switch from BackBoneJS to ReactJS.
 
 ## Refactoring WS - **January/February 2018**
 
 In a process of a refactoring WS, we a planning to:
 
 - moving from a nonrelational database *Mongo DB* to a relational database *PostgreSQL*;
-- an allotment of synchronization Jobs on individual tires;
-- a creation  an individual tire for WS;
+- allocate synchronization jobs (delete old data, sync users, etc.) into separate service;
+- creation interface/common bus for BTS integrations;
 - providing a new role `GUEST`;
 
 Contains:
@@ -66,8 +66,12 @@ Contains:
 
 ## Test Rail
 
-## Rafatoring BTS
-Jira Oauth
+implement integration with TestRail, as another BTS system (post bugs and receive status of it)
+
+## Refactoring BTS
+- creation interface/common bus for BTS integrations;
+- Jira OAuth
+- refactor UI form to post bugs
 
 ## Sub-launch view - **March/April 2018**
 
