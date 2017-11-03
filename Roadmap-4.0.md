@@ -35,7 +35,7 @@ Retries of a test aren`t calculated in statistic and also do not have a defect t
 Contains:
 - [#13](https://github.com/reportportal/reportportal/issues/13) Add feature to update test results in scope of one launch [re-run functionality]
 - [#20](https://github.com/reportportal/reportportal/issues/20) Add feature to update test results in scope of one launch [re-run functionality]
--[#264](https://github.com/reportportal/reportportal/issues/264) Retry and Rerun description
+- [#264](https://github.com/reportportal/reportportal/issues/264) Retry and Rerun description
 
 ## Nested steps (BDD)  -   **November/ December 2017**
 Finally, good news for BDD! We start to implement a decision for Behavior Driven Development strategy. If you follow the link, you can find a future design of a `Nested steps`.
