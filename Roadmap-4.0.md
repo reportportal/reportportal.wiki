@@ -1,6 +1,6 @@
 ![image](https://user-images.githubusercontent.com/30413511/32276545-858f343e-bf20-11e7-9f81-8490c20aaf5f.png)
 
-## Auto-Analysis - **October 2017/November**
+## Auto-Analysis - **October/November 2017**
 We are working on a new version of the Auto-Analysis which will be based on `Elastic Search` and utilize `Machine Learning` algorithms.
 We will index all error (and higher) logs, which belongs to test items, which have Defect type not equal to 'To investigate'.
 That gives capabilities to analyze new launches, considering historical data previous run. A mechanism of analyzer described in presentation:
