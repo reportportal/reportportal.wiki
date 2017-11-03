@@ -1,28 +1,47 @@
 ![image](https://user-images.githubusercontent.com/30413511/32276545-858f343e-bf20-11e7-9f81-8490c20aaf5f.png)
-### Auto-Analysis
 
-### Retry
-Retry and Rerun it is a new new opportunities oа Report Portal.
+## Auto-Analysis - **October 2017**
+
+## Retry - **November 2017**
+
 **Retry**
-New possibility to view logs appears in ReportPortal. In case when User in one launch execute one test a several times, Report Portal will displays such tests as a one step. User can see all test items on Step level with the same Unique ID and different numbers of execution as a one retried test item (retry) as it is shown on a pic. 
-![image](https://user-images.githubusercontent.com/30413511/32366785-c7048524-c090-11e7-92a0-013870a89e46.png)
+
+In case when a User executes one test several times in one launch, Report Portal will displays such tests as a one step. A User can see all test items on a Step level with the same Unique ID and different numbers of execution as a one retried test item (`retry`) as it is shown on a pic. 
+![image](https://user-images.githubusercontent.com/30413511/32368527-0ee1cf5e-c097-11e7-9a18-162f15d1993f.png)
+
 Retries of a test aren`t calculated in statistic and also do not have defect type. 
 
 **Rerun**
-It is a `retry` on a launch view. This functionality allows a User to update results of the previous launch without `Merge`. Results of a new launch come directly to the already existing launch  with the same name and update the earliest launch with the recent results. The process is called Rerun.
+
+It is a `retry` on a launch view. This functionality allows a User to update results of the previous launch without `Merge`. Results of a new launch come directly to the already existing launch  with the same name and update the earliest launch with the recent results. 
 
 Contains:
 - [#13](https://github.com/reportportal/reportportal/issues/13) Add feature to update test results in scope of one launch [re-run functionality]
 - [#20](https://github.com/reportportal/reportportal/issues/20) Add feature to update test results in scope of one launch [re-run functionality]
 
-### Nested steps (Behavior Driven Development) - November/ December 2017
+## Nested steps (Behavior Driven Development)  -   **November/ December 2017**
 Finally we start to implement a view for a BDD strategy. If you follow the link, you can find future design of a BDD scenario and steps.
 
 https://projects.invisionapp.com/share/6HDXXSBFC#/screens/258229715 
 
 You can see a test item without descendants as a `nested step` of a parent test item. So that statistic should be defined by the parent test. The `nested steps` don`t have a defect type and isn`t calculated in statistics. History line in Log view shows status of a parent test item in different executions. 
 
-### Sub-launch view
+## Moving to REACT  - **January/February 2018**
+
+## Refactoring WS - **January/February 2018**
+
+In a process of a refactoring WS, we a planning to:
+
+*moving from a nonrelational database *Mongo DB* to a relational database *PostgreSQL*;
+*an allotment of synchronization Jobs on individual tires;
+*a creation  an individual tire for WS;
+*providing a new role `GUEST`;
+
+Contains:
+- [#2](https://github.com/reportportal/reportportal/issues/2) Provide "guest" user type 
+- [#93](https://github.com/reportportal/reportportal/issues/93) Comparing test duration time between launches
+
+## Sub-launch view - **March/April 2018**
 
 This is a principal new view of the launch. You can get a key information about a launch in a short summary page with widgets to get a quick view about launch results.
 
@@ -80,7 +99,7 @@ Contains:
 - [#259](https://github.com/reportportal/reportportal/issues/259) Sub launch view: An alternative board shows summary for the current launch 
 
 
-### Status Page
+## Status Page
 Status page is a default dashboard  with admin information about project. It is the identical page that situated on a Management board. Me plan to refactor that page and  make more useful and informative for Users. 
 After refactoring User can get useful widgets, that show dynamic of launches in the cross-section of releases, monthes or configurable filter.   
 
@@ -88,14 +107,14 @@ Contains:
  - [#132](https://github.com/reportportal/reportportal/issues/132) STATUS page: to have default dashboard for the project 
 
 
-### Tree view
+## Tree view
 
 Contains:
  - [#25](https://github.com/reportportal/reportportal/issues/25) Add "Tests History" tab 
  - [#53](https://github.com/reportportal/reportportal/issues/53) Need a hierarchical view with all test suites and test cases with latest results
  - [#62](https://github.com/reportportal/reportportal/issues/62) I need to find Test Case/Suite by name/tag in ALL launches
 
-### ML 2.0
+## ML 2.0
 New version of Auto Analysis presents new features that make a process of analysis configurable and innovative. So a new version of auto analysis allows to User make thir custom rules, that improves level of results processing and quality of definition defect types.
  
 Contains:
