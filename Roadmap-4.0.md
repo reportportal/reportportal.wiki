@@ -53,7 +53,7 @@ Contains:
 In order stay on the edge of JS development, and extend abilities to build better and more powerful UI, we plan to switch from BackBoneJS to ReactJS.
 
 Contains:
-- [#258](https://github.com/reportportal/reportportal/issues/258) [UI][Launches table] The column "No defect" is not displayed 
+- [#258](https://github.com/reportportal/reportportal/issues/258) [UI][Launches table widget] The column "No defect" is not displayed 
 
 ## Refactoring WS - **January/February 2018**
 
