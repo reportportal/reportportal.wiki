@@ -1,5 +1,8 @@
 ![image](https://user-images.githubusercontent.com/30413511/32276545-858f343e-bf20-11e7-9f81-8490c20aaf5f.png)
 
+* You can ask your questions in: [[Roadmap 4.0] Questions and discussion]( https://github.com/reportportal/reportportal/issues/265)
+* And please vote for related features with 👍🏻 - more likes it has, more priority it gains. 
+
 ## Auto-Analysis - **October/November 2017**
 We are working on a new version of the Auto-Analysis which will be based on `Elastic Search` and utilize `Machine Learning` algorithms.
 We will index all error (and higher) logs, which belongs to test items, which have Defect type not equal to 'To investigate'.
