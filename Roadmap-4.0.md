@@ -24,7 +24,7 @@ Contains:
 - [#48](https://github.com/reportportal/reportportal/issues/48) Add possibility to create custom rules for analyzer 
 - [#227](https://github.com/reportportal/reportportal/issues/227) When fail was investigated during run differently from previous runs the Auto Analysis will change it to previous runs' investigation result 
 
-## Retry - **November 2017**
+## [Retry/Rerun](https://github.com/reportportal/reportportal/issues/264) - **November 2017**
 
 **Retry**
 
@@ -35,7 +35,7 @@ Retries of a test aren`t calculated in statistic and also do not have a defect t
 
 **Rerun**
 
-`Rerun` is a `retry` on a launch level. This functionality allows a User to update results of the previous launch without `Merge`. Results of a new launch come directly to the already existing launch  with the same name and update the earliest launch with the recent results. The mechanism is shown on a [scheme](https://github.com/reportportal/reportportal/issues/264). 
+`Rerun` is a `retry` on a launch level. This functionality allows a User to update results of the previous launch without `Merge`. Results of a new launch come directly to the already existing launch  with the same name and update the earliest launch with the recent results. 
 
 Contains:
 - [#13](https://github.com/reportportal/reportportal/issues/13) Add feature to update test results in scope of one launch [re-run functionality]
