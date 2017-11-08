@@ -8,9 +8,9 @@ We are working on a new version of the Auto-Analysis which will be based on `Ela
 We will index all error (and higher) logs, which belongs to test items, which have Defect type not equal to 'To investigate'.
 That gives capabilities to analyze new launches, considering historical data previous run. A mechanism of analyzer described in presentation:
 
-[Ru]  [![Details about Machine Learning in ReportPortal.io](http://img.youtube.com/vi/GsmfLzQdgRs/0.jpg)](https://www.youtube.com/watch?v=GsmfLzQdgRs)
+[Ru] Video [![Details about Machine Learning in ReportPortal.io](http://img.youtube.com/vi/GsmfLzQdgRs/0.jpg)](https://www.youtube.com/watch?v=GsmfLzQdgRs)
 
-[En]  [![ReportPortal + Machine Learning details ](http://img.youtube.com/vi/d2ekWI2exZ4/0.jpg)](https://www.youtube.com/watch?v=d2ekWI2exZ4)
+[En] Video [![ReportPortal + Machine Learning details ](http://img.youtube.com/vi/d2ekWI2exZ4/0.jpg)](https://www.youtube.com/watch?v=d2ekWI2exZ4)
 
 
 Additional functions:
