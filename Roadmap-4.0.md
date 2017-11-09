@@ -78,9 +78,11 @@ Contains:
 implement integration with TestRail, as another BTS system (post bugs and receive status of it)
 
 ## Refactoring BTS
-- creation interface/common bus for BTS integrations;
-- Jira OAuth
-- refactor UI form to post bugs
+- creation an interface/common bus for BTS integrations;
+- a Jira OAuth
+- refactoring a UI form to post bugs
+- integration with JetBrains YourTrack
+- integration with Bugzilla
 
 ## [Sub-launch view](https://github.com/reportportal/reportportal/issues/259) - **March/April 2018**
 
