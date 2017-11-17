@@ -42,7 +42,7 @@ Contains:
 - [#20](https://github.com/reportportal/reportportal/issues/20) Add feature to update test results in scope of one launch [re-run functionality]
 - [#264](https://github.com/reportportal/reportportal/issues/264) Retry and Rerun description
 
-## Nested steps (BDD)  -   **November/ December 2017**
+## [Nested steps (BDD)](https://github.com/reportportal/reportportal/issues/275) -   **November/ December 2017**
 Finally, good news for BDD! We start to implement a decision for Behavior Driven Development strategy. If you follow the link, you can find a future design of a `Nested steps`.
 
 https://projects.invisionapp.com/share/6HDXXSBFC#/screens/258229715 
