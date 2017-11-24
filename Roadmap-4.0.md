@@ -91,7 +91,8 @@ We are planning to add a possibility to sort a projcts by:
 * a name in ascending and descending order;
 * a last launch date;
 * number of launches;
-And also see all project see projects in a sectionы of Active/ Not active/ Personal.
+
+And also see all projects in a sections of Active/ Not active/ Personal.
 
 ## [Sub-launch view](https://github.com/reportportal/reportportal/issues/259) - **March/April 2018**
 
