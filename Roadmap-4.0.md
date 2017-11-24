@@ -86,6 +86,13 @@ implement integration with TestRail, as another BTS system (post bugs and receiv
 
 ## Management board - **March 2018**
 
+We are planning to add a possibility to sort a projcts by:
+* a creation date; 
+* a name in ascending and descending order;
+* a last launch date;
+* number of launches;
+And also see all project see projects in a sectionы of Active/ Not active/ Personal.
+
 ## [Sub-launch view](https://github.com/reportportal/reportportal/issues/259) - **March/April 2018**
 
 This is a principal new view of the launch. You can get a key information about a launch in a short summary page with widgets to get a quick view about launch results.
