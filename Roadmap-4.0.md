@@ -1,4 +1,4 @@
-![image](https://user-images.githubusercontent.com/30413511/32276545-858f343e-bf20-11e7-9f81-8490c20aaf5f.png)
+![image](https://user-images.githubusercontent.com/30413511/33712821-dc39a0d0-db59-11e7-80c1-31fac4c30ece.png)
 
 * You can ask your questions in: [[Roadmap 4.0] Questions and discussion]( https://github.com/reportportal/reportportal/issues/265)
 * And please vote for related features with 👍🏻 - more likes it has, more priority it gains. 
