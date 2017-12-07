@@ -42,6 +42,12 @@ Contains:
 - [#20](https://github.com/reportportal/reportportal/issues/20) Add feature to update test results in scope of one launch [re-run functionality]
 - [#264](https://github.com/reportportal/reportportal/issues/264) Retry and Rerun description
 
+## Moving to REACT  - **January/February 2018**
+In order stay on the edge of JS development, and extend abilities to build better and more powerful UI, we plan to switch from BackBoneJS to ReactJS.
+
+Contains:
+- [#258](https://github.com/reportportal/reportportal/issues/258) [UI][Launches table widget] The column "No defect" is not displayed 
+
 ## Refactoring WS - **January/February 2018**
 
 In a process of a refactoring WS, we a planning to:
@@ -68,11 +74,6 @@ Contains:
 - [#83](https://github.com/reportportal/reportportal/issues/83) [BDD] Have a report (dashboard) which allows to see test scenarios and related features, and tests statistic 
 - [#13](https://github.com/reportportal/reportportal/issues/13) RP makes each keyword as a separate test in launch 
 
-## Moving to REACT  - **January/February 2018**
-In order stay on the edge of JS development, and extend abilities to build better and more powerful UI, we plan to switch from BackBoneJS to ReactJS.
-
-Contains:
-- [#258](https://github.com/reportportal/reportportal/issues/258) [UI][Launches table widget] The column "No defect" is not displayed 
 
 
 ## Test Rail
