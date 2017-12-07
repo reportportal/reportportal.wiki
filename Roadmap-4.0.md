@@ -3,7 +3,7 @@
 * You can ask your questions in: [[Roadmap 4.0] Questions and discussion]( https://github.com/reportportal/reportportal/issues/265)
 * And please vote for related features with 👍🏻 - more likes it has, more priority it gains. 
 
-## Auto-Analysis - **October/November 2017**
+## Auto-Analysis - **October/December 2017**
 We are working on a new version of the Auto-Analysis which will be based on `Elastic Search` and utilize `Machine Learning` algorithms.
 We will index all error (and higher) logs, which belongs to test items, which have Defect type not equal to 'To investigate'.
 That gives capabilities to analyze new launches, considering historical data previous run. A mechanism of analyzer described in presentation:
@@ -24,7 +24,7 @@ Contains:
 - [#48](https://github.com/reportportal/reportportal/issues/48) [Auto-analysis] Special IGNORE flag for Analysis to skip item next time 
 - [#227](https://github.com/reportportal/reportportal/issues/227) When fail was investigated during run differently from previous runs the Auto Analysis will change it to previous runs' investigation result 
 
-## [Retry/Rerun](https://github.com/reportportal/reportportal/issues/264) - **November 2017**
+## [Retry/Rerun](https://github.com/reportportal/reportportal/issues/264) - **November/December 2017**
 
 **Retry**
 
@@ -42,7 +42,21 @@ Contains:
 - [#20](https://github.com/reportportal/reportportal/issues/20) Add feature to update test results in scope of one launch [re-run functionality]
 - [#264](https://github.com/reportportal/reportportal/issues/264) Retry and Rerun description
 
-## [Nested steps (BDD)](https://github.com/reportportal/reportportal/issues/275) -   **November/ December 2017**
+## Refactoring WS - **January/February 2018**
+
+In a process of a refactoring WS, we a planning to:
+
+- moving from a nonrelational database *Mongo DB* to a relational database *PostgreSQL*;
+- allocate synchronization jobs (delete old data, sync users, etc.) into separate service;
+- creation interface/common bus for BTS integrations;
+- providing a new role `GUEST`;
+
+Contains:
+- [#2](https://github.com/reportportal/reportportal/issues/2) Provide "guest" user type 
+- [#93](https://github.com/reportportal/reportportal/issues/93) Comparing test duration time between launches
+
+
+## [Nested steps (BDD)](https://github.com/reportportal/reportportal/issues/275) -   **March 2017**
 Finally, good news for BDD! We start to implement a decision for Behavior Driven Development strategy. If you follow the link, you can find a future design of a `Nested steps`.
 
 https://projects.invisionapp.com/share/6HDXXSBFC#/screens/258229715 
@@ -60,18 +74,6 @@ In order stay on the edge of JS development, and extend abilities to build bette
 Contains:
 - [#258](https://github.com/reportportal/reportportal/issues/258) [UI][Launches table widget] The column "No defect" is not displayed 
 
-## Refactoring WS - **January/February 2018**
-
-In a process of a refactoring WS, we a planning to:
-
-- moving from a nonrelational database *Mongo DB* to a relational database *PostgreSQL*;
-- allocate synchronization jobs (delete old data, sync users, etc.) into separate service;
-- creation interface/common bus for BTS integrations;
-- providing a new role `GUEST`;
-
-Contains:
-- [#2](https://github.com/reportportal/reportportal/issues/2) Provide "guest" user type 
-- [#93](https://github.com/reportportal/reportportal/issues/93) Comparing test duration time between launches
 
 ## Test Rail
 
