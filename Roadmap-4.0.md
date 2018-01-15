@@ -86,6 +86,8 @@ implement integration with TestRail, as another BTS system (post bugs and receiv
 - refactoring a UI form to post bugs
 - integration with JetBrains YourTrack
 - integration with Bugzilla
+- #294 Add possibility to choose screenshots / logs/ comment from group of selected failed steps when user post a bug in BTS
+
 
 ## Management board - **March 2018**
 
