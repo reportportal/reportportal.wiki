@@ -1,37 +1,15 @@
-![image](https://user-images.githubusercontent.com/30413511/33713020-901561c0-db5a-11e7-8b65-1e12ca52e2a8.png)
 
-* You can ask your questions in: [[Roadmap 4.0] Questions and discussion]( https://github.com/reportportal/reportportal/issues/265)
+* You can ask your questions in: [[Roadmap 6.0] Questions and discussion]( https://github.com/reportportal/reportportal/issues/265)
 * And please vote for related features with 👍🏻 - more likes it has, more priority it gains. 
 
-## Auto-Analysis - **October/December 2017**
-We are working on a new version of the Auto-Analysis which will be based on `Elastic Search` and utilize `Machine Learning` algorithms.
-We will index all error (and higher) logs, which belongs to test items, which have Defect type not equal to 'To investigate'.
-That gives capabilities to analyze new launches, considering historical data previous run. A mechanism of analyzer described in presentation:
-
-[Ru] Video [![Details about Machine Learning in ReportPortal.io](http://img.youtube.com/vi/GsmfLzQdgRs/0.jpg)](https://www.youtube.com/watch?v=GsmfLzQdgRs)
-
-[En] Video [![ReportPortal + Machine Learning details ](http://img.youtube.com/vi/d2ekWI2exZ4/0.jpg)](https://www.youtube.com/watch?v=d2ekWI2exZ4)
-
-
-Additional functions:
-- we changed a mechanism of AA;
-- an analyzer is represented by a separate micro-service, you can configure or remove it;
-- we added an ignore flag for a test item that is excluded its logs from an Auto-Analysis;
-- we added a special sign "AA" for test items;
-- we added a function to filter test items by AA;
+## Moving to REACT  - **January/February 2018**
+In order stay on the edge of JS development, and extend abilities to build better and more powerful UI, we plan to switch from BackBoneJS to ReactJS.
 
 Contains:
-- [#48](https://github.com/reportportal/reportportal/issues/48) [Auto-analysis] Special IGNORE flag for Analysis to skip item next time 
-- [#227](https://github.com/reportportal/reportportal/issues/227) When fail was investigated during run differently from previous runs the Auto Analysis will change it to previous runs' investigation result 
+- [#258](https://github.com/reportportal/reportportal/issues/258) [UI][Launches table widget] The column "No defect" is not displayed 
 
-## [Retry/Rerun](https://github.com/reportportal/reportportal/issues/264) - **November/December 2017**
 
-**Retry**
-
-In case when a User executes a one test several times in a one launch, the Report Portal will display such tests as a one step. A User can see all test items on a Step level with the same Unique ID and different numbers of execution as a one retried test item (`retry`) as it is shown on a pic. 
-![image](https://user-images.githubusercontent.com/30413511/32368527-0ee1cf5e-c097-11e7-9a18-162f15d1993f.png)
-
-Retries of a test aren`t calculated in statistic and also do not have a defect type. 
+## [Rerun](https://github.com/reportportal/reportportal/issues/264) 
 
 **Rerun**
 
@@ -42,24 +20,7 @@ Contains:
 - [#20](https://github.com/reportportal/reportportal/issues/20) Add feature to update test results in scope of one launch [re-run functionality]
 - [#264](https://github.com/reportportal/reportportal/issues/264) Retry and Rerun description
 
-## Moving to REACT  - **January/February 2018**
-In order stay on the edge of JS development, and extend abilities to build better and more powerful UI, we plan to switch from BackBoneJS to ReactJS.
 
-Contains:
-- [#258](https://github.com/reportportal/reportportal/issues/258) [UI][Launches table widget] The column "No defect" is not displayed 
-
-## Refactoring WS - **January/February 2018**
-
-In a process of a refactoring WS, we a planning to:
-
-- moving from a nonrelational database *Mongo DB* to a relational database *PostgreSQL*;
-- allocate synchronization jobs (delete old data, sync users, etc.) into separate service;
-- creation interface/common bus for BTS integrations;
-- providing a new role `GUEST`;
-
-Contains:
-- [#2](https://github.com/reportportal/reportportal/issues/2) Provide "guest" user type 
-- [#93](https://github.com/reportportal/reportportal/issues/93) Comparing test duration time between launches
 
 
 ## [Nested steps (BDD)](https://github.com/reportportal/reportportal/issues/275) -   **March 2017**
@@ -75,20 +36,6 @@ Contains:
 - [#13](https://github.com/reportportal/reportportal/issues/13) RP makes each keyword as a separate test in launch 
 
 
-
-## Test Rail
-
-implement integration with TestRail, as another BTS system (post bugs and receive status of it)
-
-## Refactoring BTS
-- creation an interface/common bus for BTS integrations;
-- a Jira OAuth
-- refactoring a UI form to post bugs
-- integration with JetBrains YourTrack
-- integration with Bugzilla
-- #294 Add possibility to choose screenshots / logs/ comment from group of selected failed steps when user post a bug in BTS
-
-
 ## Management board - **March 2018**
 
 We are planning to add a possibility to sort a projcts by:
@@ -98,6 +45,8 @@ We are planning to add a possibility to sort a projcts by:
 * number of launches;
 
 And also see all projects in a sections of Active/ Not active/ Personal.
+
+
 
 ## [Sub-launch view](https://github.com/reportportal/reportportal/issues/259) - **March/April 2018**
 
@@ -172,7 +121,7 @@ Contains:
  - [#53](https://github.com/reportportal/reportportal/issues/53) Need a hierarchical view with all test suites and test cases with latest results
  - [#62](https://github.com/reportportal/reportportal/issues/62) I need to find Test Case/Suite by name/tag in ALL launches
 
-## ML 2.0
+## ML 3.0
 Enhancement of ML based Auto-Analysis. Provide ability to configure all related parameters. So a new version of auto analysis allows to User make their custom rules, that improves level of results processing and quality of definition defect types. It will also include additional view in defect editor, with suggestions of related fails and prediction of most equal.
  
 Contains:
