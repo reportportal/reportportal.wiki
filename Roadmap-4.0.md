@@ -2,25 +2,29 @@
 * You can ask your questions in: [[Roadmap 6.0] Questions and discussion]( https://github.com/reportportal/reportportal/issues/265)
 * And please vote for related features with 👍🏻 - more likes it has, more priority it gains. 
 
-## Moving to REACT  - **January/February 2018**
+## Moving to REACT  - **October 2018**
 In order stay on the edge of JS development, and extend abilities to build better and more powerful UI, we plan to switch from BackBoneJS to ReactJS.
 
 Contains:
 - [#258](https://github.com/reportportal/reportportal/issues/258) [UI][Launches table widget] The column "No defect" is not displayed 
 
+## Moving to POSTGRESQL  - **October 2018**
+We plan to switch from MongoDB to PostgreSQL. 
 
-## [Rerun](https://github.com/reportportal/reportportal/issues/264) 
+## Management board - **March 2018**
 
-**Rerun**
+We are planning to add a possibility to sort a projcts by:
+* a creation date; 
+* a name in ascending and descending order;
+* a last launch date;
+* number of launches;
 
-`Rerun` is a `retry` on a launch level. This functionality allows a User to update results of the previous launch without `Merge`. Results of a new launch come directly to the already existing launch  with the same name and update the earliest launch with the recent results. 
+And also see all projects in a sections of Active/ Not active/ Personal.
 
-Contains:
-- [#13](https://github.com/reportportal/reportportal/issues/13) Add feature to update test results in scope of one launch [re-run functionality]
-- [#20](https://github.com/reportportal/reportportal/issues/20) Add feature to update test results in scope of one launch [re-run functionality]
-- [#264](https://github.com/reportportal/reportportal/issues/264) Retry and Rerun description
+## Statistics re-calculations
+Possibility to change test case status.
 
-
+## Accounting of methods
 
 
 ## [Nested steps (BDD)](https://github.com/reportportal/reportportal/issues/275) -   **March 2017**
@@ -36,16 +40,16 @@ Contains:
 - [#13](https://github.com/reportportal/reportportal/issues/13) RP makes each keyword as a separate test in launch 
 
 
-## Management board - **March 2018**
+## [Rerun](https://github.com/reportportal/reportportal/issues/264) 
 
-We are planning to add a possibility to sort a projcts by:
-* a creation date; 
-* a name in ascending and descending order;
-* a last launch date;
-* number of launches;
+**Rerun**
 
-And also see all projects in a sections of Active/ Not active/ Personal.
+`Rerun` is a `retry` on a launch level. This functionality allows a User to update results of the previous launch without `Merge`. Results of a new launch come directly to the already existing launch  with the same name and update the earliest launch with the recent results. 
 
+Contains:
+- [#13](https://github.com/reportportal/reportportal/issues/13) Add feature to update test results in scope of one launch [re-run functionality]
+- [#20](https://github.com/reportportal/reportportal/issues/20) Add feature to update test results in scope of one launch [re-run functionality]
+- [#264](https://github.com/reportportal/reportportal/issues/264) Retry and Rerun description
 
 
 ## [Sub-launch view](https://github.com/reportportal/reportportal/issues/259) - **March/April 2018**
@@ -106,6 +110,18 @@ Contains:
 - [#259](https://github.com/reportportal/reportportal/issues/259) Sub launch view: An alternative board shows summary for the current launch 
 
 
+## Tree view
+
+And possibilities to viewing of test case on a different environments.
+Contains:
+ - [#25](https://github.com/reportportal/reportportal/issues/25) Add "Tests History" tab 
+ - [#53](https://github.com/reportportal/reportportal/issues/53) Need a hierarchical view with all test suites and test cases with latest results
+ - [#62](https://github.com/reportportal/reportportal/issues/62) I need to find Test Case/Suite by name/tag in ALL launches
+
+
+## Organization and sub-projects
+We are planning to add new level under projects
+
 ## Status Page
 Status page is a default dashboard  with admin information about project. It is the identical page that situated on a Management board. Me plan to refactor that page and  make more useful and informative for Users. 
 After refactoring User can get useful widgets, that show dynamic of launches in the cross-section of releases, monthes or configurable filter.   
@@ -114,12 +130,9 @@ Contains:
  - [#132](https://github.com/reportportal/reportportal/issues/132) STATUS page: to have default dashboard for the project 
 
 
-## Tree view
+## Portfolio view
+Aggregated view of several projects  in a short summary page with widgets to get a quick view about projects results.
 
-Contains:
- - [#25](https://github.com/reportportal/reportportal/issues/25) Add "Tests History" tab 
- - [#53](https://github.com/reportportal/reportportal/issues/53) Need a hierarchical view with all test suites and test cases with latest results
- - [#62](https://github.com/reportportal/reportportal/issues/62) I need to find Test Case/Suite by name/tag in ALL launches
 
 ## ML 3.0
 Enhancement of ML based Auto-Analysis. Provide ability to configure all related parameters. So a new version of auto analysis allows to User make their custom rules, that improves level of results processing and quality of definition defect types. It will also include additional view in defect editor, with suggestions of related fails and prediction of most equal.
