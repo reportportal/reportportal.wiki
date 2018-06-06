@@ -14,18 +14,24 @@ We plan to switch from MongoDB to PostgreSQL.
 ## Management board - **March 2018**
 
 We are planning to add a possibility to sort a projcts by:
-* a creation date; 
-* a name in ascending and descending order;
-* a last launch date;
-* number of launches;
+* project name (contains, not contains, equals, not equals);
+* number of members (greater than or equal, less than or equal, equals);
+* number of launches (greater than or equal, less than or equal, equals);
+* last launch run (Today, Last 2 days, Last 7 days, Last 30 days, More than 30 days, Custom range);
+internal/personal project (internal, personal);
+* creation date (Today, Last 2 days, Last 7 days, Last 30 days, More than 30 days Custom range)
 
-And also see all projects in a sections of Active/ Not active/ Personal.
+On a list view add possibility to sorting data in ascending and descending order
+
+Contains:
+[#195](https://github.com/reportportal/reportportal/issues/195) KPI on Management board
+[#284](https://github.com/reportportal/reportportal/issues/284)
 
 ## Statistics re-calculations
 Possibility to change test case status.
 
 ## Accounting of methods
-
+[#311](https://github.com/reportportal/reportportal/issues/311) Launch statistics counts & Analysis counts does not match
 
 ## [Nested steps (BDD)](https://github.com/reportportal/reportportal/issues/275) -   **March 2017**
 Finally, good news for BDD! We start to implement a decision for Behavior Driven Development strategy. If you follow the link, you can find a future design of a `Nested steps`.
@@ -49,7 +55,7 @@ Contains:
 Contains:
 - [#13](https://github.com/reportportal/reportportal/issues/13) Add feature to update test results in scope of one launch [re-run functionality]
 - [#20](https://github.com/reportportal/reportportal/issues/20) Add feature to update test results in scope of one launch [re-run functionality]
-- [#264](https://github.com/reportportal/reportportal/issues/264) Retry and Rerun description
+- [#363](https://github.com/reportportal/reportportal/issues/363 ) RERUN functionality 
 
 
 ## [Sub-launch view](https://github.com/reportportal/reportportal/issues/259) - **March/April 2018**
