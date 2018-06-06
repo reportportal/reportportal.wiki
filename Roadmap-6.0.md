@@ -11,22 +11,6 @@ Contains:
 ## Moving to POSTGRESQL  - **October 2018**
 We plan to switch from MongoDB to PostgreSQL. 
 
-## Management board - **March 2018**
-
-We are planning to add a possibility to sort a projcts by:
-* project name (contains, not contains, equals, not equals);
-* number of members (greater than or equal, less than or equal, equals);
-* number of launches (greater than or equal, less than or equal, equals);
-* last launch run (Today, Last 2 days, Last 7 days, Last 30 days, More than 30 days, Custom range);
-internal/personal project (internal, personal);
-* creation date (Today, Last 2 days, Last 7 days, Last 30 days, More than 30 days Custom range)
-
-On a list view add possibility to sorting data in ascending and descending order
-
-Contains:
-[#195](https://github.com/reportportal/reportportal/issues/195) KPI on Management board
-[#284](https://github.com/reportportal/reportportal/issues/284)
-
 ## Statistics re-calculations
 Possibility to change test case status.
 
@@ -48,8 +32,6 @@ Contains:
 
 ## [Rerun](https://github.com/reportportal/reportportal/issues/264) 
 
-**Rerun**
-
 `Rerun` is a `retry` on a launch level. This functionality allows a User to update results of the previous launch without `Merge`. Results of a new launch come directly to the already existing launch  with the same name and update the earliest launch with the recent results. 
 
 Contains:
@@ -57,7 +39,7 @@ Contains:
 - [#20](https://github.com/reportportal/reportportal/issues/20) Add feature to update test results in scope of one launch [re-run functionality]
 - [#363](https://github.com/reportportal/reportportal/issues/363 ) RERUN functionality 
 
-## Management board - **March 2018**
+## Management board 
 
 We are planning to add a possibility to sort a projcts by:
 * project name (contains, not contains, equals, not equals);
