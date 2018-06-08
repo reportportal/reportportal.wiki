@@ -26,8 +26,8 @@ Contains:
 ## Statistics re-calculations
 Possibility to change a test cases status manually.
 
-[#400](https://github.com/reportportal/reportportal/issues/400) Marking failed tests as passed 
-[#127](https://github.com/reportportal/reportportal/issues/127)  Add ability to switch to test cases stats (Total, Passed, Failed, Skipped) in launches 
+ - [#400](https://github.com/reportportal/reportportal/issues/400) Marking failed tests as passed 
+ - [#127](https://github.com/reportportal/reportportal/issues/127)  Add ability to switch to test cases stats (Total, Passed, Failed, Skipped) in launches 
 
 ## Accounting of methods
 Now columns Total, Passed, Failed and Skipped on All launches view are counted in TEST CASES.
