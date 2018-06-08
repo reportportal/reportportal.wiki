@@ -44,7 +44,8 @@ Such accounting way is confusing a little bit for users. So we have decided to a
 In case methods will be included - all statistics is reflected with methods (in the table and in widgets);
 In case methods will be excluded - all statistics is reflected without methods (in the table and in widgets);
 
-[#311](https://github.com/reportportal/reportportal/issues/311) Launch statistics counts & Analysis counts does not match
+Contains:
+ - [#311](https://github.com/reportportal/reportportal/issues/311) Launch statistics counts & Analysis counts does not match
 
 ## [Rerun](https://github.com/reportportal/reportportal/issues/264) 
 
@@ -69,14 +70,14 @@ internal/personal project (internal, personal);
 On a list view add possibility to sorting data in ascending and descending order
 
 Contains:
-[#195](https://github.com/reportportal/reportportal/issues/195) KPI on Management board
-[#284](https://github.com/reportportal/reportportal/issues/284)
+ - [#195](https://github.com/reportportal/reportportal/issues/195) KPI on Management board
+ - [#284](https://github.com/reportportal/reportportal/issues/284) Add ability to send emails to all users 
 
 ## Bug assignment per-user
 
 Now you can integrate Report Portal instance with Bug tracking systems. We want to extend abilities of Report Portal and implement possibility to assign failures to a certain person for investigation also. 
 
-## [Sub-launch view](https://github.com/reportportal/reportportal/issues/259) - **March/April 2018**
+## [Sub-launch view](https://github.com/reportportal/reportportal/issues/259) 
 
 This is a principal new view of the launch. You can get a key information about a launch in a short summary page with widgets to get a quick view about launch results.
 
