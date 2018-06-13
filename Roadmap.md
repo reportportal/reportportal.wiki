@@ -1,4 +1,4 @@
-
+![](![image](https://user-images.githubusercontent.com/30413511/41355218-a1ef7328-6f29-11e8-92b4-ed4c20169834.png))
 * You can ask your questions in: [[Roadmap] Questions and discussion]( https://github.com/reportportal/reportportal/issues/265)
 * And please vote for related features with 👍🏻 - more likes it has, more priority it gains. 
 
