@@ -48,7 +48,7 @@ In case methods will be excluded - all statistics is reflected without methods (
 Contains:
  - [#311](https://github.com/reportportal/reportportal/issues/311) Launch statistics counts & Analysis counts does not match
 
-## [Rerun](https://github.com/reportportal/reportportal/issues/264) 
+## [Rerun](https://github.com/reportportal/reportportal/issues/363) 
 
 `Rerun` is a `retry` on a launch level. This functionality allows a User to update results of the previous launch without `Merge`. Results of a new launch come directly to the already existing launch  with the same name and update the earliest launch with the recent results. 
 
