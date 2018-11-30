@@ -1,5 +1,5 @@
 
-![image](https://user-images.githubusercontent.com/30413511/41355314-dd7f9300-6f29-11e8-979b-0aeac123c86c.png)
+![roadmap 2019](https://user-images.githubusercontent.com/30413511/49282111-5b16d300-f49f-11e8-915e-f5f570933c2c.png)
 * You can ask your questions in: [[Roadmap] Questions and discussion]( https://github.com/reportportal/reportportal/issues/265)
 * And please vote for related features with 👍🏻 - more likes it has, more priority it gains. 
 
