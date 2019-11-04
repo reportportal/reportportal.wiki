@@ -1,23 +1,67 @@
-# Migration without saving data
-  Simply use new versions of ReportPortal services. Can be found [here](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml).
-# Settings migration
-  Migration of projects, users, server settings only. Bug tracking systems configurations, launches, items, logs are ignored.
-  If ReportPortal is going to be deployed in Docker there can be used the next [docker-compose ](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml) file. It contains a different service [(reportportal/clear-migrations)](https://cloud.docker.com/u/reportportal/repository/docker/reportportal/clear-migrations) with initial sql scripts without default projects and a service [(reportportal/settings-migration)](https://cloud.docker.com/u/reportportal/repository/docker/reportportal/settings-migration) that will migrate users, projects and settings from MongoDb to PostgreSQL. Nothing should be done except running docker-compose up. Migration of such data is pretty fast comparing to the full migration.
-*** 
-### Useful environment variables
+# Deploy without migrating data. 
+  Deploy ReportPortal using updated [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml) file. There are some difference comparing to v.4. Service consul is removed. Http communication between services replaced with RabbitMQ. MongoDB is fully replaced with PostgreSQL 12. Changed an approach of binary data storing. There are two ways of binary data storing are now supported. 
+1. Filesystem. Binary data is stored in directories on the local filesystem.
+2. [MinIO](https://min.io) High Performance Object Storage
 
-| **Environment variable**    | **Description**       |
-|----------------------|-------------------------------|
-| RP_USER_KEEPFROM     |Keep users from last login date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30' |
-| RP_POOL_COREPOOLSIZE |Core pool size of task executor. Default 6|
-| RP_POOL_MAXPOOLSIZE  |Max pool size of task executor. Default 8 |
-| RP_MONGODB_URI       |MongoDB URI|
-| RP_DB_URL          |PostgreSQL URL  |
-| RP_DB_USER                 | PostgreSQL user |
-| RP_DB_PASS                 | PostgreSQL password |
-| RP_MINIO_ENDPOINT                |Minio storage endpoint |
-| RP_MINIO_ACCESSKEY        |Minio storage access key|
-| RP_MINIO_SECRETKEY               |Minio storage secret key|
+To configure it is used next environment variables:
+
+| **Environment variable**       | **Description**       |
+|--------------------------------|-------------------------------|
+| RP_BINARYSTORE_TYPE            |('filesystem', 'minio')|
+| RP_BINARYSTORE_PATH            |Only for filesystem. Relative path to binary data inside container|
+| RP_BINARYSTORE_MINIO_ENDPOINT  |Minio endpoint|
+| RP_BINARYSTORE_MINIO_ACCESSKEY |Minio access key|
+| RP_BINARYSTORE_MINIO_SECRETKEY |Minio secret key |
+
+The next variables are used to configure RabbitMQ server:
+
+| **Environment variable**       | **Description**       |
+|--------------------------------|-------------------------------|
+| RP_AMQP_ADDRESSES              |RabbitMQ server address|
+| RP_AMQP_API-ADDRESSES          |RabbitMQ management address |
+| RP_AMQP_QUEUES                 |Size of queues for Async reporting. Default is 10|
+| RP_AMQP_QUEUESPERPOD           |Only for cluster deploy|
+
+The next variables are used to configure PostgreSQL server: 
+ 
+| **Environment variable**       | **Description**       |
+|--------------------------------|-------------------------------|
+| RP_DB_URL                      |PostgreSQL server URL|
+| RP_DATASOURCE_MAXIMUMPOOLSIZE  |Connections opened to the server|
+
+# Initial data migration
+
+Deployment with initial data migration includes Projects, Users, Server settings, Auth configs, Filters, Widgets, Dashboard migrated from ReportPortal v.4
+
+## Docker deployment
+To deploy ReportPortal in docker with initial data migration should be used the next [docker-compose ](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml) file. It uses a little bit different initial database scripts. Also it includes an addition service (settings-migration) that migrates data.
+The service needs for about 8GB RAM and is automatically removed after executing. 
+The next variables are used to configure the settings-migration:
+
+| **Environment variable**       | **Description**       |
+|--------------------------------|-------------------------------|
+| RP_DB_URL                      |PostgreSQL server URL|
+| RP_DATASOURCE_MAXIMUMPOOLSIZE  |Connections opened to the server|
+| RP_POOL_COREPOOLSIZE           |Core pool size of settings-migration task executor. Default 6|
+| RP_POOL_MAXPOOLSIZE            |Max pool size of settings-migration task executor. Default 8 |
+| RP_MONGODB_URI                 |MongoDB URI to running Mongo server with ReportPortal v.4 data|
+| RP_MONGODB_DATABASE            |The name of ReportPortal database in MongoDB|
+| RP_USER_KEEPFROM               |Keeps users from last login date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30' |
+| RP_BINARYSTORE_TYPE              |(filesystem, minio) |
+| RP_BINARYSTORE_MINIO_ENDPOINT                |Minio storage endpoint |
+| RP_BINARYSTORE_MINIO_ACCESSKEY               |Minio storage access key|
+| RP_BINARYSTORE_MINIO_SECRETKEY               |Minio storage secret key|
+| RP_BINARYSTORE_PATH               |Only for filesystem type. Path inside settings-migration container for storing data. It should be mapped to the filesystem outside docker, so the api can be mapped on the same directory to find files|
+| RP_BINARYSTORE_CONATINER_PATH               |Only for filesystem type. Path inside api container. This path is stored in database. Should be equals to RP_BINARYSTORE_PATH in api service|
+
+## Following migration status
+
+The status of settings migration can be retrieved from setting-migration logs or from PostgreSQL database table. 
+
+* **batch_job_execution** - contains the whole job status
+* **batch_step_execution** - contains each step status 
+
+More information about tables can be found [here](https://docs.spring.io/spring-batch/docs/current/reference/html/schema-appendix.html).
 
 # Full data migration
 
