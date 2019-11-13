@@ -1,4 +1,17 @@
-# Deploy without migrating data. 
+# About ReportPortal v5
+
+ ReportPortal v5 introduces a number of huge differences comparing to previous versions:
+* Consul is removed
+* MongoDB is replaced with Postgres 12
+* RabbitMQ is introduced as a bus between client and api
+* RabbitMQ is introduced as a bus for services inner communication
+* Kubernetes support is introduced
+* Binary (File) data storage has been decoupled from database. The following options are available: **Filesystem** (_Binary data is stored in directories on the local filesystem_), **Minio** (_[MinIO](https://min.io) High Performance Object Storage_)
+
+# Data migration
+## Before migration
+  
+## Clear deployment without data migration. 
   Deploy ReportPortal using updated [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml) file. There are some difference comparing to v.4. Service consul is removed. Http communication between services replaced with RabbitMQ. MongoDB is fully replaced with PostgreSQL 12. Changed an approach of binary data storing. There are two ways of binary data storing are now supported. 
 1. Filesystem. Binary data is stored in directories on the local filesystem.
 2. [MinIO](https://min.io) High Performance Object Storage
@@ -30,7 +43,7 @@ The next variables are used to configure PostgreSQL server:
 | RP_DATASOURCE_MAXIMUMPOOLSIZE  |Connections opened to the server|
 
 # Initial data migration
-
+Migration to version 5 is 
 Deployment with initial data migration includes Projects, Users, Server settings, Auth configs, Filters, Widgets, Dashboard migrated from ReportPortal v.4
 
 ## Docker deployment
@@ -71,7 +84,7 @@ To run data migration use the next [docker-compose](https://github.com/reportpor
 ### Attention!
 For data migration services is needed at least 8GB RAM.
 While data is migrating it is not recommended to use ReportPortal. For faster migration all db indexes are temporary removed. Queries of retrieving launches are extremely low while migration. 
-For 1.5TB MongoDB database estimated migration duration is ... To improve migration time can be used some Postgres official [Performance Tips](https://www.postgresql.org/docs/12/populate.html).
+For 1.5TB MongoDB database estimated migration duration is ...
 
 Environment variables from settings migration are applied as well. Also, there are some addition environment variables:
 
