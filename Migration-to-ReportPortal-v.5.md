@@ -72,7 +72,7 @@ Execute [docker-compose.yml](https://github.com/reportportal/reportportal/blob/m
 ## 2.1 Full data migration 
 Includes [configuration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#reportportal-configuration-only) + Launches/Items/Logs/Attachments.
 
-### !!! ATTENTION
+### IMPORTANT
 * Migration service needs at least 8GB of RAM.
 * It's highly recommended to make a MongoDB backup before migration. Data migration service makes some changes to MongoDB. It creates several indexes and an additional collection.
 * It is recommended to stop service-api to speed up data migration.
