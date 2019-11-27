@@ -48,7 +48,7 @@
 The following steps should be done to migrate configuration:
 1. Running MongoDB with ReportPortal v.4 data
 2. Running at least PostgreSQL and Minio from [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml)
-3. Properly configured migration service from [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml)
+3. Properly configured 'server-migration' service from [docker-compose.yml](https://github.com/pbortnik/data-migration/blob/settings-migration/docker-compose.yml)
 
 ### Migration service configuration
 | **Environment variable**       | **Description**       |
@@ -67,7 +67,7 @@ The following steps should be done to migrate configuration:
 | RP_BINARYSTORE_PATH               |Only for filesystem type. Path inside settings-migration container for storing data. It should be mapped to the filesystem outside docker, so the api can be mapped on the same directory to find files|
 | RP_BINARYSTORE_CONATINER_PATH               |Only for filesystem type. Path inside api container. This path is stored in database. Should be equals to RP_BINARYSTORE_PATH in api service|
 
-Execute [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml). It runs a migration service. Configuration migration is pretty fast. Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#following-migration-status) to make sure that migration is finished.
+Execute [docker-compose.yml](https://github.com/pbortnik/data-migration/blob/settings-migration/docker-compose.yml). It deploys ReportPortal v5 and runs a migration service. Configuration migration is pretty fast. Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#following-migration-status) to make sure that migration is finished.
 
 ## 2.1 Full data migration 
 Includes [configuration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#reportportal-configuration-only) + Launches/Items/Logs/Attachments.
@@ -83,7 +83,7 @@ Includes [configuration](https://github.com/reportportal/reportportal/wiki/Migra
 
 The following steps should be done for data migration:
 1. [Configuration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#reportportal-configuration-only) migration must be finished.
-2. Properly configured migration service from [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml) 
+2. Properly configured data-migration migration service from [docker-compose.yml](https://github.com/pbortnik/data-migration/blob/data-migration/docker-compose.yml) 
  
 ### Data migration configuration
 
@@ -96,7 +96,7 @@ The following steps should be done for data migration:
 | RP_LOG_KEEPFROM (required)            |Keep logs from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30' |
 | RP_ATTACH_KEEPFROM (required)         |Keep attachments from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30'|
 
-Execute [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml). It runs a data migration service. Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#following-migration-status) to make sure that migration is finished.
+Execute [docker-compose.yml](https://github.com/pbortnik/data-migration/blob/data-migration/docker-compose.yml). It runs a data-migration service. Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#following-migration-status) to make sure that migration is finished.
 
 ## Checking migration status
 1. Service stops after migration finished.
