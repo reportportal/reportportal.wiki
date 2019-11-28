@@ -9,6 +9,11 @@
 * Binary (File) data storage has been decoupled from database. The following options are available: **Filesystem** (_Binary data is stored in directories on the local filesystem_), **Minio** (_[MinIO](https://min.io) High Performance Object Storage_)
 
 # Deploying ReportPortal v.5
+* [1. Clear deployment without data migration from v.4 ](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#1-clear-deployment-without-data-migration-from-v4)
+* [2. ReportPortal configuration migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#2-reportportal-configuration-migration)
+  * [2.1. Full data migration ](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#21-full-data-migration)
+
+
   
 ## 1. Clear deployment without data migration from v.4 
   Deploy ReportPortal using a new [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml) file. Minio is used as a data store by default.
