@@ -10,46 +10,111 @@
 
 # Deploying ReportPortal v.5
 * [1. Clear deployment without data migration from v.4 ](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#1-clear-deployment-without-data-migration-from-v4)
-* [2. ReportPortal configuration migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#2-reportportal-configuration-migration)
+* [2. Data migration from v4 to v5](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#2-reportportal-configuration-migration)
   * [2.1. Full data migration ](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#21-full-data-migration)
 
 
   
 ## 1. Clear deployment without data migration from v.4 
-  Deploy ReportPortal using a new [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml) file. Minio is used as a data store by default.
+  Deploy ReportPortal using a new v5 [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml) file. Minio is used as a data store by default.
 
 
-### Binary (file) data configuration
+### Binary (file) data storage
 
-| **Environment variable**       | **Description**       |
-|--------------------------------|-------------------------------|
-| RP_BINARYSTORE_TYPE            |('filesystem', 'minio')|
-| RP_BINARYSTORE_PATH            |Only for filesystem. Relative path to binary data inside container|
-| RP_BINARYSTORE_MINIO_ENDPOINT  |Minio endpoint|
-| RP_BINARYSTORE_MINIO_ACCESSKEY |Minio access key|
-| RP_BINARYSTORE_MINIO_SECRETKEY |Minio secret key |
+Strongly recommend to use (MinIO)[https://min.io/] for binary storage. But also there is a file system option available. 
+
+Docker-Compose by default contains configuration for MinIO. For security reasons recommended to change `ACCESSKEY` and `SECRETKEY`
+
+**MinIO configuration**
+
+If required update lines in `API > environment` and `UAT > environment` containers
+```yml
+    environment:
+      - RP_BINARYSTORE_TYPE=minio
+      - RP_BINARYSTORE_MINIO_ENDPOINT=http://minio:9000
+      - RP_BINARYSTORE_MINIO_ACCESSKEY=minio
+      - RP_BINARYSTORE_MINIO_SECRETKEY=minio123
+```
+
+**File system configuration**
+
+In this case, by default, files will be stored in API container. In order not to lose files after API restart create volume on file system.
+
+Add lines for `API` and `UAT` container:
+```yml
+    volumes:
+      - ./data/storage:/data/storage
+```
+And add configuration
+```yml
+    environment:
+      - RP_BINARYSTORE_TYPE=filesystem
+      - RP_BINARYSTORE_PATH=/data/storage #Relative path to binary data inside container (from volumes above)
+```
 
 ### RabbitMQ server configuration
 
-| **Environment variable**       | **Description**       |
-|--------------------------------|-------------------------------|
-| RP_AMQP_ADDRESSES              |RabbitMQ server address|
-| RP_AMQP_API-ADDRESSES          |RabbitMQ management address |
-| RP_AMQP_QUEUES                 |Size of queues for Async reporting. Default is 10|
-| RP_AMQP_QUEUESPERPOD           |Only for cluster deploy|
+ReportPortal API contains default configuration for RabbitMQ. If you use default docker-compose, then nothing to change.
+
+If you have different configuration for RabbitMQ (you have separate RabbitMQ service).
+If so, add next configurations:
+
+`API` container:
+```yml
+    environment:
+      - RP_AMQP_ADDRESSES=amqp://user:pass@host:port  #RabbitMQ server address
+      - RP_AMQP_API-ADDRESSES=http://apiuser:apipass@host:apiport/api #RabbitMQ management address
+      - RP_AMQP_QUEUES=10 #Size of queues for Async reporting. Default is 10
+      - RP_AMQP_QUEUESPERPOD=10 #Only for cluster deploy
+```
+
+`analyzer` container:
+```yml
+    environment:
+      - AMQP_URL =amqp://user:pass@host:port  #RabbitMQ server address
+```
+
 
 ### PostgreSQL configuration 
- 
-| **Environment variable**       | **Description**       |
-|--------------------------------|-------------------------------|
-| RP_DB_URL                      |PostgreSQL server URL|
-| RP_DATASOURCE_MAXIMUMPOOLSIZE  |Connections opened to the server. 27 by default|
 
-## 2. ReportPortal configuration migration
+ReportPortal API contains default configuration for PostgreSQL. If you use default docker-compose, then nothing to change.
 
-* Migration includes Projects, Users, Server settings, Auth configs, Dashboard, Widgets, Filters of ReportPortal v.4. 
-* Does **NOT** include Launches/Items/Logs/Attachments.
+If you have different configuration for PostgreSQL (you have separate PostgreSQL service).
+If so, add next configurations:
 
+`API` container:
+```yml
+    environment:
+      - RP_DB_URL=jdbc:postgresql://host:port/name # where name= name of db
+      - RP_DB_USER=rpuser # enter yours
+      - RP_DB_PASS=rpuser # enter yours
+      - RP_DATASOURCE_MAXIMUMPOOLSIZE=27 # Connections opened to the server. 27 by default
+```
+
+`uat` container:
+```yml
+    environment:
+      - RP_DB_URL=jdbc:postgresql://host:port/name # where name= name of db
+      - RP_DB_USER=rpuser # enter yours
+      - RP_DB_PASS=rpuser # enter yours
+      - RP_DATASOURCE_MAXIMUMPOOLSIZE=27 # Connections opened to the server. 27 by default
+```
+
+
+
+## 2. Data migration from v4 to v5
+
+Migration process splitted in 2 options: 
+* **Configurational Migration** includes: `Projects, Users, Server settings, Auth configs, Dashboard, Widgets, Filters`.
+* **Data Migration** includes: `Projects, Users, Server settings, Auth configs, Dashboard, Widgets, Filters` + `Launches, Items, Logs, Attachments`
+
+
+
+### 2.1 Preconditions for data migration
+
+
+
+### 2.2 Migrate First part - configuration and structure
 The following steps should be done to migrate configuration:
 1. Running MongoDB with ReportPortal v.4 data
 2. Running at least PostgreSQL and Minio from [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml)
