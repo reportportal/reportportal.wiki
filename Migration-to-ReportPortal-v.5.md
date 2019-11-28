@@ -104,71 +104,123 @@ If so, add next configurations:
 
 ## 2. Data migration from v4 to v5
 
-Migration process splitted in 2 options: 
-* **Configurational Migration** includes: `Projects, Users, Server settings, Auth configs, Dashboard, Widgets, Filters`.
-* **Data Migration** includes: `Projects, Users, Server settings, Auth configs, Dashboard, Widgets, Filters` + `Launches, Items, Logs, Attachments`
-
-
-
-### 2.1 Preconditions for data migration
-
-
-
-### 2.2 Migrate First part - configuration and structure
-The following steps should be done to migrate configuration:
-1. Running MongoDB with ReportPortal v.4 data
-2. Running at least PostgreSQL and Minio from [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml)
-3. Properly configured 'server-migration' service from [docker-compose.yml](https://github.com/pbortnik/data-migration/blob/settings-migration/docker-compose.yml)
-
-### Migration service configuration
-| **Environment variable**       | **Description**       |
-|--------------------------------|-------------------------------|
-| RP_DB_URL (required)                      |PostgreSQL server URL|
-| RP_USER_KEEPFROM (required)              |Keeps users from last login date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30' |
-| RP_MONGODB_URI (required)                 |MongoDB URI to MongoDB server|
-| RP_DATASOURCE_MAXIMUMPOOLSIZE  |Connections opened to the server|
-| RP_POOL_COREPOOLSIZE           |Core pool size of service task executor. Default 6|
-| RP_POOL_MAXPOOLSIZE            |Max pool size of service task executor. Default 8 |
-| RP_MONGODB_DATABASE            |ReportPortal database name in MongoDB|
-| RP_BINARYSTORE_TYPE              |(filesystem, minio) |
-| RP_BINARYSTORE_MINIO_ENDPOINT                |Minio storage endpoint |
-| RP_BINARYSTORE_MINIO_ACCESSKEY               |Minio storage access key|
-| RP_BINARYSTORE_MINIO_SECRETKEY               |Minio storage secret key|
-| RP_BINARYSTORE_PATH               |Only for filesystem type. Path inside settings-migration container for storing data. It should be mapped to the filesystem outside docker, so the api can be mapped on the same directory to find files|
-| RP_BINARYSTORE_CONATINER_PATH               |Only for filesystem type. Path inside api container. This path is stored in database. Should be equals to RP_BINARYSTORE_PATH in api service|
-
-Execute [docker-compose.yml](https://github.com/pbortnik/data-migration/blob/settings-migration/docker-compose.yml). It deploys ReportPortal v5 and runs a migration service. Configuration migration is pretty fast. Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#following-migration-status) to make sure that migration is finished.
-
-## 2.1 Full data migration 
-Includes [configuration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#reportportal-configuration-only) + Launches/Items/Logs/Attachments.
-
-### IMPORTANT
+### ‼️ IMPORTANT
 * Migration service needs at least 8GB of RAM.
 * It's highly recommended to make a MongoDB backup before migration. Data migration service makes some changes to MongoDB. It creates several indexes and an additional collection.
 * It is recommended to stop service-api to speed up data migration.
 * Using ReportPortal is not recommended while migration. ReportPortal is extremely slow now cause PostgreSQL indexes are temporary removed till the end of migration.
-* Reporting is not recommended. It may cause conflicts.   
-* Specify date form which data will be migrated using [env variables](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#data-migration-configuration).
-* Be prepared for pretty long migration. It takes for about ... to migrate 1.5TB database at 8-core machine.
+* Data Reporting is not recommended at the time of migration. It may cause conflicts.   
+* Specify date form which data will be migrated using [env variables](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#data-migration-configuration).
+* Be prepared for pretty long migration. It takes for about 72h to migrate 1.5TB database at 8-core machine, based on our experience.
+
+
+Migration process splitted in 2 options: 
+* **Configurational Migration** includes: `Projects, Users, Server settings, Auth configs, Dashboard, Widgets, Filters`.
+* **Data Migration** includes: `Projects, Users, Server settings, Auth configs, Dashboard, Widgets, Filters` + `Launches, Items, Logs, Attachments`
+
+> Configurational migration works in a minutes. And if you don't need to migrate all data, but only project configs. It will be used as first step of Full Data migration.
+
+
+### 2.1 Preconditions for data migration
+
+The following steps should be done to migrate configuration:
+1. Running MongoDB with v.4 data (you don't need ReportPortal v4 running itself)
+2. Running PostgreSQL and MinIO (you don't need ReportPortal v5 running itself)
+3. Configure 'server-migration' service from [docker-compose.yml](https://github.com/pbortnik/data-migration/blob/settings-migration/docker-compose.yml). It contains all RPv5 services, which will start after successful migration.
+4. User configuration details from section below
+
+
+### 2.2 Migrate configuration
+
+#### 'server-migration' configuration
+
+```yml
+  server-migration:
+    image: pbortnik/server-migration:latest
+    depends_on:
+      migrations:
+        condition: service_started
+      minio:
+        condition: service_healthy
+    environment:
+      # Postgres params
+      RP_DB_HOST: postgres
+      # RP_DB_PORT: 5432
+      # RP_DB_NAME: reportportal
+
+      RP_BINARYSTORE_TYPE: minio
+      RP_BINARYSTORE_MINIO_ENDPOINT: http://minio:9000
+      RP_BINARYSTORE_MINIO_ACCESSKEY: minio
+      RP_BINARYSTORE_MINIO_SECRETKEY: minio123
+
+      ## Keep users from last login date in ISO_LOCAL_DATE (yyyy-MM-dd)
+      RP_USER_KEEPFROM: '2019-03-30'
+      # Mongodb params
+      RP_MONGODB_DATABASE: reportportal
+      RP_MONGODB_URI: mongodb://user:password@host:port
+      # RP_DATASOURCE_MAXIMUMPOOLSIZE=   #  |Connections opened to the server|
+      # RP_POOL_COREPOOLSIZE=6           #  |Core pool size of service task executor. Default 6|
+      # RP_POOL_MAXPOOLSIZE=8            #  |Max pool size of service task executor. Default 8 |
+      # RP_BINARYSTORE_PATH=             #  |Only for filesystem type. Path inside settings-migration container for storing data. It should be mapped to the filesystem outside docker, so the api can be mapped on the same directory to find files|
+      # RP_BINARYSTORE_CONATINER_PATH=   #  |Only for filesystem type. Path inside api container. This path is stored in database. Should be equals to RP_BINARYSTORE_PATH in api service|
+```
+Now start configured [docker-compose.yml](https://github.com/pbortnik/data-migration/blob/settings-migration/docker-compose.yml). 
+```bash
+$> docker-compose -p reportportal up -d --force-recreate
+```
+It deploys ReportPortal v5 and runs a migration service. Configuration migration is pretty fast. 
+Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#checking-migration-status) to make sure that migration is finished.
+
+## 2.1 Full data migration 
+Includes [configuration migration]https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#22-migrate-configuration) + `Launches, Items, Logs, Attachments.
 
 The following steps should be done for data migration:
-1. [Configuration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#reportportal-configuration-only) migration must be finished.
-2. Properly configured data-migration migration service from [docker-compose.yml](https://github.com/pbortnik/data-migration/blob/data-migration/docker-compose.yml) 
+1. Make sure you successfully run [Configuration-migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#22-migrate-configuration), and it must be finished.
+2. Now configure `data-migration` service from [docker-compose.yml](https://github.com/pbortnik/data-migration/blob/data-migration/docker-compose.yml) 
+3. Follow configuration details below
  
+
 ### Data migration configuration
 
-[Migration service configuration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#migration-service-configuration) +
 
-| **Environment variable** | **Description**       |
-|--------------------------|-------------------------------|
-| RP_LAUNCH_KEEPFROM (required)         |Keep launches from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30'|
-| RP_TEST_KEEPFROM (required)           |Keep test from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30'|
-| RP_LOG_KEEPFROM (required)            |Keep logs from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30' |
-| RP_ATTACH_KEEPFROM (required)         |Keep attachments from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30'|
+```yml
+  data-migration:
+    image: pbortnik/data-migration:latest
+    #volumes:
+    #  - ./data/storage:/data/storage
+    environment:
+      # Postgres params
+      RP_DB_HOST: postgres
+      # RP_DB_PORT: 5432
+      # RP_DB_NAME: reportportal
+      # Api containreg binarystore path
+      # RP_BINARYSTORE_CONTAINER_PATH: /data/storage
+      # RP_BINARYSTORE_PATH: /data/storage
+      RP_BINARYSTORE_TYPE: minio
+      RP_BINARYSTORE_MINIO_ENDPOINT: http://minio:9000
+      RP_BINARYSTORE_MINIO_ACCESSKEY: minio
+      RP_BINARYSTORE_MINIO_SECRETKEY: minio123
 
-Execute [docker-compose.yml](https://github.com/pbortnik/data-migration/blob/data-migration/docker-compose.yml). It runs a data-migration service. Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#following-migration-status) to make sure that migration is finished.
+      # Users with last loging later than will be migrated
+      RP_LAUNCH_KEEPFROM: '2019-03-30'     # Keep launches from date in ISO_LOCAL_DATE (yyyy-MM-dd)
+      RP_TEST_KEEPFROM: '2019-03-30'       # Keep test from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30'
+      RP_LOG_KEEPFROM: '2019-03-30'        # Keep logs from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30'
+      RP_ATTACH_KEEPFROM: '2019-03-30'     # Keep attachments from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30'
 
-## Checking migration status
+      # Mongo params
+      RP_MONGODB_DATABASE: reportportal
+      RP_MONGODB_URI: mongodb://user:password@host:port
+```
+
+Now start configured [docker-compose.yml](docker-compose.yml](https://github.com/pbortnik/data-migration/blob/data-migration/docker-compose.yml). 
+```bash
+$> docker-compose -p reportportal up -d --force-recreate
+```
+It runs a `Data-Migration` service. It can take a while, so now you have time for vacation.
+Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#checking-migration-status) to make sure that migration is finished.
+
+
+## 3. Checking migration status
 1. Service stops after migration finished.
 2. Check migration status in **batch_job_execution** - table in PostgreSQL 
 3. Check migration status for each step (e.g. Launch) in **batch_step_execution** - table in PostgreSQL 
