@@ -8,7 +8,7 @@
 * Kubernetes support is introduced
 * Binary (File) data storage has been decoupled from database. The following options are available: **Filesystem** (_Binary data is stored in directories on the local filesystem_), **Minio** (_[MinIO](https://min.io) High Performance Object Storage_)
 
-# Deploying ReportPortal v.5
+# Deploying ReportPortal v.5 with migrated data
 * [1. Clear deployment without data migration from v.4 ](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#1-clear-deployment-without-data-migration-from-v4)
   * [Binary (file) data storage](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#binary-file-data-storage)
   * [RabbitMQ server configuration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#rabbitmq-server-configuration)
@@ -21,7 +21,7 @@
 
 
   
-## 1. Clear deployment without data migration from v.4 
+## 1. Clear deployment with NO data migration from v.4 
   Deploy ReportPortal using a new v5 [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml) file. Minio is used as a data store by default.
 
 
