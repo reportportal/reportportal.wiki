@@ -16,7 +16,8 @@
 * [2. Data migration from v4 to v5](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#2-data-migration-from-v4-to-v5)
   * [2.1 Preconditions for data migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#21-preconditions-for-data-migration)
   * [2.2 Migrate configuration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#22-migrate-configuration)
-  * [2.3 Full data migration]()
+  * [2.3 Full data migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#23-full-data-migration)
+* [3. Checking migration status](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#3-checking-migration-status)
 
 
   
