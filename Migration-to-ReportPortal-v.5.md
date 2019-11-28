@@ -10,8 +10,13 @@
 
 # Deploying ReportPortal v.5
 * [1. Clear deployment without data migration from v.4 ](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#1-clear-deployment-without-data-migration-from-v4)
-* [2. Data migration from v4 to v5](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#2-reportportal-configuration-migration)
-  * [2.1. Full data migration ](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#21-full-data-migration)
+  * [Binary (file) data storage](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#binary-file-data-storage)
+  * [RabbitMQ server configuration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#rabbitmq-server-configuration)
+  * [PostgreSQL configuration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#postgresql-configuration)
+* [2. Data migration from v4 to v5](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#2-data-migration-from-v4-to-v5)
+  * [2.1 Preconditions for data migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#21-preconditions-for-data-migration)
+  * [2.2 Migrate configuration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#22-migrate-configuration)
+  * [2.3 Full data migration]()
 
 
   
@@ -171,8 +176,8 @@ $> docker-compose -p reportportal up -d --force-recreate
 It deploys ReportPortal v5 and runs a migration service. Configuration migration is pretty fast. 
 Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#checking-migration-status) to make sure that migration is finished.
 
-## 2.1 Full data migration 
-Includes [configuration migration]https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#22-migrate-configuration) + `Launches, Items, Logs, Attachments.
+## 2.3 Full data migration 
+Includes [configuration migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#2-data-migration-from-v4-to-v5) + `Launches, Items, Logs, Attachments.
 
 The following steps should be done for data migration:
 1. Make sure you successfully run [Configuration-migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#22-migrate-configuration), and it must be finished.
