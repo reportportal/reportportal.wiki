@@ -9,7 +9,7 @@
 * Binary (File) data storage has been decoupled from database. The following options are available: **Filesystem** (_Binary data is stored in directories on the local filesystem_), **Minio** (_[MinIO](https://min.io) High Performance Object Storage_)
 
 # Deploying ReportPortal v.5 with migrated data
-* [1. Clear deployment without data migration from v.4 ](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#1-clear-deployment-without-data-migration-from-v4)
+* [1. Clear deployment without data migration from v.4 ](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#1-clear-deployment-with-no-data-migration-from-v4)
   * [Binary (file) data storage](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#binary-file-data-storage)
   * [RabbitMQ server configuration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#rabbitmq-server-configuration)
   * [PostgreSQL configuration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#postgresql-configuration)
