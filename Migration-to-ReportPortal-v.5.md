@@ -175,7 +175,7 @@ Now start configured [docker-compose.yml](https://github.com/pbortnik/data-migra
 $> docker-compose -p reportportal up -d --force-recreate
 ```
 It deploys ReportPortal v5 and runs a migration service. Configuration migration is pretty fast. 
-Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#checking-migration-status) to make sure that migration is finished.
+Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#3-checking-migration-status) to make sure that migration is finished.
 
 ## 2.3 Full data migration 
 Includes [configuration migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#2-data-migration-from-v4-to-v5) + `Launches, Items, Logs, Attachments.
@@ -223,7 +223,7 @@ Now start configured [docker-compose.yml](docker-compose.yml](https://github.com
 $> docker-compose -p reportportal up -d --force-recreate
 ```
 It runs a `Data-Migration` service. It can take a while, so now you have time for vacation.
-Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#checking-migration-status) to make sure that migration is finished.
+Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#3-checking-migration-status) to make sure that migration is finished.
 
 
 ## 3. Checking migration status
