@@ -218,7 +218,7 @@ The following steps should be done for data migration:
       RP_MONGODB_URI: mongodb://user:password@host:port
 ```
 
-Now start configured [docker-compose.yml](docker-compose.yml](https://github.com/pbortnik/data-migration/blob/data-migration/docker-compose.yml). 
+Now start configured [docker-compose.yml](https://github.com/pbortnik/data-migration/blob/data-migration/docker-compose.yml). 
 ```bash
 $> docker-compose -p reportportal up -d --force-recreate
 ```
