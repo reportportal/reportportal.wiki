@@ -175,7 +175,7 @@ Now start configured [docker-compose.yml](https://github.com/pbortnik/data-migra
 $> docker-compose -p reportportal up -d --force-recreate
 ```
 It deploys ReportPortal v5 and runs a migration service. Configuration migration is pretty fast. 
-Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#3-checking-migration-status) to make sure that migration is finished.
+Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#3-checking-migration-status) to make sure that migration is finished. Notice, that in v.5 is added a new cleaning job that removes all launches older than 3 month. It is a configuration in project settings. If you need to store launches older than 3 month it is recommended to change project settings after server migration.
 
 ## 2.3 Full data migration 
 Includes [configuration migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#2-data-migration-from-v4-to-v5) + `Launches, Items, Logs, Attachments.
