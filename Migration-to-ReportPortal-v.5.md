@@ -22,18 +22,18 @@
 
   
 ## 1. Clear deployment with NO data migration from v.4 
-  Deploy ReportPortal using a new v5 [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml) file. Minio is used as a data store by default.
+  Deploy ReportPortal using a new, v5 [docker-compose.yml](https://github.com/reportportal/reportportal/blob/master/docker-compose-v5.yml) file. Minio is used as a data store by default.
 
 
 ### Binary (file) data storage
 
-Strongly recommend to use (MinIO)[https://min.io/] for binary storage. But also there is a file system option available. 
+It is strongly recommended to use [MinIO](https://min.io/) for binary storage. But there's also a file system option available. 
 
-Docker-Compose by default contains configuration for MinIO. For security reasons recommended to change `ACCESSKEY` and `SECRETKEY`
+Docker-Compose by default contains configuration for MinIO. For security reasons it is recommended to change `ACCESSKEY` and `SECRETKEY`
 
 **MinIO configuration**
 
-If required update lines in `API > environment` and `UAT > environment` containers
+If required, update lines in `API > environment` and `UAT > environment` containers
 ```yml
     environment:
       - RP_BINARYSTORE_TYPE=minio
@@ -44,7 +44,7 @@ If required update lines in `API > environment` and `UAT > environment` containe
 
 **File system configuration**
 
-In this case, by default, files will be stored in API container. In order not to lose files after API restart create volume on file system.
+In this case, by default, files will be stored in API container. In order not to lose files after API restart, you should create a volume on a file system.
 
 Add lines for `API` and `UAT` container:
 ```yml
@@ -60,10 +60,9 @@ And add configuration
 
 ### RabbitMQ server configuration
 
-ReportPortal API contains default configuration for RabbitMQ. If you use default docker-compose, then nothing to change.
+ReportPortal API contains a default configuration for RabbitMQ. If you use a default docker-compose, then there's nothing to change.
 
-If you have different configuration for RabbitMQ (you have separate RabbitMQ service).
-If so, add next configurations:
+If you use a different configuration for RabbitMQ (you have a separate RabbitMQ service), append the following `environment` keys to to the `API` and `analyzer` services to use it:
 
 `API` container:
 ```yml
@@ -77,16 +76,15 @@ If so, add next configurations:
 `analyzer` container:
 ```yml
     environment:
-      - AMQP_URL =amqp://user:pass@host:port  #RabbitMQ server address
+      - AMQP_URL=amqp://user:pass@host:port  #RabbitMQ server address
 ```
 
 
 ### PostgreSQL configuration 
 
-ReportPortal API contains default configuration for PostgreSQL. If you use default docker-compose, then nothing to change.
+ReportPortal API contains a default configuration for PostgreSQL. If you use default docker-compose, then there's nothing to change.
 
-If you have different configuration for PostgreSQL (you have separate PostgreSQL service).
-If so, add next configurations:
+If you use a different configuration for PostgreSQL (you have a separate PostgreSQL service) append the following `environment` keys to to the `API` and `uat` services to use it:
 
 `API` container:
 ```yml
@@ -111,25 +109,25 @@ If so, add next configurations:
 ## 2. Data migration from v4 to v5
 
 ### ‼️ IMPORTANT
-* Migration service needs at least 8GB of RAM.
+* Migration service requires at least 8GB of RAM.
 * It's highly recommended to make a MongoDB backup before migration. Data migration service makes some changes to MongoDB. It creates several indexes and an additional collection.
 * It is recommended to stop service-api to speed up data migration.
-* Using ReportPortal is not recommended while migration. ReportPortal is extremely slow now cause PostgreSQL indexes are temporary removed till the end of migration.
-* Data Reporting is not recommended at the time of migration. It may cause conflicts.   
-* Specify date form which data will be migrated using [env variables](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#data-migration-configuration).
-* Be prepared for pretty long migration. It takes for about 72h to migrate 1.5TB database at 8-core machine, based on our experience.
+* Using ReportPortal is not recommended during the migration. ReportPortal is extremely slow now because PostgreSQL indexes are temporary removed till the end of the migration.
+* Data Reporting is not recommended during the migration. It may cause conflicts.   
+* Specify the date from which the data will be migrated using [env variables](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#data-migration-configuration).
+* Be prepared for a pretty long migration. It takes about 72h to migrate a 1.5TB database on a 8-core machine, based on our experience.
 
 
-Migration process splitted in 2 options: 
-* **Configurational Migration** includes: `Projects, Users, Server settings, Auth configs, Dashboard, Widgets, Filters`.
+Migration process split into 2 options: 
+* **Config Migration** includes: `Projects, Users, Server settings, Auth configs, Dashboard, Widgets, Filters`.
 * **Data Migration** includes: `Projects, Users, Server settings, Auth configs, Dashboard, Widgets, Filters` + `Launches, Items, Logs, Attachments`
 
-> Configurational migration works in a minutes. And if you don't need to migrate all data, but only project configs. It will be used as first step of Full Data migration.
+> Config migration finishes in minutes. And if you don't need to migrate all the data, but only project configs. It will be used as the first step of a Full Data migration.
 
 
 ### 2.1 Preconditions for data migration
 
-The following steps should be done to migrate configuration:
+The following steps should be performed in order to migrate the configuration:
 1. Running MongoDB with v.4 data (you don't need ReportPortal v4 running itself)
 2. Running PostgreSQL and MinIO (you don't need ReportPortal v5 running itself)
 3. Configure 'server-migration' service from [docker-compose.yml](https://github.com/pbortnik/data-migration/blob/settings-migration/docker-compose.yml). It contains all RPv5 services, which will start after successful migration.
@@ -222,7 +220,7 @@ Now start configured [docker-compose.yml](https://github.com/pbortnik/data-migra
 ```bash
 $> docker-compose -p reportportal up -d --force-recreate
 ```
-It runs a `Data-Migration` service. It can take a while, so now you have time for vacation.
+It runs a `Data-Migration` service. It can take a while, so now you have some time for vacation.
 Take the [following steps](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#3-checking-migration-status) to make sure that migration is finished.
 
 
