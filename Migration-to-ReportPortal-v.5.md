@@ -107,11 +107,14 @@ If you use a different configuration for PostgreSQL (you have a separate Postgre
 
 
 ## 2. Data migration from v4 to v5
-
 ### ‼️ IMPORTANT
-* Migration service requires at least 8GB of RAM.
+* Migration services require at least 8GB of RAM. Upper limit can be change via 
+```yml
+   environment:
+      JAVA_OPTS: "-Xms8g -Xmx12g -Djava.security.egd=file:/dev/./urandom"
+```
 * It's highly recommended to make a MongoDB backup before migration. Data migration service makes some changes to MongoDB. It creates several indexes and an additional collection.
-* It is recommended to stop service-api to speed up data migration.
+* It is recommended to stop service-api to speed up data migration for heavy MonogDB.
 * Using ReportPortal is not recommended during the migration. ReportPortal is extremely slow now because PostgreSQL indexes are temporary removed till the end of the migration.
 * Data Reporting is not recommended during the migration. It may cause conflicts.   
 * Specify the date from which the data will be migrated using [env variables](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#data-migration-configuration).
