@@ -161,7 +161,9 @@ The following steps should be performed in order to migrate the configuration:
       RP_BINARYSTORE_MINIO_SECRETKEY: minio123
 
       ## Keep users from last login date in ISO_LOCAL_DATE (yyyy-MM-dd)
-      RP_USER_KEEPFROM: '2019-03-30'
+      RP_USER_KEEPFROM: '2000-01-01'
+      
+      # RP_LAUNCH_KEEPATTR: 'forever' # default config for new cleaning launches job. available values: '2 weeks', '1 month', '3 months', '6 months'. Can be changed via UI further. 
       # Mongodb params
       RP_MONGODB_DATABASE: reportportal
       RP_MONGODB_URI: mongodb://user:password@host:port
@@ -209,10 +211,10 @@ The following steps should be done for data migration:
       RP_BINARYSTORE_MINIO_SECRETKEY: minio123
 
       # Users with last loging later than will be migrated
-      RP_LAUNCH_KEEPFROM: '2019-03-30'     # Keep launches from date in ISO_LOCAL_DATE (yyyy-MM-dd)
-      RP_TEST_KEEPFROM: '2019-03-30'       # Keep test from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30'
-      RP_LOG_KEEPFROM: '2019-03-30'        # Keep logs from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30'
-      RP_ATTACH_KEEPFROM: '2019-03-30'     # Keep attachments from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2019-03-30'
+      RP_LAUNCH_KEEPFROM: '2000-01-01'     # Keep launches from date in ISO_LOCAL_DATE (yyyy-MM-dd)
+      RP_TEST_KEEPFROM: '2000-01-01'       # Keep test from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2000-01-01'
+      RP_LOG_KEEPFROM: '2000-01-01'        # Keep logs from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2000-01-01'
+      RP_ATTACH_KEEPFROM: '2000-01-01'     # Keep attachments from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2000-01-01'
 
       # Mongo params
       RP_MONGODB_DATABASE: reportportal
