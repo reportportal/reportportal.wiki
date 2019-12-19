@@ -18,6 +18,7 @@
   * [2.2 Migrate configuration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#22-migrate-configuration)
   * [2.3 Full data migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#23-full-data-migration)
 * [3. Checking migration status](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#3-checking-migration-status)
+* [4. After migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#4-after-migration)
 
 
   
@@ -113,13 +114,12 @@ If you use a different configuration for PostgreSQL (you have a separate Postgre
    environment:
       JAVA_OPTS: "-Xms8g -Xmx12g -Djava.security.egd=file:/dev/./urandom"
 ```
-* It's highly recommended to make a MongoDB backup before migration. Data migration service makes some changes to MongoDB. It creates several indexes and an additional collection.
+* It's highly recommended to make a MongoDB backup before migration. 
 * It is recommended to stop service-api to speed up data migration for heavy MonogDB.
-* Using ReportPortal is not recommended during the migration. ReportPortal is extremely slow now because PostgreSQL indexes are temporary removed till the end of the migration.
+* Using ReportPortal is not recommended during the migration. ReportPortal is extremely slow because PostgreSQL indexes are temporary removed till the end of the migration.
 * Data Reporting is not recommended during the migration. It may cause conflicts.   
 * Specify the date from which the data will be migrated using [env variables](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#data-migration-configuration).
-* Be prepared for a pretty long migration. It takes about 72h to migrate a 1.5TB database on a 8-core machine, based on our experience.
-
+* Be prepared for a pretty long migration. Basing on our experience It takes about 72h to migrate a 1.5TB database on a 8-core machine.
 
 Migration process split into 2 options: 
 * **Config Migration** includes: `Projects, Users, Server settings, Auth configs, Dashboard, Widgets, Filters`.
@@ -234,3 +234,10 @@ Take the [following steps](https://github.com/reportportal/reportportal/wiki/Mig
 2. Check migration status in **batch_job_execution** - table in PostgreSQL 
 3. Check migration status for each step (e.g. Launch) in **batch_step_execution** - table in PostgreSQL 
 More information about tables can be found [here](https://docs.spring.io/spring-batch/docs/current/reference/html/schema-appendix.html).
+
+## 4. After migration
+
+When the migration is finished:
+
+* Generate analyzer indexes on the settings page for each project. The reason is updated scheme of indexes in Elasticsearch.
+* Access tokens for each user is changed. Update access tokens in your tests property file. The reason is changes in Auth module of newer Spring versions and inconsistency with older.
