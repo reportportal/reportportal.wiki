@@ -19,6 +19,7 @@
   * [2.3 Full data migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#23-full-data-migration)
 * [3. Checking migration status](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#3-checking-migration-status)
 * [4. After migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#4-after-migration)
+* [5. Problems solving](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5#5-problems-solving)
 
 
   
@@ -241,3 +242,20 @@ When the migration is finished:
 
 * Generate analyzer indexes on the settings page for each project. The reason is updated scheme of indexes in Elasticsearch.
 * Access tokens for each user is changed. Update access tokens in your tests property file. The reason is changes in Auth module of newer Spring versions and inconsistency with older.
+
+## 5. Problems solving
+If something went wrong the problem can be investigated via logs or contacting <support@reportportal.io>. Before migration restart the next steps should be done:
+1.  Remove all containers
+```bash
+docker rm -f $(docker ps -q)
+```
+2. Remove volumes
+```bash
+docker volume prune
+```
+3. Remove networks and configs
+```bash
+docker system prune
+```
+4. Delete mapped volumes from the local filesystem
+5. Go through the installing steps again
