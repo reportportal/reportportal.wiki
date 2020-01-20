@@ -245,6 +245,7 @@ When the migration is finished:
 
 ## 5. Problems solving
 If something went wrong the problem can be investigated via logs or contacting <support@reportportal.io>. Before migration restart the next steps should be done:
+0. Drop the following mongo collections: 'filterMapping', 'widgetMapping', 'optimizeTest'
 1.  Remove all containers
 ```bash
 docker rm -f $(docker ps -q)
