@@ -146,7 +146,7 @@ The following steps should be performed in order to migrate the configuration:
   server-migration:
     image: pbortnik/server-migration:latest
     depends_on:
-      migrations:
+      db-scripts:
         condition: service_started
       minio:
         condition: service_healthy
