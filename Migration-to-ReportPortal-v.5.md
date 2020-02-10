@@ -123,7 +123,7 @@ If you use a different configuration for PostgreSQL (e.g. you have a separate Po
 * Migration services require at least 8GB of RAM. Upper limit can be change via 
 ```yml
    environment:
-      JAVA_OPTS: "-Xms8g -Xmx8g -Djava.security.egd=file:/dev/./urandom"
+      JAVA_OPTS: "-Xmx8g -Djava.security.egd=file:/dev/./urandom"
 ```
 * It's highly recommended to make a MongoDB backup before migration. 
 * It is recommended to stop service-api to speed up data migration for heavy MonogDB.
@@ -149,7 +149,7 @@ The following steps should be performed in order to migrate the configuration:
 
 #### 'settings-migration' configuration
 
-Configure [docker-compose.yml](https://github.com/reportportal/data-migration/tree/settings-migration) according to your ReportPortal deploy.
+Configure [docker-compose.yml](https://github.com/reportportal/data-migration/blob/settings-migration/docker-compose.yml) according to your ReportPortal deploy.
 
 ```yml
   settings-migration:
@@ -181,7 +181,7 @@ Configure [docker-compose.yml](https://github.com/reportportal/data-migration/tr
       # RP_BINARYSTORE_PATH=             #  |Only for filesystem type. Path inside settings-migration container for storing data. It should be mapped to the filesystem outside docker, so the api can be mapped on the same directory to find files|
       # RP_BINARYSTORE_CONATINER_PATH=   #  |Only for filesystem type. Path inside api container. This path is stored in database. Should be equals to RP_BINARYSTORE_PATH in api service|
 ```
-Now start configured [docker-compose.yml](https://github.com/pbortnik/data-migration/blob/settings-migration/docker-compose.yml). 
+Now start configured [docker-compose.yml](https://github.com/reportportal/data-migration/blob/settings-migration/docker-compose.yml). 
 ```bash
 $> docker-compose -p {reportportal_network} up -d --force-recreate
 ```
@@ -193,7 +193,7 @@ Includes [configuration migration](https://github.com/reportportal/reportportal/
 
 The following steps should be done for data migration:
 1. Make sure you successfully run [Configuration-migration](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5/_edit#22-migrate-configuration), and it must be finished.
-2. Now configure `data-migration` service from [docker-compose.yml](https://github.com/reportportal/data-migration/tree/data-migration) 
+2. Now configure `data-migration` service from [docker-compose.yml](https://github.com/reportportal/data-migration/blob/data-migration/docker-compose.yml) 
 3. Follow configuration details below
  
 
@@ -238,7 +238,7 @@ The following steps should be done for data migration:
       RP_MONGODB_URI: mongodb://user:password@host:port
 ```
 
-Now start configured [docker-compose.yml](https://github.com/reportportal/data-migration/tree/data-migration). 
+Now start configured [docker-compose.yml](https://github.com/reportportal/data-migration/blob/data-migration/docker-compose.yml). 
 ```bash
 $> docker-compose -p {reportportal_network} up -d --force-recreate
 ```
