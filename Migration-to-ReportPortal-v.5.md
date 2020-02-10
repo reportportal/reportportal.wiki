@@ -120,6 +120,7 @@ If you use a different configuration for PostgreSQL (e.g. you have a separate Po
 
 ## 2. Data migration from v4 to v5
 ### ‼️ IMPORTANT
+* Migration is supported only from the ReportPortal v4.3 and higher
 * Migration services require at least 8GB of RAM. Upper limit can be change via 
 ```yml
    environment:
