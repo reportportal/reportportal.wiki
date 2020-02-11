@@ -174,8 +174,7 @@ Configure [docker-compose.yml](https://github.com/reportportal/data-migration/bl
       
       # RP_LAUNCH_KEEPATTR: 'forever' # default config for new cleaning launches job. available values: '2 weeks', '1 month', '3 months', '6 months'. Can be changed via UI further. 
       # Mongodb params
-      RP_MONGODB_DATABASE: reportportal
-      RP_MONGODB_URI: mongodb://user:password@host:port
+      RP_MONGODB_URI: mongodb://user:password@host:port/database_name
       # RP_DATASOURCE_MAXIMUMPOOLSIZE=   #  |Connections opened to the server|
       # RP_POOL_COREPOOLSIZE=6           #  |Core pool size of service task executor. Default 6|
       # RP_POOL_MAXPOOLSIZE=8            #  |Max pool size of service task executor. Default 8 |
@@ -235,8 +234,7 @@ The following steps should be done for data migration:
       RP_ATTACH_KEEPFROM: '2000-01-01'     # Keep attachments from date in ISO_LOCAL_DATE (yyyy-MM-dd). Example: '2000-01-01'
 
       # Mongo params
-      RP_MONGODB_DATABASE: reportportal
-      RP_MONGODB_URI: mongodb://user:password@host:port
+      RP_MONGODB_URI: mongodb://user:password@host:port/database_name
 ```
 
 Now start configured [docker-compose.yml](https://github.com/reportportal/data-migration/blob/data-migration/docker-compose.yml). 
