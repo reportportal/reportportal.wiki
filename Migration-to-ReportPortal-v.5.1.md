@@ -15,7 +15,7 @@ Details https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPor
 > Other users should:
 > - Click on 'Forgot password' on the Login page
 > - Fill and submit the form
-> - Login ReportPortal with a new password
+> - Login ReportPortal with a new password (received in email)
 
 ## Migration with Docker
 **0.** Make sure that you have made a [backup of your current version](https://reportportal.io/docs/Deploy-with-Docker%3Eupdating-reportportal-with-docker).
