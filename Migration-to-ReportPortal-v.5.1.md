@@ -12,7 +12,7 @@ Details https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPor
 > - Generate a hash for new passwords for `superadmin` and `default` [here](https://bcrypt-generator.com/)
 > - Add `hash` to the script:
 > ```java
-> UPDATE users`
+> UPDATE users
 > SET password = 'a0$vhlxLsj.HcuQVrbRTmOu6OOjTYK/ZeiLTKEA2Sf5JOaxZ98/KHGem'
 > WHERE login = 'superadmin';
 > UPDATE users
