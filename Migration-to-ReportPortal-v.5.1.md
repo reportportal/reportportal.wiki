@@ -27,6 +27,15 @@ Details https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPor
 > - Fill and submit the form
 > - Login ReportPortal with a new password (received in email)
 
+***
+>**Important 2:** In version 5.1 we present an improved ML Analyzer. Before using it you need to regenerate the index in Elastic Search. For that, Admin or Project Manager should:
+> - Open project in ReportPortal
+> - Open Auto-Analysis Settings 
+> - Click on the button "Generate Index"
+> - Wait for the letter "Index generation has been finished"
+>
+> **This procedure doesn`t affect your previous investigations.**
+
 ## Migration with Docker
 **0.** Make sure that you have made a [backup of your current version](https://reportportal.io/docs/Deploy-with-Docker%3Eupdating-reportportal-with-docker).
 
@@ -36,6 +45,8 @@ Details https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPor
 
 **2.** Update ReportPortal using the following command:
 `docker-compose -p reportportal up -d --force-recreate`
+
+
 
 
 ## Migration with Kubernetes
