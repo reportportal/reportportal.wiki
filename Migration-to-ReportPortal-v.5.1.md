@@ -9,7 +9,17 @@ Details https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPor
 >**Important:** We are constantly improving ReportPortal. And in version 5.1 we have changed a way we encrypt your personal data. Please be aware, that for successful interaction with version 5.1 you need to change a password at the first login.
 >
 > For that, system admins should:
-> - Change passwords for `superadmin` and `default` in DB
+> - Generate a hash for new passwords for `superadmin` and `default` [here](https://bcrypt-generator.com/)
+> - Add `hash` to the script:
+> ```java
+> UPDATE users`
+> SET password = 'a0$vhlxLsj.HcuQVrbRTmOu6OOjTYK/ZeiLTKEA2Sf5JOaxZ98/KHGem'
+> WHERE login = 'superadmin';
+> UPDATE users
+> SET password = 'a0$WS7BhDl4caORMzBQz7y9zeF.iwLr87OipoubI5oo0D7OQ1qIZN8Jm'
+> WHERE login = 'default';
+> ```
+> - Run the script with new passwords for `superadmin` and `default` in console
 > - Configure E-mail server *(if it isn`t configured)*
 >
 > Other users should:
