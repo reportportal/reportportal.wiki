@@ -7,6 +7,12 @@ Details https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPor
 # Migration from version 5.0 - to 5.1
 
 >**Important:** We are constantly improving ReportPortal. And in version 5.1 we have changed a way we encrypt your personal data. Please be aware, that for successful interaction with version 5.1 you need to change a password at the first login.
+>
+> For that, system admins should:
+> - Change passwords for `superadmin` and `default` in DB
+> - Configure E-mail server *(if it isn`t configured)*
+>
+> Other users should:
 > - Click on 'Forgot password' on the Login page
 > - Fill and submit the form
 > - Login ReportPortal with a new password
