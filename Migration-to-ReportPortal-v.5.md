@@ -143,8 +143,8 @@ Migration process split into 2 options:
 ### 2.1 Preconditions for data migration
 
 The following steps should be performed in order to migrate the configuration:
-1. Running MongoDB with v.4 data (you don't need ReportPortal v4 running itself)
-2. Running PostgreSQL and MinIO (you don't need ReportPortal v5 running itself)
+1. Running MongoDB with v.4 data (you don't need ReportPortal v4 running itself). Make sure that ports are open and you have access to the MongoDB.
+2. Running PostgreSQL and MinIO (you don't need ReportPortal v5 running itself). Make sure that ports are open and you have access to the PostgreSQL and MinIO.
 
 ### 2.2 Migrate settings
 
