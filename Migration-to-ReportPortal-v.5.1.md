@@ -36,6 +36,11 @@ Details https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPor
 >
 > **This procedure doesn`t affect your previous investigations.**
 
+***
+>**Important 3:**
+If you faced issue with Patter analysis in version 5.1, please explore the GitHub issue:
+https://github.com/reportportal/reportportal/issues/937
+>
 ## Migration with Docker
 **0.** Make sure that you have made a [backup of your current version](https://reportportal.io/docs/Deploy-with-Docker%3Eupdating-reportportal-with-docker).
 
@@ -46,7 +51,7 @@ Details https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPor
 **2.** Update ReportPortal using the following command:
 `docker-compose -p reportportal up -d --force-recreate`
 
-
+> Important 3:*
 
 
 ## Migration with Kubernetes
