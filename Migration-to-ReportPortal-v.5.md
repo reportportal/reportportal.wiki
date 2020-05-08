@@ -276,3 +276,7 @@ docker system prune
 ```
 4. Delete mapped volumes from the local filesystem
 5. Go through the installing steps again
+
+Known issues:
+
+[`NullPointerException \n at com.epam.reportportal.migration.steps.projects.ProjectItemWriter.writeProjectConfiguration(ProjectItemWriter.java:133)`](https://github.com/reportportal/reportportal/issues/860)
