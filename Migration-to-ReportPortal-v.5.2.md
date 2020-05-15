@@ -20,16 +20,37 @@ https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5.
 
 ## Migration with Kubernetes
 
-We have improved some chart's templates in addition to updating the values.yaml. Therefore successful update from 5.0.0 to 5.1.0 requires ReportPortal Helm chart re-deploy.
+Generally, updating ReportPortal in Kubernetes is a two step process.  
 
-In order to save your data, please do not delete the following components of your installation
-- MinIO
-- Elasticsearch
-- PostgreSQL
-- RabbitMQ
+#### 1. Update values.yaml
 
-Steps to update ReportPortal from 5.0.0 to 5.1.0
-- Delete the current ReportPortal helm chart installation
-- Download the latest [version](https://github.com/reportportal/kubernetes/tree/master/reportportal/v5) to your workstation
-- Update corresponding sections of values.yaml with your personal values (PostgreSQL, Elasticsearch, MinIO, RabbitMQ + Ingress domain name and host if used) completely similar to your previous values.yaml version
-- Deploy new ReportPortal helm chart
+In the first step, your helm chart values.yaml file should be updated with the latest version of services (see values `repository` and `tag`).  
+
+The following services should be taken into consideration:  
+- serviceindex
+- uat
+- serviceui
+- serviceapi
+- migrations
+- serviceanalyzer  
+
+#### 2. Update the application  
+
+The second step is update / redeploy the application using the following commands:  
+
+> If you use PostgreSQL Helm chart  
+
+```sh
+helm upgrade -f reportportal/values.yaml --set --set postgresql.SecretName=<db_chart_name>-postgresql,rabbitmq.SecretName=<rabbitmq_chart_name>-rabbitmq-ha <reportportal_chart_name> ./reportportal-5.tgz
+```
+
+> If you use Amazon RDS PostgreSQL instance / Azure Database for PostgreSQL / (an external database)
+
+```sh
+helm upgrade -f reportportal/values.yaml --set postgresql.endpoint.password=<postgresql_dbuser_password>,rabbitmq.SecretName=<rabbitmq_chart_name>-rabbitmq-ha <reportportal_chart_name> ./reportportal-5.tgz
+```
+
+#### IMPORTANT  
+
+Before you start updating your application, please check release notes at the [reportportal wiki](https://github.com/reportportal/reportportal/wiki)!  
+Sometimes, ReportPortal update may require recreation / cleaning of its dependencies (e.g. RabbitMQ), or any other additional actions.  
