@@ -3,7 +3,7 @@ For such kind of migration, it is required firstly to migrate from version 4.0 t
 Details https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5
 
 # Migration from version 5.0 to 5.2
-Please investigate firstly instruction for migration on 5.1 and then back
+Please investigate firstly instruction for migration on 5.1
 https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5.1
 
 # Migration from version 5.1 to 5.2
