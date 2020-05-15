@@ -1,0 +1,35 @@
+# Migration from versions 4.х to 5.2
+For such kind of migration, it is required firstly to migrate from version 4.0 to version 5.0. And after that, you can perform a migration from version 5.0 to version 5.1.
+Details https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5
+
+# Migration from version 5.0 to 5.2
+Please investigate firstly instruction for migration on 5.1 and then back
+https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5.1
+
+# Migration from version 5.1 to 5.2
+## Migration with Docker
+**0.** Make sure that you have made a [backup of your current version](https://reportportal.io/docs/Deploy-with-Docker%3Eupdating-reportportal-with-docker).
+
+**1.** Update services  versions in your existing docker-compose.yml file (the latest version 5.2):
+
+>**Note:** use your existing docker-compose.yml file, compare it with the [new one](https://github.com/reportportal/reportportal/blob/master/docker-compose.yml) and make necessary changes.
+
+**2.** Update ReportPortal using the following command:
+`docker-compose -p reportportal up -d --force-recreate`
+
+
+## Migration with Kubernetes
+
+We have improved some chart's templates in addition to updating the values.yaml. Therefore successful update from 5.0.0 to 5.1.0 requires ReportPortal Helm chart re-deploy.
+
+In order to save your data, please do not delete the following components of your installation
+- MinIO
+- Elasticsearch
+- PostgreSQL
+- RabbitMQ
+
+Steps to update ReportPortal from 5.0.0 to 5.1.0
+- Delete the current ReportPortal helm chart installation
+- Download the latest [version](https://github.com/reportportal/kubernetes/tree/master/reportportal/v5) to your workstation
+- Update corresponding sections of values.yaml with your personal values (PostgreSQL, Elasticsearch, MinIO, RabbitMQ + Ingress domain name and host if used) completely similar to your previous values.yaml version
+- Deploy new ReportPortal helm chart
