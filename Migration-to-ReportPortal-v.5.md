@@ -257,6 +257,7 @@ When the migration is finished:
 
 * Generate analyzer indexes on the settings page for each project. The reason is updated scheme of indexes in Elasticsearch.
 * Access tokens for each user is changed. Update access tokens in your tests property file. The reason is changes in Auth module of newer Spring versions and inconsistency with older.
+* Download plugins [JIRA](https://bintray.com/beta/#/epam/reportportal/plugin-bts-jira?tab=files) and/or [RALLY](https://bintray.com/beta/#/epam/reportportal/plugin-bts-rally?tab=files) from bintray and enable them to have possibility to use them.
 
 ## 5. Problems solving
 If something went wrong the problem can be investigated via logs or contacting <support@reportportal.io>. Before migration restart the next steps should be done:
