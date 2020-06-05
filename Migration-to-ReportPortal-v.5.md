@@ -282,3 +282,5 @@ Known issues:
 * [NullPointerException \n at com.epam.reportportal.migration.steps.projects.ProjectItemWriter.writeProjectConfiguration(ProjectItemWriter.java:133)](https://github.com/reportportal/reportportal/issues/860)
 
 * [Key (attribute_id)=(5) is not present in table "attribute"](https://github.com/reportportal/reportportal/issues/970)
+
+* [History doesn't compatible after data migration](https://github.com/reportportal/reportportal/issues/997)
