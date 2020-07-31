@@ -1,16 +1,17 @@
-# Migration from versions 4.х to 5.2
-For such kind of migration, it is required firstly to migrate from version 4.0 to version 5.0. And after that, you can perform a migration from version 5.0 to version 5.2.
+# Migration from versions 4.х to 5.3
+For such kind of migration, it is required firstly to migrate from version 4.0 to version 5.0. And after that, you can perform a migration from version 5.0 to version 5.3.
 Details https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5
 
-# Migration from version 5.0 to 5.2
+# Migration from version 5.0 to 5.3
 Please investigate firstly instruction for migration on 5.1
 https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5.1
 
-# Migration from version 5.1 to 5.2
+# Migration from version 5.1 (5.2) to 5.3
+
 ## Migration with Docker
 **0.** Make sure that you have made a [backup of your current version](https://reportportal.io/docs/Deploy-with-Docker%3Eupdating-reportportal-with-docker).
 
-**1.** Update services  versions in your existing docker-compose.yml file (the latest version 5.2):
+**1.** Update services  versions in your existing docker-compose.yml file (the latest version 5.3):
 
 >**Note:** use your existing docker-compose.yml file, compare it with the [new one](https://github.com/reportportal/reportportal/blob/master/docker-compose.yml) and make necessary changes.
 
