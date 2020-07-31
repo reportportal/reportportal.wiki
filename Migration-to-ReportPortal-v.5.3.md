@@ -2,8 +2,42 @@
 For such kind of migration, it is required firstly to migrate from version 4.0 to [version 5.0](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5). And after that, you can perform a migration from version 5.0 to version 5.3.
 
 # Migration from version 5.0 to 5.3
-This action can be performed in the same way as migration from version 5.1 (5.2) to 5.3.
-But you need to investigate first instruction for [migration on 5.1](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5.1) and make points which are described in the section Important.
+
+For such kind migration, you can use the same flow as for migration from version 5.1 (5.2) to 5.3.
+But please perform important actions described below.
+
+>**Important:** We are constantly improving ReportPortal. And in version 5.1 we have changed a way we encrypt your personal data. Please be aware, that for successful interaction with version 5.1 you need to change a password at the first login.
+>
+> For that, system admins should:
+> - Generate a hash for new passwords of `superadmin` and `default` [here](https://bcrypt-generator.com/)
+> - Add `hash` to `password` field into the script (default hashed passwords added below):
+> ```sql
+>     UPDATE users
+>     SET password = 'a0$vhlxLsj.HcuQVrbRTmOu6OOjTYK/ZeiLTKEA2Sf5JOaxZ98/KHGem'
+>     WHERE login = 'superadmin';
+>     UPDATE users
+>     SET password = 'a0$WS7BhDl4caORMzBQz7y9zeF.iwLr87OipoubI5oo0D7OQ1qIZN8Jm'
+>     WHERE login = 'default';
+> ```
+> - Run the script in database console
+> - (!) Configure E-mail server *(if it isn`t configured)*
+>
+> Other users should:
+> - Click on 'Forgot password' on the Login page
+> - Fill and submit the form
+> - Login ReportPortal with a new password (received in email)
+
+***
+>**Important 2:** In version 5.1 we present an improved ML Analyzer. Before using it you need to regenerate the index in Elastic Search. For that, Admin or Project Manager should:
+> - Open project in ReportPortal
+> - Open Auto-Analysis Settings 
+> - Click on the button "Generate Index"
+> - Wait for the letter "Index generation has been finished"
+>
+> **This procedure doesn`t affect your previous investigations.**
+***
+>**Important 3:** History
+> We have changed a mechanism for the History line and History table since version 5.1. It may affect you History for previous results. If you want to return the previous History, you need to add the env variable during deployment. For more details, please check [documentation](https://reportportal.io/docs/History-of-launches%3Ehistory-table-test-case-id-or-unique-id). 
 
 
 # Migration from version 5.1 (5.2) to 5.3
