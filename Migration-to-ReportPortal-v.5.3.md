@@ -69,11 +69,9 @@ The following services should be taken into consideration:
 - migrations
 - serviceanalyzer  
 
+The second step is update or redeploy the application using the following commands: 
+
 #### 2. Update the application  
-
-The second step is update / redeploy the application using the following commands:  
-
-### Update
 
 > If you use PostgreSQL Helm chart  
 
@@ -87,7 +85,7 @@ helm upgrade -f reportportal/values.yaml --set --set postgresql.SecretName=<db_c
 helm upgrade -f reportportal/values.yaml --set postgresql.endpoint.password=<postgresql_dbuser_password>,rabbitmq.SecretName=<rabbitmq_chart_name>-rabbitmq-ha <reportportal_chart_name> ./reportportal-5.tgz
 ```
 
-### Redeploy
+#### 3. Redeploy the application
 
 Delete the current ReportPortal helm release
 
