@@ -3,8 +3,9 @@ For such kind of migration, it is required firstly to migrate from version 4.0 t
 Details https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5
 
 # Migration from version 5.0 to 5.3
-Please investigate firstly instruction for migration on 5.1
-https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5.1
+This action can be performed in the same way as migration from version 5.1 (5.2) to 5.3.
+But you need to investigate first instruction for [migration on 5.1](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5.1) and make points which are described in the section Important.
+
 
 # Migration from version 5.1 (5.2) to 5.3
 
