@@ -73,6 +73,8 @@ The following services should be taken into consideration:
 
 The second step is update / redeploy the application using the following commands:  
 
+## Update
+
 > If you use PostgreSQL Helm chart  
 
 ```sh
@@ -83,6 +85,42 @@ helm upgrade -f reportportal/values.yaml --set --set postgresql.SecretName=<db_c
 
 ```sh
 helm upgrade -f reportportal/values.yaml --set postgresql.endpoint.password=<postgresql_dbuser_password>,rabbitmq.SecretName=<rabbitmq_chart_name>-rabbitmq-ha <reportportal_chart_name> ./reportportal-5.tgz
+```
+
+## Redeploy
+
+Delete the current ReportPortal helm release
+
+> For helm 2
+
+```sh
+helm delete --purge reportportal
+```
+
+> For helm 3
+
+```sh
+helm delete --purge reportportal
+```
+
+Create a new Reportportal helm package
+
+```sh
+helm package ./reportportal/
+```
+
+> If you use PostgreSQL Helm chart  
+
+```sh
+helm install reportportal/values.yaml --set --set postgresql.SecretName=<db_chart_name>-postgresql,rabbitmq.SecretName=<rabbitmq_chart_name>-rabbitmq-ha <reportportal_chart_name> ./reportportal-5.tgz
+```
+
+Install new version
+
+> If you use Amazon RDS PostgreSQL instance / Azure Database for PostgreSQL / (an external database)
+
+```sh
+helm install reportportal/values.yaml --set postgresql.endpoint.password=<postgresql_dbuser_password>,rabbitmq.SecretName=<rabbitmq_chart_name>-rabbitmq-ha <reportportal_chart_name> ./reportportal-5.tgz
 ```
 
 #### IMPORTANT  
