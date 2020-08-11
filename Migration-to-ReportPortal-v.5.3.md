@@ -28,7 +28,7 @@ But please perform important actions described below.
 > - Login ReportPortal with a new password (received in email)
 
 ***
->**Important 2:** In version 5.1 we present an improved ML Analyzer. Before using it you need to regenerate the index in Elastic Search. For that, Admin or Project Manager should:
+>**Important 2:** In version 5.3 we present an improved ML Analyzer. Before using it you need to regenerate the index in Elastic Search. For that, Admin or Project Manager should:
 > - Open project in ReportPortal
 > - Open Auto-Analysis Settings 
 > - Click on the button "Generate Index"
@@ -41,6 +41,12 @@ But please perform important actions described below.
 
 
 # Migration from version 5.1 (5.2) to 5.3
+
+>**Important 1:** In version 5.3 we present an improved ML Analyzer. Before using it you need to regenerate the index in Elastic Search. For that, Admin or Project Manager should:
+> - Open project in ReportPortal
+> - Open Auto-Analysis Settings 
+> - Click on the button "Generate Index"
+> - Wait for the letter "Index generation has been finished"
 
 ## Migration with Docker
 **0.** Make sure that you have made a [backup of your current version](https://reportportal.io/docs/Deploy-with-Docker%3Eupdating-reportportal-with-docker).
