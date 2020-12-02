@@ -144,7 +144,7 @@ Migration process split into 2 options:
 
 The following steps should be performed in order to migrate the configuration:
 1. Running MongoDB with v.4 data (you don't need ReportPortal v4 running itself). Make sure that ports are opened and you have access to the MongoDB.
-2. Running PostgreSQL and MinIO (you don't need ReportPortal v5 running itself) from [docker-compose.yml](https://github.com/reportportal/reportportal/blob/5.0.0/docker-compose.yml) of version 5.0.0. Make sure that ports are opened and you have access to the PostgreSQL and MinIO.
+2. Running PostgreSQL (with executed db-scripts service to initialize ReportPortal database schema) and MinIO (you don't need ReportPortal v5 running itself) from [docker-compose.yml](https://github.com/reportportal/reportportal/blob/5.0.0/docker-compose.yml) of version 5.0.0. Make sure that ports are opened and you have access to the PostgreSQL and MinIO.
 
 ### 2.2 Migrate settings
 
