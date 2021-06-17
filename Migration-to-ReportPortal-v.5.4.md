@@ -1,15 +1,13 @@
 <h1>Migration from versions 4.3 to 5.3</h1>
 <details>
 <div> 
-<p> For such kind of migration, it is required firstly to migrate from version 4.3 to ]<a href= "https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5"> version 5.0 </a> . And after that, you can perform a migration from version 5.0 to version 5.3. <p/>
+<p> For such kind of migration, it is required firstly to migrate from version 4.3 to <a href= "https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5"> version 5.0 </a> . And after that, you can perform a migration from version 5.0 to version 5.3. <p/>
 </div> 
 </details>
 
-# Migration from versions 4.3 to 5.4
-For such kind of migration, it is required firstly to migrate from version 4.3 to [version 5.0](https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5). And after that, you can perform a migration from version 5.0 to version 5.4.
 
 # Migration from version 5.0 to 5.4
-
+<details>
 For such kind migration, you can use the same flow as for migration from version 5.1 (5.2, 5.3) to 5.4.
 But please perform the important actions described below.
 
@@ -45,6 +43,7 @@ But please perform the important actions described below.
 ***
 >**Important 3:** History
 > We have changed a mechanism for the History line and History table since version 5.1. It may affect you History for previous results. If you want to return the previous History, you need to add the env variable during deployment. For more details, please check [documentation](https://reportportal.io/docs/History-of-launches%3Ehistory-table-test-case-id-or-unique-id). 
+</details>
 
 
 # Migration from version 5.3 to 5.4
