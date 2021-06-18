@@ -52,14 +52,13 @@ But please perform the important actions described below.
 
 >**Important 2:** As far as in 5.4 logic of data retention jobs has been re-written from scratch, migration time for big DB from previous versions to 5.4 can take a few hours.
 >
-> For instance,
+> **Approximate estimations:**
 > 
 > DB size - 40 GB - less then 1 hour
 >
 > DB size - 800  Gb -  16 hours
 
-
->**Important 2:** In the version 5.4 we have added improvements for ML Analyzer. Before using it please regenerate the index in Elastic Search. 
+>**Important 3:** In version 5.4 we have added improvements for ML Analyzer. Before using it please regenerate the index in Elastic Search. 
 For that, Admin or Project Manager should:
 > - Open project in ReportPortal
 > - Open Auto-Analysis Settings 
@@ -67,7 +66,6 @@ For that, Admin or Project Manager should:
 > - Wait for the letter "Index generation has been finished"
 >
 > **This procedure doesn`t affect your previous investigations.**
-
 
 
 ## Migration with Docker
@@ -85,15 +83,7 @@ Generally, updating ReportPortal in Kubernetes is a two-step process.
 
 #### 1. Use the latest docker-compose.yml file (the latest version 5.4)
 
-In the first step, your helm chart values.yaml file should be updated with the latest version of services (see values `repository` and `tag`).  
-
-The following services should be taken into consideration:  
-- serviceindex
-- uat
-- serviceui
-- serviceapi
-- migrations
-- serviceanalyzer  
+In the first step, your helm chart values.yaml file should be updated with the latest version and  services (see values `repository` and `tag`).  
 
 The second step is update or redeploy the application using the following commands: 
 
