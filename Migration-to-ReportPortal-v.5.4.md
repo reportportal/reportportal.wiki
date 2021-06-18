@@ -1,12 +1,9 @@
-<h1>Migration from versions 4.3 to 5.4</h1>
 <details><Summary>Migration from versions 4.3 to 5.4</Summary>
 <div> 
 <p> For such kind of migration, it is required firstly to migrate from version 4.3 to <a href= "https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5"> version 5.0 </a> . And after that, you can perform a migration from version 5.0 to version 5.4. <p/>
 </div> 
 </details>
 
-
-# Migration from version 5.0 to 5.4
 <details><Summary>Migration from version 5.0 to 5.4</Summary>
 For such kind migration, you can use the same flow as for migration from version 5.1 (5.2, 5.3) to 5.4.
 But please perform the important actions described below.
