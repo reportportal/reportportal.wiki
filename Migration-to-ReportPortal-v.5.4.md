@@ -48,7 +48,7 @@ But please perform the important actions described below.
 
 # Migration from version 5.3 to 5.4
 
->**Important 1:**  In the version 5.4 a new services for job handling has been added, please consider it during update your instance to the latest version.
+>**Important 1:**  In version 5.4 a new service for job handling has been added, please consider it during update your instance to the latest version.
 
 >**Important 2:** As far as in 5.4 logic of data retention jobs has been re-written from scratch, migration time for big DB from previous versions to 5.4 can take a few hours.
 >
@@ -72,9 +72,7 @@ For that, Admin or Project Manager should:
 ## Migration with Docker
 **0.** Make sure that you have made a [backup of your current version](https://reportportal.io/docs/Deploy-with-Docker%3Eupdating-reportportal-with-docker).
 
-**1.** Update services  versions in your existing docker-compose.yml file (the latest version 5.3):
-
->**Note:** use your existing docker-compose.yml file, compare it with the [new one](https://github.com/reportportal/reportportal/blob/master/docker-compose.yml) and make necessary changes.
+**1.** Use the latest docker-compose.yml file (the latest version 5.4):
 
 **2.** Update ReportPortal using the following command:
 `docker-compose -p reportportal up -d --force-recreate`
@@ -82,9 +80,9 @@ For that, Admin or Project Manager should:
 
 ## Migration with Kubernetes
 
-Generally, updating ReportPortal in Kubernetes is a two step process.  
+Generally, updating ReportPortal in Kubernetes is a two-step process.  
 
-#### 1. Update values.yaml
+#### 1. Use the latest docker-compose.yml file (the latest version 5.4)
 
 In the first step, your helm chart values.yaml file should be updated with the latest version of services (see values `repository` and `tag`).  
 
