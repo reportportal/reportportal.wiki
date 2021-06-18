@@ -46,7 +46,7 @@ But please perform the important actions described below.
 </details>
 
 
-# Migration from version 5.3 to 5.4
+# Migration from version 5.1/5.2/5.3 to 5.4
 
 >**Important 1:**  In version 5.4 a new service for job handling has been added, please consider it during update your instance to the latest version.
 
