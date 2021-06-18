@@ -52,9 +52,10 @@ But please perform the important actions described below.
 
 >**Important 2:** As far as in 5.4 logic of data retention jobs has been re-written from scratch, migration time for big DB from previous versions to 5.4 can take a few hours.
 >
-> For instance
+> For instance,
 > 
 > DB size - 40 GB - less then 1 hour
+>
 > DB size - 800  Gb -  16 hours
 
 
