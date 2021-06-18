@@ -8,6 +8,7 @@
 
 # Migration from version 5.0 to 5.4
 <details>
+<details><Summary>Migration from version 5.0 to 5.4</Summary>
 For such kind migration, you can use the same flow as for migration from version 5.1 (5.2, 5.3) to 5.4.
 But please perform the important actions described below.
 
