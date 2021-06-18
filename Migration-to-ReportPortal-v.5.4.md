@@ -66,7 +66,7 @@ For that, Admin or Project Manager should:
 
 
 ## Migration with Docker
-**0.** Make sure that you have made a [backup of your current version](https://reportportal.io/docs/Deploy-with-Docker%3Eupdating-reportportal-with-docker).
+**0.** Make sure that you have made a backup of your current version
 
 **1.** Use the latest docker-compose.yml file (the latest version 5.4):
 
