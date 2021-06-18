@@ -51,10 +51,11 @@ But please perform the important actions described below.
 >**Important 1:**  In the version 5.4 a new services for job handling has been added, please consider it during update your instance to the latest version.
 
 >**Important 2:** As far as in 5.4 logic of data retention jobs has been re-written from scratch, migration time for big DB from previous versions to 5.4 can take a few hours.
-
-For instance
-
-for DB size - 800  Gb -  16 hours
+>
+> For instance
+> 
+> DB size - 40 GB - less then 1 hour
+> DB size - 800  Gb -  16 hours
 
 
 >**Important 2:** In the version 5.4 we have added improvements for ML Analyzer. Before using it please regenerate the index in Elastic Search. 
