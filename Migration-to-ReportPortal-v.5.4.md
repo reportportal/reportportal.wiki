@@ -8,7 +8,7 @@
 For such kind migration, you can use the same flow as for migration from version 5.1 (5.2, 5.3) to 5.4.
 But please perform the important actions described below.
 
->**Important:** We are constantly improving ReportPortal. And in version 5.1 we have changed a way we encrypt your personal data. Please be aware, that for successful interaction with version 5.1 you need to change a password at the first login.
+>**Important:** We are constantly improving ReportPortal. And in version 5.1 we have changed the way we encrypt your personal data. Please be aware, that for successful interaction with version 5.1 you need to change a password at the first login.
 >
 > For that, system admins should:
 > - Generate a hash for new passwords of `superadmin` and `default` [here](https://bcrypt-generator.com/)
@@ -39,7 +39,7 @@ But please perform the important actions described below.
 > **This procedure doesn`t affect your previous investigations.**
 ***
 >**Important 3:** History
-> We have changed a mechanism for the History line and History table since version 5.1. It may affect you History for previous results. If you want to return the previous History, you need to add the env variable during deployment. For more details, please check [documentation](https://reportportal.io/docs/History-of-launches%3Ehistory-table-test-case-id-or-unique-id). 
+> We have changed a mechanism for the History line and History table since version 5.1. It may affect your History for previous results. If you want to return the previous History, you need to add the env variable during deployment. For more details, please check [documentation](https://reportportal.io/docs/History-of-launches%3Ehistory-table-test-case-id-or-unique-id). 
 </details>
 
 
@@ -66,75 +66,33 @@ For that, Admin or Project Manager should:
 
 
 ## Migration with Docker
-**0.** Make sure that you have made a backup of your current version
+Make sure that you have made a backup of your current version
 
-**1.** Use the latest docker-compose.yml file (the latest version 5.4):
+1. Use the latest docker-compose.yml file (the latest version 5.4):
+```bash
+curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/master/docker-compose.yml
+```
 
-**2.** Update ReportPortal using the following command:
-`docker-compose -p reportportal up -d --force-recreate`
+2. Update ReportPortal using the following command:
+```bash
+docker-compose -p reportportal up -d --force-recreate
+```
 
 
 ## Migration with Kubernetes
 
-Generally, updating ReportPortal in Kubernetes is a two-step process.  
-
-#### 1. Use the latest docker-compose.yml file (the latest version 5.4)
-
-In the first step, your helm chart values.yaml file should be updated with the latest version and  services (see values `repository` and `tag`).  
-
-The second step is update or redeploy the application using the following commands: 
-
-#### 2. Update the application  
-
-> If you use PostgreSQL Helm chart  
-
-```sh
-helm upgrade -f reportportal/values.yaml --set --set postgresql.SecretName=<db_chart_name>-postgresql,rabbitmq.SecretName=<rabbitmq_chart_name>-rabbitmq-ha <reportportal_chart_name> ./reportportal-5.tgz
+1. Compare the latest (5.4) version in the official [Reportportal repository](https://github.com/reportportal/kubernetes/blob/master/reportportal/values.yaml) with the `tag` values for each service. Also you can update your [Chart.yaml](https://github.com/reportportal/kubernetes/blob/master/reportportal/Chart.yaml)
+2. Package Helm Chart 
+```bash
+helm package reportportal
 ```
+3. Upgrade your environment with new versions
 
-> If you use Amazon RDS PostgreSQL instance / Azure Database for PostgreSQL / (an external database)
-
-```sh
-helm upgrade -f reportportal/values.yaml --set postgresql.endpoint.password=<postgresql_dbuser_password>,rabbitmq.SecretName=<rabbitmq_chart_name>-rabbitmq-ha <reportportal_chart_name> ./reportportal-5.tgz
-```
-
-#### 3. Redeploy the application
-
-Delete the current ReportPortal helm release
-
-> For helm 2
-
-```sh
-helm delete --purge reportportal
-```
-
-> For helm 3
-
-```sh
-helm delete reportportal
-```
-
-Create a new Reportportal helm package
-
-```sh
-helm package ./reportportal/
-```
-
-Install new version
-
-> If you use PostgreSQL Helm chart  
-
-```sh
-helm install reportportal/values.yaml --set --set postgresql.SecretName=<db_chart_name>-postgresql,rabbitmq.SecretName=<rabbitmq_chart_name>-rabbitmq-ha <reportportal_chart_name> ./reportportal-5.tgz
-```
-
-> If you use Amazon RDS PostgreSQL instance / Azure Database for PostgreSQL / (an external database)
-
-```sh
-helm install reportportal/values.yaml --set postgresql.endpoint.password=<postgresql_dbuser_password>,rabbitmq.SecretName=<rabbitmq_chart_name>-rabbitmq-ha <reportportal_chart_name> ./reportportal-5.tgz
+```bash
+helm upgrade reportportal --set postgresql.endpoint.password=<postgresql_dbuser_password>,rabbitmq.SecretName=<rabbitmq_chart_name> reportportal-5.4.0.tgz
 ```
 
 #### IMPORTANT  
 
 Before you start updating your application, please check release notes at the [reportportal wiki](https://github.com/reportportal/reportportal/wiki)!  
-Sometimes, ReportPortal update may require recreation / cleaning of its dependencies (e.g. RabbitMQ), or any other additional actions. 
+Sometimes, ReportPortal update may require recreation/cleaning of its dependencies (e.g. RabbitMQ), or any other additional actions. 
