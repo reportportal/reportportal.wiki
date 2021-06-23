@@ -17,4 +17,4 @@ Your integration should support the following properties:
 
 # Required functionality
 ## Analytics
-As integration networks grows but our resources are still limited we need to know how often uses prefer one or another integration. This information helps us focus on the most important integrations and decide about support of rarely used integrations and language versions.
+As integration networks grows but our resources are still limited we need to know how often users prefer one or another integration. This information helps us focus on the most important integrations and decide about support of rarely used integrations and language versions. Therefore this information is mandatory if you want us to promote your integration. There is no any lower limit of popularity to be approved, this information will just help us to make decisions about effort investment in case of feature and support requests from community.
