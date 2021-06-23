@@ -23,3 +23,6 @@ Report Portal has dedicated team of server side and front-end developers, along 
 Our team members will review merge requests, comment and accept in order to follow best practices and improve quality.
 
 With collected respect, top contributors will be granted as **gate keepers**, to be able to make commits without review. And review commits of other contributors.
+
+### Test coverage
+We encourage using Test-Driven Development (TDD), so for every new feature or bug fix please also implement unit or integration tests. For every of our active projects we have a CI build pipeline which build and test it. There is no chance to pass review if any of these tests fail. Also most likely you will greatly reduce chances to pass review if your PR reduces code coverage. For some repositories it's a must, but some have relaxed requirements.
