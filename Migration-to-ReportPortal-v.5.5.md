@@ -72,7 +72,7 @@ docker-compose -p reportportal up -d --force-recreate
 
 ## Migration with Kubernetes
 
-1. Compare the latest (5.5) version in the official [Reportportal repository](https://github.com/reportportal/kubernetes/blob/master/reportportal/values.yaml) with the `tag` values for each service. Also you can update your [Chart.yaml](https://github.com/reportportal/kubernetes/blob/master/reportportal/Chart.yaml)
+1. Compare the latest (5.5) version in the official [Reportportal repository](https://github.com/reportportal/kubernetes/blob/5.5.0/reportportal/values.yaml) with the `tag` values for each service. Also you can update your [Chart.yaml](https://github.com/reportportal/kubernetes/blob/5.5.0/reportportal/Chart.yaml)
 2. Package Helm Chart 
 ```bash
 helm package reportportal
