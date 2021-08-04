@@ -1,6 +1,6 @@
 <details><Summary>Migration from versions 4.3 to 5.5</Summary>
 <div> 
-<p> For such kind of migration, it is required firstly to migrate from version 4.3 to <a href= "https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5"> version 5.0 </a> . And after that, you can perform a migration from version 5.0 to version 5.4. <p/>
+<p> For such kind of migration, it is required firstly to migrate from version 4.3 to <a href= "https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPortal-v.5"> version 5.0 </a> . And after that, you can perform a migration from version 5.0 to version 5.5. <p/>
 </div> 
 </details>
 
