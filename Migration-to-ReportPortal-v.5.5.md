@@ -4,8 +4,8 @@
 </div> 
 </details>
 
-<details><Summary>Migration from version 5.0 to 5.5</Summary>
-For such kind migration, you can use the same flow as for migration from version 5.4 (5.1, 5.2, 5.3) to 5.5.
+<details><Summary>Migration from version 5.0 (5.1, 5.2, 5.3, 5.4) to 5.5</Summary>
+For such kind migration, you can use the same flow as for migration from version 5.4 to 5.5.
 But please perform the important actions described below.
 
 >**Important:** We are constantly improving ReportPortal. And in version 5.1 we have changed the way we encrypt your personal data. Please be aware, that for successful interaction with version 5.1 you need to change a password at the first login.
@@ -30,32 +30,23 @@ But please perform the important actions described below.
 > - Login ReportPortal with a new password (received in email)
 
 ***
->**Important 2:** In version 5.3 we present an improved ML Analyzer. Before using it you need to regenerate the index in Elastic Search. For that, Admin or Project Manager should:
-> - Open project in ReportPortal
-> - Open Auto-Analysis Settings 
-> - Click on the button "Generate Index"
-> - Wait for the letter "Index generation has been finished"
->
-> **This procedure doesn`t affect your previous investigations.**
-***
->**Important 3:** History
+>**Important 2:** History
 > We have changed a mechanism for the History line and History table since version 5.1. It may affect your History for previous results. If you want to return the previous History, you need to add the env variable during deployment. For more details, please check [documentation](https://reportportal.io/docs/History-of-launches%3Ehistory-table-test-case-id-or-unique-id). 
-</details>
+>**Important 3:**  In version 5.4 a new service for job handling has been added, please consider it during update your instance to the latest version.
 
-
-# Migration from version 5.1/5.2/5.3/5.4 to 5.5
-
->**Important 1:**  In version 5.5 a new service for job handling has been added, please consider it during update your instance to the latest version.
-
->**Important 2:** As far as in 5.5 logic of data retention jobs has been re-written from scratch, migration time for big DB from previous versions to 5.5 can take a few hours.
+>**Important 4:** As far as in 5.4 logic of data retention jobs has been re-written from scratch, migration time for big DB from previous versions to 5.5 can take a few hours.
 >
 > **Approximate estimations:**
 > 
 > DB size - 40 GB - less then 1 hour
 >
 > DB size - 800  Gb -  16 hours
+</details>
 
->**Important 3:** In version 5.5 we have added improvements for ML Analyzer. Before using it please regenerate the index in Elastic Search. 
+
+# Migration from version 5.4 to 5.5
+
+>**Important:** In version 5.5 we have added improvements for ML Analyzer. Before using it please regenerate the index in Elastic Search. 
 For that, Admin or Project Manager should:
 > - Open project in ReportPortal
 > - Open Auto-Analysis Settings 
