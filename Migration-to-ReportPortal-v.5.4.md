@@ -93,7 +93,7 @@ helm upgrade reportportal --set postgresql.endpoint.password=<postgresql_dbuser_
 ```
 
 #### IMPORTANT
-You MUST wait until migration will be finished, doesn't ignore failures of migration, it cab be cause of unexpected behaviour!
+You MUST wait until migration will be finished, doesn't ignore failures of migration, it can be cause of unexpected behaviour!
 
 #### IMPORTANT  
 
