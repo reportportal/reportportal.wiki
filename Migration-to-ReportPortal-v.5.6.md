@@ -46,7 +46,7 @@ But please perform the important actions described below.
 
 # Migration from version 5.5 to 5.6
 
->**Important:** In version 5.5 we have added improvements for ML Analyzer. Before using it please regenerate the index in Elastic Search. 
+>**Important:** In version 5.6 we have added improvements for ML Analyzer. Before using it please regenerate the index in Elastic Search. 
 For that, Admin or Project Manager should:
 > - Open project in ReportPortal
 > - Open Auto-Analysis Settings 
