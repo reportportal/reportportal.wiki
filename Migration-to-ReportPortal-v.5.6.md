@@ -59,9 +59,9 @@ For that, Admin or Project Manager should:
 ## Migration with Docker
 Make sure that you have made a backup of your current version
 
-1. Use the latest docker-compose.yml file (the latest version 5.5):
+1. Use the latest docker-compose.yml file (the latest version 5.6):
 ```bash
-curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/5.5.0/docker-compose.yml
+curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/5.6.0/docker-compose.yml
 ```
 
 2. Update ReportPortal using the following command:
@@ -72,7 +72,7 @@ docker-compose -p reportportal up -d --force-recreate
 
 ## Migration with Kubernetes
 
-1. Compare the latest (5.5) version in the official [Reportportal repository](https://github.com/reportportal/kubernetes/blob/5.5.0/reportportal/values.yaml) with the `tag` values for each service. Also you can update your [Chart.yaml](https://github.com/reportportal/kubernetes/blob/5.5.0/reportportal/Chart.yaml)
+1. Compare the latest (5.6) version in the official [Reportportal repository](https://github.com/reportportal/kubernetes/blob/5.6.0/reportportal/values.yaml) with the `tag` values for each service. Also you can update your [Chart.yaml](https://github.com/reportportal/kubernetes/blob/5.6.0/reportportal/Chart.yaml)
 2. Package Helm Chart 
 ```bash
 helm package reportportal
@@ -80,7 +80,7 @@ helm package reportportal
 3. Upgrade your environment with new versions
 
 ```bash
-helm upgrade reportportal --set postgresql.endpoint.password=<postgresql_dbuser_password>,rabbitmq.SecretName=<rabbitmq_chart_name> reportportal-5.5.0.tgz
+helm upgrade reportportal --set postgresql.endpoint.password=<postgresql_dbuser_password>,rabbitmq.SecretName=<rabbitmq_chart_name> reportportal-5.6.0.tgz
 ```
 
 #### IMPORTANT  
