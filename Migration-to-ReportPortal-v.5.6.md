@@ -4,8 +4,8 @@
 </div> 
 </details>
 
-<details><Summary>Migration from version 5.0 (5.1, 5.2, 5.3, 5.4, 5.5) to 5.6</Summary>
-For such kind migration, you can use the same flow as for migration from version 5.5 to 5.6.
+<details><Summary>Migration from version 5.0 (5.1, 5.2, 5.3, 5.4, 5.5) to 5.6.2 </Summary>
+For such kind migration, you can use the same flow as for migration from version 5.5 to 5.6.2
 But please perform the important actions described below.
 
 >**Important:** We are constantly improving ReportPortal. And in version 5.1 we have changed the way we encrypt your personal data. Please be aware, that for successful interaction with version 5.1 you need to change a password at the first login.
