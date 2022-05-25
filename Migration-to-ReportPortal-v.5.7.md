@@ -8,7 +8,7 @@ Migration from version 5.0 (5.1, 5.2, 5.3, 5.4, 5.5) to 5.7.0
 
 **This procedure doesn`t affect your previous investigations.**
 
-## Migration with Docker
+## Migration with Docker 🐳
 
 ❗ Make sure that you have made a backup of your current ReportPortal environment.
 
@@ -24,7 +24,7 @@ curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/5.6.0/dock
 docker-compose -p reportportal up -d --force-recreate
 ```
 
-## Migration with Kubernetes
+## Migration with Kubernetes 🧊
 
 ❗ Make sure that you have made a backup of your current ReportPortal environment.
 
@@ -36,7 +36,7 @@ docker-compose -p reportportal up -d --force-recreate
 helm repo add reportportal https://reportportal.github.io/kubernetes && helm repo update
 ```
 
-2. Update the current version
+2. Update the current version:
 
 ```bash
 helm upgrade my-reportportal -f my-values.yaml reportportal/reportportal
