@@ -36,7 +36,9 @@ docker-compose -p reportportal up -d --force-recreate
 helm repo add reportportal https://reportportal.github.io/kubernetes && helm repo update
 ```
 
-2. Update the current version:
+2. Compare your values with the repository.
+
+3. Update the current version:
 
 ```bash
 helm upgrade my-reportportal -f my-values.yaml reportportal/reportportal
