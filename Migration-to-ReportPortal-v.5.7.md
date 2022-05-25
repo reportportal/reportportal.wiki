@@ -1,43 +1,66 @@
 Migration from versions 4.3 to 5.6
 
-Migration from version 5.0 (5.1, 5.2, 5.3, 5.4, 5.5) to 5.6.2
+Migration from version 5.0 (5.1, 5.2, 5.3, 5.4, 5.5) to 5.7.0
 
-# Migration from version 5.5 to 5.6
+# Migration from version 5.6 to 5.7
 
-* **Important:** In version 5.6 we have added improvements for ML Analyzer. Before using it please regenerate the index in Elastic Search. For that, Admin or Project Manager should:
-
-* Open project in ReportPortal
-* Open Auto-Analysis Settings
-* Click on the button "Generate Index"
-* Wait for the letter "Index generation has been finished"
+* **Important:** In version 5.7
 
 **This procedure doesn`t affect your previous investigations.**
 
 ## Migration with Docker
 
-Make sure that you have made a backup of your current version
+❗ Make sure that you have made a backup of your current ReportPortal environment.
 
 1. Use the latest docker-compose.yml file (the latest version 5.6):
 
-`curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/5.6.0/docker-compose.yml`
+```bash
+curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/5.6.0/docker-compose.yml
+```
 
 2. Update ReportPortal using the following command:
 
-`docker-compose -p reportportal up -d --force-recreate`
+```bash
+docker-compose -p reportportal up -d --force-recreate
+```
 
 ## Migration with Kubernetes
 
-1. Compare the latest (5.6) version in the official [Reportportal repository](https://github.com/reportportal/kubernetes/blob/5.6.0/reportportal/values.yaml) with the tag values for each service. Also you can update your [Chart.yaml](https://github.com/reportportal/kubernetes/blob/5.6.0/reportportal/Chart.yaml)
+❗ Make sure that you have made a backup of your current ReportPortal environment.
 
-2. Package Helm Chart
+### RportPortal Helm repository
 
-`helm package reportportal`
+1. Add the ReportPortal Helm charts repository:
 
-3. Upgrade your environment with new versions
+```bash 
+helm repo add reportportal https://reportportal.github.io/kubernetes && helm repo update
+```
 
-`helm upgrade reportportal --set postgresql.endpoint.password=<postgresql_dbuser_password>,rabbitmq.SecretName=<rabbitmq_chart_name> reportportal-5.6.0.tgz`
+2. Update the current version
 
-### IMPORTANT
+```bash
+helm upgrade my-reportportal -f my-values.yaml reportportal/reportportal
+```
 
-Before you start updating your application, please check release notes at the [reportportal wiki](https://github.com/reportportal/reportportal/wiki)!
-Sometimes, ReportPortal update may require recreation/cleaning of its dependencies (e.g. RabbitMQ), or any other additional actions.
+### Manualy update
+
+1. Download the GitHub repository:
+
+```bash
+git clone https://github.com/reportportal/kubernetes.git && \
+mv ./kubernetes/reportportal ./reportportal && rm -rf ./kubernetes
+```
+
+2. Compare your values with the repository.
+
+3. Package a chart directory into a chart archive:
+
+```bash
+helm package ./reportportal
+```
+
+4. Update the current version
+
+```bash
+helm upgrade my-reportportal -f my-values.yaml reportportal-5.7.0.tgz
+```
