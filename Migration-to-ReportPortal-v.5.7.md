@@ -8,7 +8,8 @@ Migration from version 5.0 (5.1, 5.2, 5.3, 5.4, 5.5) to 5.7.0
 You can download plugins via the links:
 [Jira Cloud](https://github.com/reportportal/plugin-bts-jira-cloud/packages/1366483)
 
-[https://github.com/reportportal/plugin-bts-azure/packages/1366495](Azure DevOps)
+[Azure DevOps](https://github.com/reportportal/plugin-bts-azure/packages/1366495)
+
 
 **This procedure doesn`t affect your previous investigations.**
 
