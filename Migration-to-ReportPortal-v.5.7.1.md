@@ -70,5 +70,5 @@ helm package ./reportportal
 4. Update the current version
 
 ```bash
-helm upgrade my-reportportal -f my-values.yaml reportportal-5.7.0.tgz
+helm upgrade my-reportportal -f my-values.yaml reportportal-5.7.1.tgz
 ```
