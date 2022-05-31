@@ -18,10 +18,10 @@ You can download plugins via the links:
 
 ❗ Make sure that you have made a backup of your current ReportPortal environment.
 
-1. Use the latest docker-compose.yml file (the latest version 5.6):
+1. Use the latest docker-compose.yml file (the latest version 5.7.0):
 
 ```bash
-curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/5.6.0/docker-compose.yml
+curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/5.7.0/docker-compose.yml
 ```
 
 2. Update ReportPortal using the following command:
