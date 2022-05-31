@@ -4,7 +4,7 @@ Migration from version 5.0 (5.1, 5.2, 5.3, 5.4, 5.5) to 5.7.0
 
 # Migration from version 5.6 to 5.7
 
-* **Important:** In version 5.7 Jira Cloud and Azure DevOps plugin were implemented for posting new bugs.
+**Important:** In version 5.7 Jira Cloud and Azure DevOps plugin were implemented for posting new bugs.
 You can download plugins via the links:
 
 * [Jira Cloud](https://github.com/reportportal/plugin-bts-jira-cloud/packages/1366483)
