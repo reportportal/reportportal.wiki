@@ -1,8 +1,8 @@
 Migration from versions 4.3 to 5.6
 
-Migration from version 5.0 (5.1, 5.2, 5.3, 5.4, 5.5) to 5.7.0
+Migration from version 5.0 (5.1, 5.2, 5.3, 5.4, 5.5) to 5.7.1
 
-# Migration from version 5.6 to 5.7
+# Migration from version 5.6 to 5.7.1
 
 **Important:** In version 5.7 Jira Cloud and Azure DevOps plugin were implemented for posting new bugs.
 You can download plugins via the links:
@@ -18,10 +18,10 @@ You can download plugins via the links:
 
 ❗ Make sure that you have made a backup of your current ReportPortal environment.
 
-1. Use the latest docker-compose.yml file (the latest version 5.6):
+1. Use the latest docker-compose.yml file (the latest version 5.7.1):
 
 ```bash
-curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/5.6.0/docker-compose.yml
+curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/5.7.1/docker-compose.yml
 ```
 
 2. Update ReportPortal using the following command:
