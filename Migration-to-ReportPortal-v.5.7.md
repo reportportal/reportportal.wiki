@@ -12,8 +12,6 @@ You can download plugins via the links:
 * [Azure DevOps](https://github.com/reportportal/plugin-bts-azure/packages/1366495)
 
 
-**This procedure doesn`t affect your previous investigations.**
-
 ## Migration with Docker 🐳
 
 ❗ Make sure that you have made a backup of your current ReportPortal environment.
