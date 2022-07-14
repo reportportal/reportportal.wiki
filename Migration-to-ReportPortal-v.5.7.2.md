@@ -36,8 +36,10 @@ Update the current version:
 ### Manualy update
 1. Download the GitHub repository:
 
-`git clone https://github.com/reportportal/kubernetes.git && \`
-`mv ./kubernetes/reportportal ./reportportal && rm -rf ./kubernetes`
+```
+git clone https://github.com/reportportal/kubernetes.git && \
+mv ./kubernetes/reportportal ./reportportal && rm -rf ./kubernetes
+```
 
 2. Compare your values with the repository.
 
