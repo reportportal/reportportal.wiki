@@ -1,17 +1,17 @@
-Migration from versions 4.3 to 5.7.1
+Migration from versions 4.3 to 5.7.2
 
-Migration from version 5.0 (5.1, 5.2, 5.3, 5.4, 5.5) to 5.7.1
+Migration from version 5.0 (5.1, 5.2, 5.3, 5.4, 5.5) to 5.7.2
 
-# Migration from version 5.6 to 5.7.1
+# Migration from version 5.6 to 5.7.2
 ## Migration with Docker 🐳
 ❗ Make sure that you have made a backup of your current ReportPortal environment.
 
 ⭐ Added new variable AMQP_VIRTUAL_HOST for Analyzer's services, and RP_AMQP_ANALYZER API, Jobs services. Virtual hosts provide logical grouping and separation of resources
 
-1. Use the latest docker-compose.yml file (the latest version 5.7.1):
+1. Use the latest docker-compose.yml file (the latest version 5.7.2):
 
 ```bash
-curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/5.7.1/docker-compose.yml
+curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/5.7.2/docker-compose.yml
 ```
 
 2. Update ReportPortal using the following command:
