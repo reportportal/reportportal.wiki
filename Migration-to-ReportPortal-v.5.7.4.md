@@ -11,13 +11,13 @@ Migration from version 5.0 (5.1, 5.2, 5.3, 5.4, 5.5) to 5.7.3
 1. Use the latest docker-compose.yml file (the latest version 5.7.3):
 
 ```
-`curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/5.7.3/docker-compose.yml`
+curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/5.7.3/docker-compose.yml
 ```
 
 
 2. Update ReportPortal using the following command:
 ```
-`docker-compose -p reportportal up -d --force-recreate`
+docker-compose -p reportportal up -d --force-recreate
 ```
 
 ## Migration with Kubernetes 🧊
@@ -29,22 +29,22 @@ Migration from version 5.0 (5.1, 5.2, 5.3, 5.4, 5.5) to 5.7.3
 
 1. Add the ReportPortal Helm charts repository:
 ```
-`helm repo add reportportal https://reportportal.github.io/kubernetes && helm repo update`
+helm repo add reportportal https://reportportal.github.io/kubernetes && helm repo update
 ```
 2. Compare your values with the repository.
 
 Update the current version:
 
 ```
-`helm upgrade my-reportportal -f my-values.yaml reportportal/reportportal`
+helm upgrade my-reportportal -f my-values.yaml reportportal/reportportal
 ```
 
 ### Manually update
 1. Download the GitHub repository:
 
 ```
-`git clone https://github.com/reportportal/kubernetes.git && \`
-`mv ./kubernetes/reportportal ./reportportal && rm -rf ./kubernetes`
+git clone https://github.com/reportportal/kubernetes.git && \
+mv ./kubernetes/reportportal ./reportportal && rm -rf ./kubernetes
 ```
 
 2. Compare your values with the repository.
@@ -52,10 +52,10 @@ Update the current version:
 3. Package a chart directory into a chart archive:
 
 ```
-`helm package ./reportportal`
+helm package ./reportportal
 ```
 
 4. Update the current version
 ```
-`helm upgrade my-reportportal -f my-values.yaml reportportal-5.7.3.tgz`
+helm upgrade my-reportportal -f my-values.yaml reportportal-5.7.3.tgz
 ```
