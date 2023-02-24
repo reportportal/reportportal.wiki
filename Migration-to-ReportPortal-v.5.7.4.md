@@ -1,17 +1,25 @@
 # Migration from version 5.x to 5.7.4
 
+❗ **Since version `5.7.4` ReportPortal allows double entry by default**
+
 ## Table of Contents
-1. [ReportPortal moves test logs from PostgreSQL to Elastic-type engines](#ReportPortal-moves-test-logs-from-PostgreSQL-to-Elastic-type-engines)
-2. [Migration with Docker](#Migration-with-Docker)
-3. [Migration with Kubernetes](#Migration-with-Kubernetes)
+* [Double Entry](#Double-Entry)
+  * [Docker updates](#Docker-updates)
+  * [Kubernetes updates](#Kubernetes-updates)
+  * [References](#References)
+* [Migration with Docker](#Migration-with-Docker)
+* [Migration with Kubernetes](#Migration-with-Kubernetes)
 
-## ReportPortal moves test logs from PostgreSQL to Elastic-type engines
+## Double Entry
 
-Since version `5.7.4` ReportPortal allows double entry by default. To disable double entry, you need to:
+ReportPortal moves test logs from PostgreSQL to Elastic-type engines. [More info...](https://reportportal.io/blog/double-entry-in-5.7.2) 
 
-### 🐳 Docker
 
-Remove environment variables from [docker-compose.yaml](https://github.com/reportportal/reportportal/blob/5.7.4/docker-compose.yml):
+### Docker updates
+
+For Docker, you need to increase the amount of storage for ElasticSearch. Also, you have to set up simple docker monitoring for a better understanding of your resource utilization. Possibly you need to increase the resources of the docker host.
+
+To disable double entry, you need to remove environment variables from [docker-compose.yaml](https://github.com/reportportal/reportportal/blob/5.7.4/docker-compose.yml):
 
 ```yaml
 version: '2.4'
@@ -27,9 +35,11 @@ services:
       RP_ELASTICSEARCH_PASSWORD:  elastic1q2w3e
 ```
 
-### 🧊 Kubernetes
+### Kubernetes updates
 
-Disable double entry in [values.yaml](https://github.com/reportportal/kubernetes/blob/reportportal-5.7.4/reportportal/values.yaml#L404) with `false` flag 
+For better performance in Kubernetes, we recommend deploying ElasticSearch as a 3-node solution with `2 CPUs` and `4Gb Mem` per node.
+
+Disable entry in [values.yaml](https://github.com/reportportal/kubernetes/blob/reportportal-5.7.4/reportportal/values.yaml#L404) with `false` flag 
 
 ```yaml
 elasticsearch:
@@ -37,12 +47,12 @@ elasticsearch:
     enable: false
 ```
 
-### Reference: 
+### References
 1. [Double entry](https://reportportal.io/blog/double-entry-in-5.7.2) | ReportPortal blog
 2. [Elasticsearch Performance Tuning](https://reportportal.io/docs/installation-steps/OptimalPerformanceHardwareSetup/#7-elasticsearch-performance-tuning) | ReportPortal documetation
 
 
-## 🐳 Migration with Docker 
+## Migration with Docker 
 > ❗ Make sure you have backed up your current ReportPortal environment.
 
 1. Use the latest `docker-compose.yml` file:
@@ -57,8 +67,9 @@ curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/5.7.4/dock
 docker-compose -p reportportal up -d --force-recreate
 ```
 
+3. If you use the double entry you need to regenerate the ElasticSearch indexes. [How to generate ElasticSearch index](https://reportportal.io/docs/analysis/AutoAnalysisOfLaunches/#removegenerate-elasticsearch-index)
 
-## 🧊 Migration with Kubernetes
+## Migration with Kubernetes
 > ❗ Make sure you have backed up your current ReportPortal environment.
 
 ### Using Rport Portal Helm repository
@@ -79,6 +90,9 @@ helm upgrade \
   -f my-values.yaml \
   reportportal/reportportal
 ```
+
+4. If you `doubleEntry.enable: true` you need to regenerate the ElasticSearch indexes. [How to generate ElasticSearch index](https://reportportal.io/docs/analysis/AutoAnalysisOfLaunches/#removegenerate-elasticsearch-index)
+
 
 ### Using manual update
 1. Download the GitHub repository:
@@ -108,3 +122,5 @@ helm package ./reportportal
 ```bash
 helm upgrade my-reportportal -f my-values.yaml reportportal-5.7.4.tgz
 ```
+
+5. If you `doubleEntry.enable: true` you need to regenerate the ElasticSearch indexes. [How to generate ElasticSearch index](https://reportportal.io/docs/analysis/AutoAnalysisOfLaunches/#removegenerate-elasticsearch-index)
