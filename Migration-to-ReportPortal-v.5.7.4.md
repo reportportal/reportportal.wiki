@@ -39,7 +39,7 @@ services:
 
 For better performance in Kubernetes, we recommend deploying ElasticSearch as a 3-node solution with `2 CPUs` and `4Gb Mem` per node.
 
-Disable entry in [values.yaml](https://github.com/reportportal/kubernetes/blob/reportportal-5.7.4/reportportal/values.yaml#L404) with `false` flag 
+To disable double entry, you need to switch `elasticsearch.doubleEntry.enable` in [values.yaml](https://github.com/reportportal/kubernetes/blob/reportportal-5.7.4/reportportal/values.yaml#L404) with `false` flag 
 
 ```yaml
 elasticsearch:
