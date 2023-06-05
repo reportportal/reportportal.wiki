@@ -1,4 +1,4 @@
-# Migration from version 5.x to 5.7.4
+# Migration from version 5.x to 23.1 (ex.5.7.5)
 
 ❗ **Since version `5.7.4` ReportPortal allows double entry by default**
 
