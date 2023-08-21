@@ -32,4 +32,4 @@ helm repo add reportportal https://reportportal.io/kubernetes && helm repo updat
 ```bash
 helm upgrade my-release -f my-values.yaml reportportal/reportportal --wait
 ```
-> ⚠️ If you want to switch from MinIO binary storage to Amazon S3, follow migration guide: [link #1](https://github.com/reportportal/migrations-complex/tree/master), [link #2](> ⚠️ If you want to switch from MinIO binary storage to Amazon S3, follow this [guide](https://github.com/reportportal/migrations-complex/tree/master/charts).
+> ⚠️ If you want to switch from MinIO binary storage to Amazon S3, follow migration guide: [link #1](https://github.com/reportportal/migrations-complex/tree/master), [link #2](https://github.com/reportportal/migrations-complex/tree/master/charts), [link #3](https://reportportal.io/migrations-complex/)
