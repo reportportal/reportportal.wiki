@@ -2,7 +2,7 @@
 
 ## Migrating a Docker-based Environment 
 
-1. Backup Storage (default local path: `./data/storage`) and Database (default local path: `./data/postgres`.)
+1. Backup Storage (default local path: `./data/storage`) and Database (default local path: `./data/postgres`).
 2. Download the Docker Compose (v3.8) release file with the following command:
 ```bash
 curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/v23.1.1/docker-compose.yml
