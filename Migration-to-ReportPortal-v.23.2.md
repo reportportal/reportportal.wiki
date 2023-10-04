@@ -58,6 +58,8 @@ helm upgrade my-release -f my-values.yaml reportportal/reportportal --wait
 > ⚠️ If you want to switch from MinIO binary storage to Amazon S3, follow migration guide: [link #1](https://github.com/reportportal/migrations-complex/tree/master), [link #2](https://github.com/reportportal/migrations-complex/tree/master/charts), [link #3](https://reportportal.io/migrations-complex/)
 
 ## Open Search Support 
+> ⚠️ The upcoming releases will incorporate complete backing for Open Search.
+
 To set up Open Search instead of Elastic Search, refer to the following installation [guide](https://github.com/reportportal/migrations#enabling-opensearch-support)
 
 - For **Kubernetes** include `OS_HOST`, `OS_PORT `, `OS_PROTOCOL` envs to [Migrations environments template](https://github.com/reportportal/kubernetes/blob/reportportal-5.10.0/reportportal/templates/migrations-job.yaml#L28). Also, ensure that you complete the values in the Elastic Search section found at this [link](https://github.com/reportportal/kubernetes/blob/reportportal-5.10.0/reportportal/values.yaml#L433)
@@ -66,7 +68,4 @@ To set up Open Search instead of Elastic Search, refer to the following installa
 
 
 You can find additional information about Open Search support at [this guide](https://github.com/reportportal/migrations#enabling-opensearch-support). 
-
-
-> ⚠️ The upcoming releases will incorporate complete backing for Open Search.
 
