@@ -67,5 +67,5 @@ To set up Open Search instead of Elastic Search, refer to the following installa
 - For **Docker** also include `OS_HOST`, `OS_PORT `, `OS_PROTOCOL` envs to [Migrations environments docker-compose file]( https://github.com/reportportal/reportportal/blob/v23.2/docker-compose.yml#L104).
 
 
-You can find additional information about Open Search support at [this guide](https://github.com/reportportal/migrations#enabling-opensearch-support). 
+Additional information about Open Search support can be find at [this guide](https://github.com/reportportal/migrations#enabling-opensearch-support). 
 
