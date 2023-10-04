@@ -1,74 +1,58 @@
-# Migration from version 5.x to 23.1 (ex.5.7.5)
+# Migration from v5 to v23.2
 
-## Migration with Docker 
-> ❗ Make sure you have backed up your current ReportPortal environment.
+## Migrating a Docker-based Environment 
 
-1. Use the latest `docker-compose.yml` file:
-
+1. Backup Storage (default local path: `./data/storage`) and Database (default local path: `./data/postgres`).
+2. Download the Docker Compose (v3.8) release file with the following command:
 ```bash
-curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/v23.1/docker-compose.yml
+curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/v23.1.1/docker-compose.yml
+```
+2. Adjust the environment variables to fit your preferences.
+3. To upgrade ReportPortal to the latest version, please execute the following command:
+```bash
+docker compose -p reportportal up -d --force-recreate
 ```
 
-2. Update ReportPortal using the following command:
+> ⚠️ If you want to switch from MinIO binary storage to Amazon S3, follow this migration [guide](https://github.com/reportportal/migrations-complex/tree/master).
 
+
+## Migrating a Kubernetes-based Environment
+
+1. Backup Storage and Database.
+2. Please be sure to keep in mind the updated storage values [here](https://github.com/reportportal/kubernetes/blob/develop/reportportal/values.yaml#L441). Adjust the `minio` block to `storage` according to your preferences. For example:
+
+|`minio` values before v23.1.1 mino|`storage` values after v23.1.1|
+|---|---|
+|`minio:`<br>`  enabled: true`<br>`  type: minio`<br>`  secretName: "storage-password"`<br>`  installdep:`<br>`    enable: false`<br>`  endpoint: http://minio.rp.svc.cluster.local:9000`<br>`  endpointshort: minio.rp.svc.cluster.local:9000`<br>`  region: ""`<br>`  accesskey: ""`<br>`  secretkey: ""`<br>`  accesskeyName: "access-key"`<br>`  secretkeyName: "secret-key"`<br>`  bucketPrefix: ""`<br>`  defaultBucketName: ""`<br>`  integrationSaltPath: ""`|<br>`storage:`<br>`  type: minio`<br>`  installdep:`<br>`    enable: false`<br>`  secretName: "storage-password"`<br>`  accesskeyName: "access-key"`<br>`  secretkeyName: "secret-key"`<br>`  accesskey: ""`<br>`  secretkey: ""`<br>`  endpoint: http://minio.rp.svc.cluster.local:9000`<br>`  endpointshort: minio.rp.svc.cluster.local:9000`<br>`  region: ""`<br>`  bucket:`<br>`    type: multi`<br>`    bucketDefaultName: "rp-bucket"`<br>`    bucketMultiPrefix: "prj-"`<br>`    bucketMultiPostfix: ""`<br>`    bucketMultiSaltName: "keystore"`|
+
+
+| Name | Description | Values |
+| --- | --- | --- |
+| `storage.type`| Switch between two storage types: `minio` and `s3` | `minio` |
+| `storage.installdep.enable` | Install MinIO as dependency | false |
+| `storage.secretName` | Name of existing Secret containing `access-key` and `secret-key` | `""`|
+| `storage.accesskeyName` | env[].valueFrom.secretKeyRef.key for MinIO secret | `access-key` |
+| `storage.secretkeyName` | env[].valueFrom.secretKeyRef.key for MinIO secret | `secret-key` |
+| `storage.accesskey` | Access key if the secret has not been set | `""` |
+| `storage.secretkey` | Secret key if the secret has not been set | `""` |
+|`storage.endpoint`|MinIO host|`http://<minio-release-name>-minio.default.svc.cluster.local:9000`|
+|`storage.endpoint`|MinIO host without protocol |`<minio-release-name>-minio.default.svc.cluster.local:9000`|
+|`storage.region`|Region for S3 bucket|`""`|
+|`storage.bucket.type`|Switch between ReportPortal storage types. Migration is required if you are using a version of ReportPortal other than `23.1.1`. [Link #1](https://github.com/reportportal/migrations-complex/tree/master), [link #2](https://github.com/reportportal/migrations-complex/tree/master/charts), [link #3](https://reportportal.io/migrations-complex/) |`multi`|
+|`storage.bucket.bucketDefaultName`| When `bucket.type=multi` `bucketDefaultName` defines plugins bucket, when `bucket.type=single` `bucketDefaultName` defines default single bucket name |`rp-bucket`|
+|`storage.bucket.bucketMultiPrefix`|Prefix for buckets only for all multi-buckets|`prj-`|
+|`storage.bucket.bucketMultiPostfix`|Postfix for buckets only for all multi-buckets|`""`|
+|`storage.bucket.bucketMultiSaltName`|Integration Salt bucket name only for multi-bucket. Storing Auth secrets|`""`|
+
+> ReportPortal uses [JCloud](https://jclouds.apache.org/guides/aws/) data storage.
+
+
+3. Add the ReportPortal Helm Chart repository:
 ```bash
-docker-compose -p reportportal up -d --force-recreate
+helm repo add reportportal https://reportportal.io/kubernetes && helm repo update reportportal
 ```
-
-3. If you use the double entry you need to regenerate the ElasticSearch indexes. [How to generate ElasticSearch index](https://reportportal.io/docs/analysis/AutoAnalysisOfLaunches/#removegenerate-elasticsearch-index)
-
-## Migration with Kubernetes
-> ❗ Make sure you have backed up your current ReportPortal environment.
-
-### Using Rport Portal Helm repository
-
-1. Add the ReportPortal Helm charts repository:
-
-```bash
-helm repo add reportportal https://reportportal.github.io/kubernetes
-helm repo update
-```
-2. Compare your values with the latest version in the [repository](https://github.com/reportportal/kubernetes/blob/reportportal-5.8.0/reportportal/values.yaml).
-
-3. Upgrade your chart:
-
-```bash
-helm upgrade \
-  my-release \
-  -f values.yaml \
-  reportportal/reportportal
-```
-
-4. If you `doubleEntry.enable: true` you need to regenerate the ElasticSearch indexes. [How to generate ElasticSearch index](https://reportportal.io/docs/analysis/AutoAnalysisOfLaunches/#removegenerate-elasticsearch-index)
-
-
-### Using manual update
-1. Download the GitHub repository:
-
-```bash
-git clone https://github.com/reportportal/kubernetes.git
-mv ./kubernetes/reportportal ./reportportal
-rm -rf ./kubernetes
-```
-
-2. Compare your values with the latest from ./reportportal.
-
-3. Build dependencies:
-
-```bash
-helm dependency build
-```
-
-3. Package a chart directory into a chart archive:
-
-```bash
-helm package ./reportportal
-```
-
 4. Upgrade your chart:
-
 ```bash
-helm upgrade my-reportportal -f my-values.yaml reportportal-5.8.0.tgz
+helm upgrade my-release -f my-values.yaml reportportal/reportportal --wait
 ```
-
-5. If you `doubleEntry.enable: true` you need to regenerate the ElasticSearch indexes. [How to generate ElasticSearch index](https://reportportal.io/docs/analysis/AutoAnalysisOfLaunches/#removegenerate-elasticsearch-index)
+> ⚠️ If you want to switch from MinIO binary storage to Amazon S3, follow migration guide: [link #1](https://github.com/reportportal/migrations-complex/tree/master), [link #2](https://github.com/reportportal/migrations-complex/tree/master/charts), [link #3](https://reportportal.io/migrations-complex/)
