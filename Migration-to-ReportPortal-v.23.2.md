@@ -19,7 +19,7 @@ docker compose -p reportportal up -d --force-recreate
 ## Migrating a Kubernetes-based Environment
 
 1. Backup Storage and Database.
-2. Please be sure to keep in mind the updated storage values [here](https://github.com/reportportal/kubernetes/blob/master/reportportal/values.yaml#L441). Adjust the `minio` block to `storage` according to your preferences. For example:
+2. Please be sure to keep in mind the updated storage values [here](https://github.com/reportportal/kubernetes/blob/reportportal-5.10.0/reportportal/values.yaml#L449). Adjust the `minio` block to `storage` according to your preferences. For example:
 
 |`minio` values before v23.1.1 mino|`storage` values after v23.1.1|
 |---|---|
