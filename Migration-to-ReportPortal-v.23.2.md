@@ -7,7 +7,7 @@
 ```bash
 curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/v23.1.1/docker-compose.yml
 ```
-2. Adjust the environment variables to fit your preferences.
+2. ⚠️ **Take note of the adjusted Docker volumes settings for [elasticsearch](https://github.com/reportportal/reportportal/blob/master/docker-compose.yml#L344), [postgres](https://github.com/reportportal/reportportal/blob/master/docker-compose.yml#L402), and [minio](https://github.com/reportportal/reportportal/blob/master/docker-compose.yml#L375)**. Please customize the environment variables to suit your preferences.
 3. To upgrade ReportPortal to the latest version, please execute the following command:
 ```bash
 docker compose -p reportportal up -d --force-recreate
