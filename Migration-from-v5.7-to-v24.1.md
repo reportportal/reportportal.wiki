@@ -29,7 +29,7 @@
        - ./local/path:var/lib/postgresql/data
     ```
 
-    - Upgrade ReportPortal to v24.1 while removing orphan containers using the flag `--remove-orphans`:
+ 4. To upgrade ReportPortal to version 24.1, it is necessary to remove orphan containers using the flag `--remove-orphans`:
 
     ```bash
     docker compose up -d --force-recreate --remove-orphans
