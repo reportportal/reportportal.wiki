@@ -1,3 +1,5 @@
+> Migrations supported from v5.7+
+
 > Before initiating any actions, ensure to create a [backup of ReportPortal](https://reportportal.io/doc)
 
 1. Docker Compose has been updated to version 3.8. You can verify compatibility between Docker Compose and Docker Engine by referring to the official documentation at https://docs.docker.com/compose/compose-file/compose-versioning/.
