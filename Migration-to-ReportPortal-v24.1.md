@@ -1,4 +1,4 @@
-> Migrations supported from v5.7+
+> ☝️ Migrations supported from v5.7+
 > 
 > ☝️ Before starting, ensure to create a [backup of ReportPortal](https://reportportal.io/docs)
 >
