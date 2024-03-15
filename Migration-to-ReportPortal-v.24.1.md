@@ -17,7 +17,7 @@
     TO:
     ```yaml
     volumes:
-       - ./local/path:/data/storage
+       - ./local_path_to_your_storage:/data/storage
     ```
 
     - Update the volume path for the PostgreSQL database container:
