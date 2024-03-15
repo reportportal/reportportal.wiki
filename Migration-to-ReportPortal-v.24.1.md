@@ -30,7 +30,7 @@
     TO:
     ```yaml
     volumes:
-       - ./local/path:/var/lib/postgresql/data
+       - ./local_path_to_your_storage:/var/lib/postgresql/data
     ```
 
  4. To upgrade ReportPortal to version 24.1, it is necessary to remove orphan containers using the flag `--remove-orphans`:
