@@ -50,11 +50,11 @@ Please, visit [this page](https://reportportal.io/docs/installation-steps/Optima
 
 ReportPortal can be easily deployed using Docker-Compose.
 
-Please, visit [this page](https://reportportal.io/docs/installation-steps/DeployWithDockerOnLinuxMac) for detailed information.
+Please, visit [this page](https://reportportal.io/docs/installation-steps/DeployWithDocker) for detailed information.
 
 ### 2. ReportPortal for Windows
 
-Please, visit [this page](https://reportportal.io/docs/installation-steps/DeployWithDockerOnWindows) for detailed information.
+Please, visit [this page](https://reportportal.io/docs/installation-steps/DeployWithDocker) for detailed information.
 
 ## Deploy ReportPortal with Kubernetes
 
