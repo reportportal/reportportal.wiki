@@ -1,0 +1,13 @@
+1. Review changes in `docker-compose.yml` by comparing GitHub release tags: [v24.1...v24.2](https://github.com/reportportal/reportportal/compare/v24.1...v24.2)
+2. Change your own `docker-compose.yml` regarding new environments and image versions. Important release v24.2 changes:
+   - Service API has the new [AMQP settings](https://github.com/reportportal/reportportal/blob/v24.2/docker-compose.yml#L210-L212).
+   - RabbitMQ now requires additional [plugins](https://github.com/reportportal/reportportal/blob/master/docker-compose.yml#L101) to ensure proper functionality of ReportPortal.
+   - If you're using your own RabbitMQ instance, please upgrade your RabbitMQ Helm chart or instance to install the necessary plugins. Note that RabbitMQ **v3.12+** is required for the shovel plugin. Required Plugins:
+     - [rabbitmq_shovel](https://www.rabbitmq.com/shovel.html)
+     - [rabbitmq_shovel_management](https://www.rabbitmq.com/shovel-management.html)
+     - [rabbitmq_consistent_hash_exchange](https://github.com/rabbitmq/rabbitmq-server/blob/main/deps/rabbitmq_consistent_hash_exchange/README.md)
+   - All the ReportPortal services changed images to new versions. Check the latest from the [dockerhub](https://hub.docker.com/u/reportportal). 
+4. Upgrade ReportPortal using the following command:
+   ```bash
+   docker compose -p reportportal up -d --force-recreate
+   ```
