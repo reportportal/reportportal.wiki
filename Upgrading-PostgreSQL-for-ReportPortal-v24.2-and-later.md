@@ -1,4 +1,4 @@
-This guide is intended for users planning to upgrade from Postgres 12 to a newer version, starting with ReportPortal version 24.2.
+This guide will walk you through backing up your current PostgreSQL database, removing existing containers and volumes, downloading the latest release, and restoring the PostgreSQL dump
 
 ## Step 0: Backup Postgres and Storage
 Before proceeding, ensure you have a complete Postgres database and Storage backup.
