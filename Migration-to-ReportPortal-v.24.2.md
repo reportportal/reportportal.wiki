@@ -1,5 +1,7 @@
 1. Review changes in `docker-compose.yml` by comparing GitHub release tags: [v24.1...v24.2](https://github.com/reportportal/reportportal/compare/v24.1...v24.2)
 > ☝️ Please note that the double-entry environments have been removed from version 24.2.0
+
+> ☝️ Please read about migration of postgres from v.12 to v.16 : [Upgrading PostgreSQL](https://github.com/reportportal/reportportal/wiki/Upgrading-PostgreSQL-for-ReportPortal-v24.2-and-later)
 2. Change your own `docker-compose.yml` regarding new environments and image versions. Important release v24.2 changes:
    - Service API has the new [AMQP settings](https://github.com/reportportal/reportportal/blob/v24.2/docker-compose.yml#L215-L217).
    - RabbitMQ now requires additional [plugins](https://github.com/reportportal/reportportal/blob/v24.2/docker-compose.yml#L101) to ensure proper functionality of ReportPortal.
