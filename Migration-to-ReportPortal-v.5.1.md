@@ -13,10 +13,10 @@ Details https://github.com/reportportal/reportportal/wiki/Migration-to-ReportPor
 > - Add `hash` to `password` field into the script (default hashed passwords added below):
 > ```sql
 >     UPDATE users
->     SET password = 'a0$vhlxLsj.HcuQVrbRTmOu6OOjTYK/ZeiLTKEA2Sf5JOaxZ98/KHGem'
+>     SET password = 'add_generated_hash_for_"superadmin"_here'
 >     WHERE login = 'superadmin';
 >     UPDATE users
->     SET password = 'a0$WS7BhDl4caORMzBQz7y9zeF.iwLr87OipoubI5oo0D7OQ1qIZN8Jm'
+>     SET password = 'add_generated_hash_for_"default"_user_here'
 >     WHERE login = 'default';
 > ```
 > - Run the script in database console
