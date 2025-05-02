@@ -5,7 +5,7 @@
 1. Backup Storage (default local path: `./data/storage`) and Database (default local path: `./data/postgres`).
 2. Download the Docker Compose (v3.8) release file with the following command:
 ```bash
-curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/v23.2/docker-compose.yml
+curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/refs/tags/23.2/docker-compose.yml
 ```
 2. ⚠️ **Take note of the adjusted Docker volumes settings for [elasticsearch](https://github.com/reportportal/reportportal/blob/v23.2/docker-compose.yml#L344), [postgres](https://github.com/reportportal/reportportal/blob/v23.2/docker-compose.yml#L402), and [minio](https://github.com/reportportal/reportportal/blob/v23.2/docker-compose.yml#L375)**. Please customize the environment variables to suit your preferences.
 3. To upgrade ReportPortal to the latest version, please execute the following command:
