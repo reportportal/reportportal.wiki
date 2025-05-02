@@ -6,7 +6,7 @@
 1. Use the latest `docker-compose.yml` file:
 
 ```bash
-curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/v23.1/docker-compose.yml
+curl -LO  https://raw.githubusercontent.com/reportportal/reportportal/refs/tags/23.1/docker-compose.yml
 ```
 
 2. Update ReportPortal using the following command:
