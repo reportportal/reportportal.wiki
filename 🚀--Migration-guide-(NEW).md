@@ -28,8 +28,6 @@ Make sure to review the changes in `docker-compose.yml` by comparing the version
    docker compose -p reportportal up -d --force-recreate
    ```
 
----
-
 ## PostgreSQL 12
 
 🔁 You’ll need to migrate your database manually to work with PostgreSQL 16, which is required in version 25.1.
@@ -75,3 +73,5 @@ Make sure to review the changes in `docker-compose.yml` by comparing the version
    ```bash
    docker compose -p reportportal up -d
    ```
+
+---
