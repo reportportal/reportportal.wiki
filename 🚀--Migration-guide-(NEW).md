@@ -14,8 +14,8 @@ This guide walks you through upgrading to **ReportPortal 25.1**.
 Make sure to review the changes in `docker-compose.yml` by comparing the versions:
 🔗 [Compare 24.2...25.1](https://github.com/reportportal/reportportal/compare/24.2...25.1)
 
-## ✅ If You're Already Using PostgreSQL 16
-
+## PostgreSQL 16
+✅ If you're already using PostgreSQL 16, no additional database migration steps are required.
 1. **Download the 25.1 `docker-compose.yml`:**
 
    ```bash
@@ -30,9 +30,9 @@ Make sure to review the changes in `docker-compose.yml` by comparing the version
 
 ---
 
-## 🔁 If You're Still Using PostgreSQL 12
+## PostgreSQL 12
 
-You’ll need to migrate your database manually to work with PostgreSQL 16, which is required in version 25.1.
+🔁 You’ll need to migrate your database manually to work with PostgreSQL 16, which is required in version 25.1.
 
 1. **Backup your current PostgreSQL 12 database:**
 
