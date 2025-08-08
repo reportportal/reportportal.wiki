@@ -7,7 +7,7 @@ Before proceeding, ensure you have a complete Postgres database and Storage back
 Run the following command to create a dump of your current PostgreSQL database:
 
 ```bash
-docker exec -t postgres pg_dump -U rpuser -d reportportal > reportportal24_1_postgres12_dump.sql
+docker exec -t postgres pg_dump -U rpuser -d reportportal > reportportal_dump.sql
 ```
 
 ## Step 2: Remove All Containers
@@ -42,7 +42,7 @@ docker compose -p reportportal up -d postgres
 Restore the database dump into the new Postgres container:
 
 ```bash
-docker exec -i -e PGPASSWORD=rppass postgres psql -U rpuser -d reportportal < reportportal24_1_postgres12_dump.sql > upgrade_db.log 2>&1
+docker exec -i -e PGPASSWORD=rppass postgres psql -U rpuser -d reportportal < reportportal_dump.sql > upgrade_db.log 2>&1
 ```
 
 ## Step 7: Run ReportPortal
