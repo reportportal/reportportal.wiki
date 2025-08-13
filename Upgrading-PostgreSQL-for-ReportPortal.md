@@ -7,7 +7,7 @@ Before proceeding, ensure you have a complete Postgres database and Storage back
 Run the following command to create a dump of your current PostgreSQL database:
 
 ```bash
-docker exec -t postgres pg_dump -U rpuser -d reportportal > reportportal_dump.sql
+docker exec -i -e PGPASSWORD=rppass postgres pg_dump -U rpuser -d reportportal > reportportal_dump.sql
 ```
 
 ## Step 2: Remove All Containers
