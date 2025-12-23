@@ -75,3 +75,117 @@ Make sure to review the changes in `docker-compose.yml` by comparing the version
    ```
 
 ---
+
+# Migration to 25.2
+
+### Notable Changes
+
+- **HTTPS/TLS Support**: Gateway now exposes port 443 with websecure entrypoint and TLS configuration options
+- **Analyzer service simplified**: The separate `analyzer-train` service has been removed; training is now handled by the main analyzer
+- **Analyzer volume path**: Changed from `/backend/storage` to `/data/storage` for consistency
+- **Enhanced healthchecks**: Improved healthcheck configurations across all services
+- **Extended analyzer storage options**: New environment variables for MinIO and S3 storage configuration
+
+## PostgreSQL 17
+
+🔁 Version 25.2 upgrades PostgreSQL from 16 to 17. You'll need to migrate your database manually.
+
+1. **Backup your current PostgreSQL 16 database:**
+
+   ```bash
+   docker exec -t postgres pg_dump -U rpuser -d reportportal > reportportal_25_1_pg16_dump.sql
+   ```
+
+2. **Stop and remove all containers:**
+
+   ```bash
+   docker compose -p reportportal down
+   ```
+
+3. **Remove the old PostgreSQL volume:**
+
+   ```bash
+   docker volume rm reportportal_postgres
+   ```
+
+4. **Download the 25.2 `docker-compose.yml`:**
+
+   ```bash
+   curl -LO https://raw.githubusercontent.com/reportportal/reportportal/refs/tags/25.2/docker-compose.yml
+   ```
+
+5. **Start only the new PostgreSQL 17 container:**
+
+   ```bash
+   docker compose -p reportportal up -d postgres
+   ```
+
+6. **Restore the database from the backup:**
+
+   ```bash
+   docker exec -i -e PGPASSWORD=rppass postgres psql -U rpuser -d reportportal < reportportal_25_1_pg16_dump.sql > upgrade_db.log 2>&1
+   ```
+
+7. **Start the full ReportPortal stack:**
+
+   ```bash
+   docker compose -p reportportal up -d
+   ```
+
+## RabbitMQ 4.x
+
+⚠️ RabbitMQ has been upgraded from 3.13 to 4.1. This is a major version upgrade.
+
+For most deployments, the upgrade is seamless. However, if you have custom RabbitMQ configurations, review the [RabbitMQ 4.0 Release Notes](https://www.rabbitmq.com/release-information) for any breaking changes.
+
+If you experience issues after upgrade:
+
+1. **Stop all containers:**
+
+   ```bash
+   docker compose -p reportportal down
+   ```
+
+2. **Remove RabbitMQ volume (if needed):**
+
+   ```bash
+   docker volume rm reportportal_reportportal_rabbitmq_1
+   ```
+
+3. **Restart the stack:**
+
+   ```bash
+   docker compose -p reportportal up -d
+   ```
+
+## Analyzer Storage Migration
+
+The analyzer service volume mount has changed from `/backend/storage` to `/data/storage`. If you're using local filesystem storage, the analyzer data will be stored in a new location.
+
+> 💡 **No manual migration required**: You don't need to migrate analyzer storage data manually. The analyzer will automatically retrain ML models based on your existing data in ReportPortal. Simply start the new stack and the models will be rebuilt over time as the analyzer processes your test results. This may take some time depending on the amount of historical data.
+
+For existing analyzer data migration (optional, to speed up model availability):
+
+```bash
+# After starting the new stack, copy existing analyzer data if needed
+docker exec -it <analyzer_container> cp -r /backend/storage/* /data/storage/analyzer/ 2>/dev/null || true
+```
+
+## Quick Upgrade (If PostgreSQL 16 → 17 Migration Not Required)
+
+If you need to keep PostgreSQL 16 for compatibility reasons, you can override the image:
+
+```bash
+# Download 25.2 compose file
+curl -LO https://raw.githubusercontent.com/reportportal/reportportal/refs/tags/25.2/docker-compose.yml
+
+# Set environment variable to use PostgreSQL 16
+export POSTGRES_IMAGE=bitnami/postgresql:16.6.0
+
+# Start with custom postgres image
+docker compose -p reportportal up -d
+```
+
+> ⚠️ **Note**: Using PostgreSQL 16 with 25.2 is not officially supported and may cause issues. It's recommended to complete the full migration to PostgreSQL 17.
+
+---
