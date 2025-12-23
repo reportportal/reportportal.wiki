@@ -10,6 +10,8 @@
 
 # Migration to 25.1
 
+![Release 25 1](https://github.com/user-attachments/assets/bb330e6a-fc7b-4991-8002-bf82fb1cfc41)
+
 This guide walks you through upgrading to **ReportPortal 25.1**.
 Make sure to review the changes in `docker-compose.yml` by comparing the versions:
 🔗 [Compare 24.2...25.1](https://github.com/reportportal/reportportal/compare/24.2...25.1)
@@ -77,6 +79,9 @@ Make sure to review the changes in `docker-compose.yml` by comparing the version
 ---
 
 # Migration to 25.2
+
+<img alt="image" src="https://github.com/user-attachments/assets/1c2be751-515b-46f0-9297-9620a34dc3e9" />
+
 
 ### Notable Changes
 
