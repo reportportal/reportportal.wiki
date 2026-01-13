@@ -1,7 +1,7 @@
  [Archived] Migration to ReportPortal v23.x
 
 > **Status:** Archived  
-> This guide applies to migrations from **ReportPortal v5.x → v23.x** (including **v23.1** and **v23.1.1**).  
+> This guide applies to migrations from **ReportPortal v5.x → v23.x** (including **v23.1**, **v23.1.1** and **23.2**).  
 > It is provided for historical reference only.
 
 ---
@@ -155,3 +155,17 @@ If `doubleEntry.enable=true` is enabled:
 
 - This migration guide is **archived** and no longer actively maintained  
 - For newer versions, refer to the latest ReportPortal migration documentation
+
+Additional Notes for v23.2
+
+* OpenSearch support was introduced as a preview
+
+* ElasticSearch remains the default and recommended option
+
+* To use OpenSearch:
+
+* Configure OS_HOST, OS_PORT, OS_PROTOCOL
+
+* Still populate ElasticSearch-related values where required
+
+* Full OpenSearch support is completed in later versions
