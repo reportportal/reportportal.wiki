@@ -21,7 +21,7 @@ The key change in this release is updating core infrastructure components to off
 | PostgreSQL | Bitnami / Older Postgres | `postgres:18.4` | **Requires migration (dump/restore)** |
 | RabbitMQ | Legacy RabbitMQ | `rabbitmq:4.3.4-management` | No backup needed — queues are ephemeral |
 | OpenSearch | `opensearchproject/opensearch:2.x` | `opensearchproject/opensearch:3.8.0` | Fresh volume — requires re-indexing via UI |
-| Core Services | `5.14.x` | `5.15.x` | Handled by `migrations` container |
+| Core Services | `26.x.x` | `26.0.5` | Handled by `migrations` container |
 
 ---
 
