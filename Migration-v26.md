@@ -79,7 +79,7 @@ Update your `docker-compose.yml` file with the 26.0.5 service definitions:
 1. **PostgreSQL:** Image `postgres:18.4`
 2. **RabbitMQ:** Image `rabbitmq:4.3.4-management` + `configs` section (`rabbitmq_extra_config` & `rabbitmq_enabled_plugins`)
 3. **OpenSearch:** Image `opensearchproject/opensearch:3.8.0`
-4. **Core Services:** Update images to `5.15.x` versions (`migrations:5.15.3`, `api:5.15.3`, `ui:5.15.4`, `jobs:5.15.2`, `uat:5.15.1`, `service-auto-analyzer:5.15.5`).
+4. **Core Services:** Update images to `5.15.x` versions (`migrations:5.15.4`, `api:5.15.4`, `ui:5.15.5`, `jobs:5.15.2`, `uat:5.15.1`, `service-auto-analyzer:5.15.5`).
 
 ---
 
@@ -142,7 +142,7 @@ docker compose logs -f api
 
 2. **Verify RabbitMQ Plugins:**
 ```bash
-docker compose exec rabbitmq rabbitmqctl list_plugins
+docker compose exec rabbitmq rabbitmq-plugins list -e
 
 ```
 
