@@ -1,6 +1,6 @@
-# Migration from ReportPortal 26.0 to 26.1 (Docker Compose)
+# Migration from ReportPortal 26.0 to 26.1
 
-![ReportPortal Migration](https://private-user-images.githubusercontent.com/106231727/707473505-e6c7f45f-a104-453b-8d0f-f31551bbc330.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTUxMDY1NzUsIm5iZiI6MTc5NTEwNjI3NSwicGF0aCI6Ii8xMDYyMzE3MjcvNzA3NDczNTA1LWU2YzdmNDVmLWExMDQtNDUzYi04ZDBmLWYzMTU1MWJiYzMzMC5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMTE5JTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTExOVQxNjM3NTVaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT04ODM0ZTI4M2Q4MjQ0NGI3YjEyMWE1MGZhNTkzODg4MmU5OTViMGQ1ODdjM2Y4OGY4ODRmYTU4M2RlMDU1MWVmJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZqcGVnIn0.5cVBdrvkFEOkW4jktEwRJfCcwRJtGy1omDB8O6CW0Sc)
+<img alt="Release 16 1 Thumbnails" src="https://github.com/user-attachments/assets/e6c7f45f-a104-453b-8d0f-f31551bbc330" />
 
 This guide is for administrators moving a Docker Compose installation from ReportPortal 26.0 to 26.1. Read [Breaking Changes](#breaking-changes) first.
 
