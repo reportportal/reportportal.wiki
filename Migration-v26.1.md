@@ -1,755 +1,394 @@
 # Migration from ReportPortal 26.0 to 26.1
 
-<img alt="Release 16 1 Thumbnails" src="https://github.com/user-attachments/assets/e6c7f45f-a104-453b-8d0f-f31551bbc330" />
-
-This guide is for administrators moving a Docker Compose installation from ReportPortal 26.0 to 26.1. Read [Breaking Changes](#breaking-changes) first.
+This guide is for administrators moving a Docker Compose installation from ReportPortal 26.0.7 to 26.1. Read [Breaking changes](#breaking-changes) first. Docker Compose does not copy objects and does not rewrite paths in PostgreSQL.
 
 ## Contents
 
-- [Pick Your Path](#pick-your-path)
-- [Breaking Changes](#breaking-changes)
-- [What Changed](#what-changed)
-- [Prerequisites](#prerequisites)
-- [Option A: Filesystem Storage](#option-a-filesystem-storage)
-- [Option B: S3-Compatible Storage](#option-b-s3-compatible-storage)
+- [Pick your path](#pick-your-path)
+- [Breaking changes](#breaking-changes)
+- [What changed](#what-changed)
+  - [Where the settings moved](#where-the-settings-moved)
+  - [Where objects live](#where-objects-live)
+- [Option A: Filesystem storage](#option-a-filesystem-storage)
+- [Option B: S3-compatible storage](#option-b-s3-compatible-storage)
 - [Option C: Amazon S3](#option-c-amazon-s3)
-- [Post-Migration Verification](#post-migration-verification)
-- [Rollback Procedure](#rollback-procedure)
-- [Known Limitations](#known-limitations)
+- [Safety and rollback](#safety-and-rollback)
+- [Known limits](#known-limits)
 
-## Pick Your Path
+## Pick your path
 
-Choose the migration path based on your current storage configuration:
+Start from the 26.0.7 `docker-compose.yml`. Storage settings in that file are inside `x-environment` (API, Jobs, UAT) and again inside `x-analyzer-environment`. There is no `x-storage` block. Then pick the option that matches the storage you run today:
 
-| Your 26.0 Setup | What You Do | Where |
-|-----------------|-------------|-------|
-| Filesystem storage (`./data/storage`) | Update `.env` and run `docker compose up -d --remove-orphans`. No data copy | [Option A](#option-a-filesystem-storage) |
-| External MinIO, SeaweedFS, Ceph RGW, or another S3-compatible storage (`multi` mode) | Change `minio` to `s3-compatible` and copy inside the store | [Option B](#option-b-s3-compatible-storage) |
-| External S3-compatible storage (`single` mode) | Change `minio` to `s3-compatible`. No copy | [Option B](#option-b-s3-compatible-storage) |
-| Amazon S3 | Change `s3` to `aws-s3`. No copy | [Option C](#option-c-amazon-s3) |
+| Your 26.0.7 install | What you do | Where |
+| --- | --- | --- |
+| Filesystem (`DATASTORE_TYPE: filesystem`, volume `storage` at `/data/storage`) | Take the 26.1 file. `x-storage` is already `filesystem`. No object copy | [Option A](#option-a-filesystem-storage) |
+| External MinIO, SeaweedFS, Ceph RGW, or another S3 API (`DATASTORE_TYPE: minio`, or `s3` with your own endpoint), `multi` | Move the settings into `x-storage` as `s3-compatible` and copy the buckets into folders inside the default bucket | [Option B](#option-b-s3-compatible-storage) |
+| The same external store with `RP_FEATURE_FLAGS: singleBucket` | Move the settings into `x-storage` as `s3-compatible`. No copy | [Option B](#option-b-s3-compatible-storage) |
+| Amazon S3 (`DATASTORE_TYPE: s3`, `RP_FEATURE_FLAGS: singleBucket`) | Move the settings into `x-storage` as `aws-s3`. No copy | [Option C](#option-c-amazon-s3) |
 
-## Breaking Changes
+## Breaking changes
 
-Read this section before you change anything. Each item can make existing files unreachable or stop the release from upgrading.
+Read this section before you change anything. Each item can make existing files unreachable or stop the release from starting.
 
-1. UAT service removed. The standalone `uat` service is removed in 26.1. `service-api` now handles authentication. The token endpoint moves from `/uat/sso/oauth/token` to `/api/sso/oauth/token`. Docker Compose automatically removes the orphaned container with the `--remove-orphans` flag.
-
-2. Index service removed. The `index` service is removed in 26.1. Use `--remove-orphans` to clean up the old container.
-
-3. The superadmin login changes. In 26.1 the built-in `superadmin` account is renamed to `admin@reportportal.internal`. Sign in with the new name. Scripts that use `superadmin` as the login must change too.
-
-4. Storage type values changed. `DATASTORE_TYPE: minio` becomes `DATASTORE_TYPE: s3-compatible`. `DATASTORE_TYPE: s3` becomes `DATASTORE_TYPE: aws-s3`. `DATASTORE_TYPE: filesystem` is unchanged.
-
-5. The `multi` object layout changed for S3-compatible storage. In 26.0, `multi` means one bucket per project (`prj-<projectId>`). In 26.1, `multi` keeps the same names but as folders inside the default bucket (`rp-bucket/prj-<projectId>/...`). 26.1 does not read the 26.0 buckets. Existing data must be copied into the new layout. Filesystem storage is not affected.
+1. Storage settings moved to `x-storage`. In 26.0.7, `DATASTORE_TYPE` and the other `DATASTORE_*` keys live in `x-environment`, and the analyzer repeats them in `x-analyzer-environment`. The 26.1 file removes those keys from both blocks and adds one anchor, `x-storage`, which both blocks include. A value you leave in the old place is not applied. Copy your values into `x-storage` before you start the new release. See [Where the settings moved](#where-the-settings-moved).
+2. `DATASTORE_TYPE: minio` and `DATASTORE_TYPE: s3` are no longer valid. Use `s3-compatible` (MinIO, SeaweedFS, Ceph RGW, and other S3 APIs) or `aws-s3`. `filesystem` is unchanged.
+3. The 26.0.7 S3 example spells the secret `DATASTORE_SECRETSKEY`. The variable the services read is `DATASTORE_SECRETKEY`. A key left under the old spelling is ignored, and the API starts without your secret.
+4. The `multi` object layout changed. In 26.0, `multi` means one bucket per project (`prj-<projectId>`). In 26.1, `multi` keeps the same names but as folders inside the default bucket (`rp-bucket/prj-<projectId>/…`). 26.1 does not read the 26.0 buckets. Existing data must be copied into the new layout. Filesystem storage is not affected. See [Where objects live](#where-objects-live).
+5. The UAT service is removed. `service-api` now issues tokens and manages sessions. The token endpoint moves from `/uat/sso/oauth/token` to `/api/sso/oauth/token`. `docker compose up -d --remove-orphans` removes the old `uat` container.
+6. The `index` service is removed. The same `--remove-orphans` flag removes that container.
+7. The superadmin login changes. In 26.1 the built-in `superadmin` account is renamed to `admin@reportportal.internal`. Sign in with the new name. Scripts that use `superadmin` as the login must change too.
 
 Compared releases:
 
-|                        | 26.0                                     | 26.1                                                            |
-| ---------------------- | ---------------------------------------- | --------------------------------------------------------------- |
-| Service images         | `service-api`, `service-jobs` 5.15.x     | `6.0.0`                                                         |
-| `DATASTORE_TYPE`       | `minio`, `s3`, `filesystem`              | `s3-compatible`, `aws-s3`, `filesystem`                         |
-| Default bucket mode    | `multi` (one bucket per project)         | `multi` (folders in one bucket), `single` also supported        |
-| Superadmin login       | `superadmin`                             | `admin@reportportal.internal`                                   |
-| Token endpoint         | `/uat/sso/oauth/token`                   | `/api/sso/oauth/token`                                          |
+| | 26.0.7 | 26.1 |
+| --- | --- | --- |
+| Service images | `5.15.x` (`API_IMAGE`, `JOBS_IMAGE`, `UI_IMAGE`, `MIGRATIONS_IMAGE`, `ANALYZER_IMAGE`) | `6.0.0` on the same variables |
+| Storage settings | Inside `x-environment` and again in `x-analyzer-environment` | One `x-storage` anchor, included by both |
+| `DATASTORE_TYPE` | `minio`, `s3`, `filesystem` | `s3-compatible`, `aws-s3`, `filesystem` |
+| API and Jobs filesystem path | Volume mount `/data/storage` | `DATASTORE_PATH: /data/storage` plus the same mount. The analyzer does not read `DATASTORE_PATH` |
+| Analyzer filesystem path | `FILESYSTEM_DEFAULT_PATH: /data/storage/analyzer` | Unchanged. This is the path service-auto-analyzer 6.0.0 reads |
+| Analyzer store type | `ANALYZER_BINARYSTORE_TYPE` and a separate `DATASTORE_TYPE` | `DATASTORE_TYPE` from `x-storage`. `ANALYZER_BINARYSTORE_TYPE` is deprecated |
+| Secret variable in the S3 example | `DATASTORE_SECRETSKEY` | `DATASTORE_SECRETKEY` |
+| Default bucket mode | `multi`, unless `RP_FEATURE_FLAGS: singleBucket` | `multi` (folders in one bucket). `singleBucket` is unchanged |
+| Analyzer object path | `DATASTORE_DEFAULTBUCKETNAME: <bucket>/analyzer` | `DATASTORE_BUCKETPREFIX: analyzer/prj-` on the shared bucket |
+| Superadmin login | `superadmin` | `admin@reportportal.internal` |
+| Token endpoint | `/uat/sso/oauth/token` | `/api/sso/oauth/token` |
 
-## Prerequisites
+## What changed
 
-### Backup Your Data
+`service-api`, `service-jobs`, and `service-auto-analyzer` use Apache OpenDAL and accept only `s3-compatible`, `aws-s3`, and `filesystem`.
 
-```bash
-# Backup PostgreSQL database
-docker compose up -d postgres
-docker exec reportportal-postgres-1 pg_dump -U rpuser reportportal > backup-26.0-$(date +%Y%m%d).sql
+| 26.0.7 value | 26.1 value |
+| --- | --- |
+| `DATASTORE_TYPE: minio` | `DATASTORE_TYPE: s3-compatible` |
+| `DATASTORE_TYPE: s3` | `DATASTORE_TYPE: aws-s3` |
+| `DATASTORE_TYPE: filesystem` | unchanged. The analyzer reads this value |
+| `ANALYZER_BINARYSTORE_TYPE` | deprecated. Remove it. 6.0.0 warns when it is set, and uses `DATASTORE_TYPE` |
 
-# Backup storage (if using filesystem)
-tar -czf storage-backup-26.0-$(date +%Y%m%d).tar.gz ./data/storage/
+`RP_FEATURE_FLAGS: singleBucket` still selects one bucket with the 26.0 key layout. Leave it unset for `multi`.
+
+In Docker Compose, `DATASTORE_ENDPOINT` keeps the scheme and the port, for example `http://minio:9000`.
+
+The commented MinIO secret in 26.0.7 is `miniopassword`. The commented secret in 26.1 is `rppassword`. If you set `STORAGE_SECRETKEY` in `.env`, that value still wins. If you relied on the compose default, write the password you use today into `DATASTORE_SECRETKEY`. A new default does not open the old store.
+
+### Where the settings moved
+
+26.0.7 keeps storage on the services that include `x-environment`. The analyzer does not use that anchor. It has its own `DATASTORE_TYPE`.
+
+```yaml
+# 26.0.7 — inside x-environment (API, Jobs, UAT)
+x-environment: &common-environment
+  # ... database and AMQP ...
+  DATASTORE_TYPE: filesystem          # or s3
+
+# 26.0.7 — inside x-analyzer-environment (analyzer only)
+x-analyzer-environment: &common-analyzer-environment
+  ANALYZER_BINARYSTORE_TYPE: filesystem
+  DATASTORE_TYPE: filesystem          # or minio, or s3
+  FILESYSTEM_DEFAULT_PATH: &analyzer-default-path /data/storage/analyzer
 ```
 
-### Update Git Repository
+26.1 defines `DATASTORE_TYPE` once. `x-environment` and `x-analyzer-environment` both pull the anchor in with `<<: *storage-environment`. service-auto-analyzer 6.0.0 reads `DATASTORE_TYPE`. `ANALYZER_BINARYSTORE_TYPE` is deprecated: if it is still set, the process warns and keeps `DATASTORE_TYPE`. Delete the old variable. The analyzer does not read `DATASTORE_PATH`. Its filesystem directory stays `FILESYSTEM_DEFAULT_PATH`.
+
+```yaml
+# 26.1
+x-storage: &storage-environment
+  DATASTORE_TYPE: filesystem
+  DATASTORE_PATH: /data/storage          # API and Jobs only
+
+x-environment: &common-environment
+  # ... database and AMQP ...
+  <<: *storage-environment
+
+x-analyzer-environment: &common-analyzer-environment
+  <<: *storage-environment               # DATASTORE_TYPE comes from here
+  FILESYSTEM_DEFAULT_PATH: &analyzer-default-path /data/storage/analyzer
+```
+
+Before you replace `docker-compose.yml`, copy every `DATASTORE_*` line and `RP_FEATURE_FLAGS` you changed in both blocks. After you take the 26.1 file:
+
+- Put the API and Jobs values into `x-storage` only.
+- Leave `x-environment` as database, AMQP, and `<<: *storage-environment`.
+- Delete `ANALYZER_BINARYSTORE_TYPE` and any second `DATASTORE_TYPE` from `x-analyzer-environment`.
+- Keep `FILESYSTEM_DEFAULT_PATH` there. That is the analyzer filesystem path. `DATASTORE_PATH` does not replace it.
+- For object storage, uncomment `DATASTORE_BUCKETPREFIX: analyzer/prj-` in `x-analyzer-environment`. That replaces the 26.0.7 analyzer bucket name `<bucket>/analyzer`. The prefix applies only to the analyzer, because it is set after the merge.
+
+`DATASTORE_PATH` is new, and only API and Jobs read it. It must be the path where the `storage` volume is mounted on those containers. The 26.1 default is `/data/storage`, which matches `storage:/data/storage`. If you replaced that mount with a bind such as `./data/storage:/data/storage`, put the same bind back on `api` and `jobs` and keep `DATASTORE_PATH` equal to the container path. The analyzer volume stays mounted at `FILESYSTEM_DEFAULT_PATH` (`/data/storage/analyzer`).
+
+### Where objects live
+
+In 26.1 the API opens one bucket, `DATASTORE_DEFAULTBUCKETNAME`. In `multi` mode the name of the old bucket becomes the first folder inside it. The database stores the same paths in both releases, so no SQL is needed after the copy.
+
+| Data | 26.0 (bucket / key) | 26.1 `multi` (bucket / key) |
+| --- | --- | --- |
+| Attachments of project 1 | `prj-1` / `2026-11/<launchUuid>/<file>` | `rp-bucket` / `prj-1/2026-11/<launchUuid>/<file>` |
+| Integration salt | `prj-keystore` / `secret-integration-salt` | `rp-bucket` / `prj-keystore/secret-integration-salt` |
+| User photos | `prj-users` / `<file>` | `rp-bucket` / `prj-users/<file>` |
+| Plugins | `rp-bucket` / `<file>.jar` | `rp-bucket` / `rp-bucket/<file>.jar` |
+
+Every 26.0 bucket becomes a folder of the same name. That includes the default bucket itself, which holds the plugins.
+
+The database never stores a bucket. `attachment.file_id` holds the base64 of the relative path, for example `1/2026-11/<launchUuid>/<file>`. 26.0 and 26.1 build that path the same way. Only the step from path to storage changed:
+
+| Mode | Path in the database | 26.0 storage | 26.1 storage |
+| --- | --- | --- | --- |
+| `multi` | `1/2026-11/<launchUuid>/<file>` | bucket `prj-1`, key `2026-11/<launchUuid>/<file>` | bucket `rp-bucket`, key `prj-1/2026-11/<launchUuid>/<file>` |
+| `single` | `project-data/1/2026-11/<launchUuid>/<file>` | bucket `rp-bucket`, same key | the same, no change |
+
+`DATASTORE_BUCKETPREFIX` is only the folder prefix. It does not have to be `prj-`, but it must be the value that 26.0 used.
+
+In `single` mode new attachment keys are:
+
+```
+<DATASTORE_DEFAULTBUCKETNAME>/project-data/<projectId>/<yyyy-M>/<launchUuid>/<file>
+```
+
+A 26.0 install that already used `RP_FEATURE_FLAGS: singleBucket` keeps its layout. It needs no object copy.
+
+The analyzer always uses one bucket. With the prefix override in `x-analyzer-environment`, 26.1 stores models at:
+
+```
+<DATASTORE_DEFAULTBUCKETNAME>/analyzer/prj-<projectId>/
+```
+
+The compose file does not move existing model files.
+
+The integration salt is the one object you must not lose. If the API does not find it, it generates a new one and existing integration secrets in the database can no longer be decrypted. In `multi` mode it is read from `<DATASTORE_BUCKETPREFIX>keystore/secret-integration-salt` in the default bucket (default `prj-keystore/secret-integration-salt`). `RP_INTEGRATION_SALT_PATH` stays `keystore`.
+
+## Option A: Filesystem storage
+
+Use this when 26.0.7 used `DATASTORE_TYPE: filesystem`. The files stay on the `storage` volume, mounted at `/data/storage` on the API and Jobs. The layout is the same, so there is no copy.
+
+1. Back up PostgreSQL and the storage volume.
 
 ```bash
-# Fetch latest changes
-git fetch origin
+docker compose up -d postgres
+docker compose exec postgres pg_dump -U rpuser reportportal > backup-26.0.7.sql
+docker run --rm -v reportportal_storage:/data alpine tar -czf - -C /data . > storage-backup-26.0.7.tar.gz
+```
 
-# Switch to 26.1 release tag
+If the volume name differs, read it from `docker volume ls`. A host bind at `./data/storage` is archived with `tar -czf storage-backup-26.0.7.tar.gz ./data/storage`.
+
+2. Save the file you are about to replace, and note any `DATASTORE_*` lines you changed. On a default 26.0.7 install the only active line is `DATASTORE_TYPE: filesystem` in both environment blocks.
+
+```bash
+cp docker-compose.yml docker-compose.yml.26.0.7
+cp .env .env.26.0.7
+```
+
+3. Check out the 26.1 compose file. Image tags come from `.env`, not from `*_VERSION` names. 26.0.7 and 26.1 both read `API_IMAGE`, `JOBS_IMAGE`, `UI_IMAGE`, `MIGRATIONS_IMAGE`, and `ANALYZER_IMAGE`. When a variable is unset, the compose file uses its own default (`5.15.x` on 26.0.7, `6.0.0` on 26.1). If `.env` pins the old images, point them at `6.0.0`.
+
+```bash
+git fetch origin
 git checkout 26.1
 ```
 
-## Option A: Filesystem Storage
-
-Use this when 26.0 used filesystem storage (`./data/storage`). The storage structure is identical in both releases, so no data copy is needed.
-
-### Step 1: Update .env File
-
-Edit your `.env` file and update the service versions:
-
 ```bash
-# Before (26.0.7)
-API_VERSION=5.15.2
-JOBS_VERSION=5.15.2
-UI_VERSION=5.15.2
-MIGRATIONS_VERSION=5.15.2
-ANALYZER_VERSION=5.15.2
-
-# After (26.1)
-API_VERSION=6.0.0
-JOBS_VERSION=6.0.0
-UI_VERSION=6.0.0
-MIGRATIONS_VERSION=6.0.0
-ANALYZER_VERSION=6.0.0
+API_IMAGE=reportportal/service-api:6.0.0
+JOBS_IMAGE=reportportal/service-jobs:6.0.0
+UI_IMAGE=reportportal/service-ui:6.0.0
+MIGRATIONS_IMAGE=reportportal/migrations:6.0.0
+ANALYZER_IMAGE=reportportal/service-auto-analyzer:6.0.0
 ```
 
-Storage configuration remains unchanged:
-
-```bash
-# x-storage section in docker-compose.yml
-DATASTORE_TYPE: filesystem
-DATASTORE_PATH: /data/storage
-```
-
-### Step 2: Update Docker Compose
-
-```bash
-# Pull new images
-docker compose pull
-
-# Start services with --remove-orphans to clean up UAT and Index
-docker compose up -d --remove-orphans
-
-# Check service status
-docker compose ps
-```
-
-### Step 3: Monitor Migration
-
-```bash
-# Watch migrations
-docker compose logs -f migrations
-
-# Wait for migrations to complete (look for "Migration completed successfully")
-
-# Check API logs
-docker compose logs -f api
-
-# Check Jobs logs
-docker compose logs -f jobs
-```
-
-### Step 4: Verify Services
-
-```bash
-# Check all services are healthy
-docker compose ps
-
-# Expected output:
-# - postgres: healthy
-# - rabbitmq: healthy
-# - opensearch: healthy
-# - api: healthy
-# - jobs: healthy
-# - ui: healthy
-# - analyzer: healthy
-# - gateway: healthy
-# - migrations: exited (0)
-# - uat: NOT PRESENT (removed)
-# - index: NOT PRESENT (removed)
-```
-
-### Step 5: Verify Data
-
-1. Access UI: http://localhost:8080
-2. Login: Use `admin@reportportal.internal` (not `superadmin`)
-3. Check existing launches: Verify launches from 26.0 are visible
-4. Download attachments: Confirm attachments can be downloaded
-5. Test integrations: Verify integration connections work
-
-## Option B: S3-Compatible Storage
-
-Use this when you run the object store yourself and keep it: external MinIO, SeaweedFS, Ceph RGW, or another S3 API (26.0 `DATASTORE_TYPE: minio`, or `s3` with a custom endpoint). The store stays where it is. You change the values, and for `multi` you copy inside the store.
-
-**Important:** In 26.0, `multi` means one bucket per project (`prj-<projectId>`). In 26.1, `multi` keeps the same names but as folders inside the default bucket (`rp-bucket/prj-<projectId>/...`). 26.1 does not read the 26.0 buckets. Existing data must be copied into the new layout.
-
-### Migration Paths
-
-Choose based on your 26.0 configuration:
-
-- **Multi-bucket mode** (`DATASTORE_BUCKETPREFIX: prj-`): Follow steps 1-6 below to copy buckets into folders
-- **Single-bucket mode** (`RP_FEATURE_FLAGS: singleBucket`): Skip to Step 5, no data copy needed
-
-### Step 1: Backup
-
-```bash
-# Backup PostgreSQL database
-docker compose exec postgres pg_dump -U rpuser reportportal > backup-26.0.7.sql
-
-# Save current configuration
-cp docker-compose.yml docker-compose.yml.backup
-cp .env .env.backup
-```
-
-### Step 2: Update Configuration Files
-
-Edit `docker-compose.yml` in the `x-storage` section:
+4. Confirm `x-storage`. The shipped block is already the filesystem setup. Leave it as it is unless step 2 found a custom container path.
 
 ```yaml
 x-storage: &storage-environment
-  # Change from 'minio' to 's3-compatible'
+  DATASTORE_TYPE: filesystem
+  DATASTORE_PATH: /data/storage
+```
+
+`api` and `jobs` still mount `storage:/data/storage`. If 26.0.7 used a bind mount, put that bind back on both services. `DATASTORE_PATH` must be the path inside those containers, not the host path. The analyzer ignores `DATASTORE_PATH`. Confirm `x-analyzer-environment` still has `FILESYSTEM_DEFAULT_PATH: /data/storage/analyzer` and does not set `ANALYZER_BINARYSTORE_TYPE`. The `analyzer-storage` volume is mounted at that path.
+
+5. Start 26.1. `--remove-orphans` deletes the `uat` and `index` containers, which this file no longer defines.
+
+```bash
+docker compose pull
+docker compose up -d --remove-orphans
+docker compose logs -f migrations
+```
+
+Wait until the migrations log reports that the migration finished, then check the stack:
+
+```bash
+docker compose ps
+```
+
+`postgres`, `rabbitmq`, `opensearch`, `api`, `jobs`, `ui`, `analyzer`, and `gateway` are running. `migrations` has exited 0. `uat` and `index` are gone.
+
+6. Sign in through the API. Open `http://localhost:8080` and sign in as `admin@reportportal.internal` with the password you used for `superadmin`. Open a launch from 26.0 and download an attachment. Scripts that request tokens use `/api/sso/oauth/token` with client `ui:uiman`.
+
+## Option B: S3-compatible storage
+
+Use this when you run the object store yourself and keep it: external MinIO, SeaweedFS, Ceph RGW, or another S3 API (26.0 `DATASTORE_TYPE: minio`, or `s3` with a custom endpoint). The store stays where it is. You move the settings into `x-storage`, and for `multi` you copy inside the store.
+
+In 26.0, `multi` means one bucket per project (`prj-<projectId>`). In 26.1, `multi` keeps the same names but as folders inside the default bucket (`rp-bucket/prj-<projectId>/…`). 26.1 does not read the 26.0 buckets.
+
+For `single` (`RP_FEATURE_FLAGS: singleBucket`), do steps 1, 2, 5, and 6. Skip the copy.
+
+1. Back up PostgreSQL and save the 26.0.7 compose file, including the `DATASTORE_*` lines from `x-environment` and from `x-analyzer-environment`.
+
+```bash
+docker compose exec postgres pg_dump -U rpuser reportportal > backup-26.0.7.sql
+cp docker-compose.yml docker-compose.yml.26.0.7
+cp .env .env.26.0.7
+```
+
+2. Put the storage settings into `x-storage` on the 26.1 file. Set the `*_IMAGE` tags from [Option A](#option-a-filesystem-storage) step 3. Keep the bucket name, prefix, postfix, region, and keys you used in 26.0. Write the secret as `DATASTORE_SECRETKEY`.
+
+```yaml
+x-storage: &storage-environment
   DATASTORE_TYPE: s3-compatible
-  
-  # Endpoint (host:port, no http:// or https://)
-  DATASTORE_ENDPOINT: "minio:9000"
-  
-  # Region (can be empty for MinIO)
+  DATASTORE_ENDPOINT: "http://minio:9000"   # scheme and port, as in 26.0
   DATASTORE_REGION: ""
-  
-  # Credentials
   DATASTORE_ACCESSKEY: ${STORAGE_ACCESSKEY-rpuser}
   DATASTORE_SECRETKEY: ${STORAGE_SECRETKEY-rppassword}
-  
-  # Bucket configuration - keep the same as 26.0
   DATASTORE_DEFAULTBUCKETNAME: rp-bucket
   DATASTORE_BUCKETPREFIX: prj-
   DATASTORE_BUCKETPOSTFIX: ""
   RP_INTEGRATION_SALT_PATH: keystore
+  # RP_FEATURE_FLAGS: singleBucket          # only if 26.0 already used it
 ```
 
-Update `.env` file:
+In `x-analyzer-environment`, keep `FILESYSTEM_DEFAULT_PATH` and set the analyzer prefix. Delete `ANALYZER_BINARYSTORE_TYPE`. Do not set `DATASTORE_TYPE` or `DATASTORE_DEFAULTBUCKETNAME` again in that block. The analyzer takes `DATASTORE_TYPE` from `x-storage`.
 
-```bash
-API_VERSION=6.0.0
-JOBS_VERSION=6.0.0
-UI_VERSION=6.0.0
-MIGRATIONS_VERSION=6.0.0
-ANALYZER_VERSION=6.0.0
+```yaml
+x-analyzer-environment: &common-analyzer-environment
+  <<: *storage-environment
+  FILESYSTEM_DEFAULT_PATH: &analyzer-default-path /data/storage/analyzer
 ```
 
-### Step 3: Stop Services (Multi-bucket only)
+`x-environment` must not contain `DATASTORE_*`. It only merges the anchor:
 
-Stop ReportPortal so nothing writes during the copy:
-
-```bash
-docker compose stop api jobs analyzer
+```yaml
+x-environment: &common-environment
+  # ... database and AMQP ...
+  <<: *storage-environment
 ```
 
-### Step 4: Copy Data Inside Object Store (Multi-bucket only)
-
-For MinIO running in Docker Compose:
+3. Only for `multi`: stop the services that write objects.
 
 ```bash
-# Install MinIO client (mc) if not already installed
+docker compose stop api jobs analyzer uat
+```
+
+`uat` is still the 26.0 service at this point. If it is already gone, omit it.
+
+4. Only for `multi`: copy inside the store. The copy reads the old buckets and writes folders into the default bucket. The old buckets stay as the rollback copy.
+
+```bash
 # macOS: brew install minio/stable/mc
 # Linux: wget https://dl.min.io/client/mc/release/linux-amd64/mc && chmod +x mc
 
-# Configure MinIO alias (adjust credentials if you changed them)
-mc alias set myminio http://localhost:9000 rpuser miniopassword
+mc alias set store http://localhost:9000 <access-key> <secret-key>
+mc mb --ignore-existing store/rp-bucket
 
-# Create the default bucket if it doesn't exist
-mc mb --ignore-existing myminio/rp-bucket
+# Plugins that already sit in the default bucket become rp-bucket/rp-bucket/
+mc mirror --preserve --exclude "rp-bucket/*" store/rp-bucket store/rp-bucket/rp-bucket
 
-# Copy all buckets into folders inside rp-bucket
-# This mirrors prj-1, prj-2, prj-users, prj-keystore, etc. into rp-bucket/
-mc mirror --preserve --exclude "rp-bucket/*" myminio/ myminio/rp-bucket/
-
-# Move existing rp-bucket contents (plugins) into rp-bucket/rp-bucket/
-mc mirror --preserve --exclude "rp-bucket/*" myminio/rp-bucket myminio/rp-bucket/rp-bucket
+# Every other bucket becomes a folder of the same name
+mc mirror --preserve --exclude "rp-bucket/*" store/ store/rp-bucket/
 ```
 
-For external S3-compatible storage:
+Use your endpoint, keys, and `DATASTORE_DEFAULTBUCKETNAME` if they are not the defaults above. For a store on another host, set the alias to that URL (`https://s3.example.com:443` when the store requires TLS).
+
+Check the salt before you start 26.1. The API reads it once, at start.
 
 ```bash
-# Configure your external storage
-mc alias set mystore https://s3.example.com:443 <access-key> <secret-key>
-
-# Create the default bucket if it doesn't exist
-mc mb --ignore-existing mystore/rp-bucket
-
-# Copy all buckets into folders inside rp-bucket
-mc mirror --preserve --exclude "rp-bucket/*" mystore/ mystore/rp-bucket/
-
-# Move existing rp-bucket contents (plugins) into rp-bucket/rp-bucket/
-mc mirror --preserve --exclude "rp-bucket/*" mystore/rp-bucket mystore/rp-bucket/rp-bucket
+mc stat store/rp-bucket/prj-keystore/secret-integration-salt
 ```
 
-**Important:** Verify the integration salt was copied. The API reads the integration salt once, at start. If the API does not find it, it generates a new one and existing integration secrets in the database can no longer be decrypted.
-
-```bash
-# For MinIO
-mc stat myminio/rp-bucket/prj-keystore/secret-integration-salt
-
-```
-
-What this does:
-
-- Converts `prj-1` bucket to `rp-bucket/prj-1/` folder
-- Converts `prj-keystore` bucket to `rp-bucket/prj-keystore/` folder
-- Converts `prj-users` bucket to `rp-bucket/prj-users/` folder
-- Moves plugins from `rp-bucket/` to `rp-bucket/rp-bucket/`
-
-Storage layout after copy:
+The result is one folder per old bucket:
 
 ```
 rp-bucket/
 ├── prj-1/
-│   └── 2026-11/
-│       └── <launch-uuid>/
-│           └── <attachment-files>
-├── prj-2/
-│   └── ...
-├── prj-keystore/
-│   └── secret-integration-salt
+├── prj-keystore/secret-integration-salt
 ├── prj-users/
-│   └── <user-photos>
 └── rp-bucket/
-    └── <plugin-jars>
 ```
 
-### Step 5: Deploy 26.1
+5. Start 26.1.
 
 ```bash
-# Pull new images
 docker compose pull
-
-# Start services (removes UAT and Index containers)
 docker compose up -d --remove-orphans
-
-# Monitor migrations
 docker compose logs -f migrations
-
-# Wait for migrations to complete
-docker compose logs migrations | grep "Migration completed successfully"
 ```
 
-### Step 6: Restart API and Jobs
-
-This is required. The API reads the integration salt once, at start, so it must be restarted to use the copied salt. Restarting Jobs is harmless.
+6. For `multi`, restart the API and Jobs after the copy. This is required. The API reads the integration salt once, at start, so it must be restarted to use the copied salt. Restarting Jobs is harmless.
 
 ```bash
 docker compose restart api jobs
-
-# Wait for services to be healthy
 docker compose ps
 ```
 
-### Step 7: Verify
+7. Check. Wait until `api` is healthy, then confirm:
 
-Check services are running:
-
-```bash
-docker compose ps
-# All services should show "Up" and "healthy"
-```
-
-Sign in to UI:
-
-- URL: http://localhost:8080
-- Username: `admin@reportportal.internal` (changed from `superadmin`)
-- Password: Your existing superadmin password
-
-Verify attachments:
-
-- Open a launch that had attachments in 26.0
-- Click on an attachment to download it
-- Verify it opens correctly
-
-Test integrations:
-
-- Go to Project Settings, Integrations
-- Click "Test Connection" on an existing integration
-- Should succeed (confirms old salt is working)
-
-Check storage structure:
-
-```bash
-# For MinIO
-mc ls --recursive myminio/rp-bucket | head -20
-
-# Should show:
-# rp-bucket/prj-1/2026-11/...
-# rp-bucket/prj-keystore/secret-integration-salt
-# rp-bucket/prj-users/...
-```
-
-Check logs for errors:
-
-```bash
-docker compose logs api jobs | grep -i error
-# Should show no storage-related errors
-```
-
-### Rollback
-
-```bash
-# Stop 26.1
-docker compose down
-
-# Restore database
-docker compose up -d postgres
-docker compose exec -T postgres psql -U rpuser reportportal < backup-26.0.7.sql
-
-# Restore configuration
-cp docker-compose.yml.backup docker-compose.yml
-cp .env.backup .env
-
-# Start 26.0.7
-docker compose up -d
-```
-
-The copy only reads the old buckets. The old buckets stay untouched, so they are the rollback copy. For `multi`, the copy only created new folders, it did not delete the original buckets.
+- an attachment that was uploaded on 26.0 opens
+- the connection test of an existing integration works. This confirms that the old salt is in use
+- the plugins page loads
+- for `multi`, `mc stat store/rp-bucket/prj-keystore/secret-integration-salt` still shows the salt you copied
+- you can sign in as `admin@reportportal.internal`
 
 ## Option C: Amazon S3
 
-Use this when 26.0 used `DATASTORE_TYPE: s3` with `RP_FEATURE_FLAGS: singleBucket`. The bucket and the layout stay the same, so there is no copy.
+Use this when 26.0.7 used `DATASTORE_TYPE: s3` with `RP_FEATURE_FLAGS: singleBucket`. The bucket and the layout stay the same, so there is no copy.
 
-### Step 1: Backup
-
-```bash
-# Backup PostgreSQL database
-docker compose exec postgres pg_dump -U rpuser reportportal > backup-26.0.7.sql
-
-# Save current configuration
-cp docker-compose.yml docker-compose.yml.backup
-cp .env .env.backup
-```
-
-### Step 2: Update Configuration Files
-
-Edit `docker-compose.yml` in the `x-storage` section:
+1. Back up PostgreSQL and save the compose file, as in [Option B](#option-b-s3-compatible-storage) step 1.
+2. Move the settings into `x-storage`. Keep the region, the bucket name, and `singleBucket`. Keep the keys you use, or leave them empty when the host role (an EC2 instance profile) provides them. The 26.0.7 example name `DATASTORE_SECRETSKEY` becomes `DATASTORE_SECRETKEY`.
 
 ```yaml
 x-storage: &storage-environment
-  # Change from 's3' to 'aws-s3'
   DATASTORE_TYPE: aws-s3
-  
-  # AWS Region
   DATASTORE_REGION: us-east-1
-  
-  # Credentials (use IAM role if possible)
   DATASTORE_ACCESSKEY: ""
   DATASTORE_SECRETKEY: ""
-  
-  # Or with static credentials:
-  # DATASTORE_ACCESSKEY: ${AWS_ACCESS_KEY_ID}
-  # DATASTORE_SECRETKEY: ${AWS_SECRET_ACCESS_KEY}
-  
-  # Bucket name - keep the same as 26.0
   DATASTORE_DEFAULTBUCKETNAME: my-rp-bucket
-  
-  # Use single bucket mode - keep the same as 26.0
   RP_FEATURE_FLAGS: singleBucket
 ```
 
-Update `.env` file:
+Set the analyzer prefix in `x-analyzer-environment`, as in Option B step 2, if the analyzer used `<bucket>/analyzer` in 26.0.7. Remove every `DATASTORE_*` line from `x-environment`. Set the `*_IMAGE` tags from Option A step 3.
+
+3. Start 26.1.
 
 ```bash
-API_VERSION=6.0.0
-JOBS_VERSION=6.0.0
-UI_VERSION=6.0.0
-MIGRATIONS_VERSION=6.0.0
-ANALYZER_VERSION=6.0.0
-```
-
-### Step 3: Deploy
-
-```bash
-# Pull new images
 docker compose pull
-
-# Start services
 docker compose up -d --remove-orphans
-
-# Monitor logs
-docker compose logs -f migrations api jobs
+docker compose logs -f migrations
 ```
 
-### Step 4: Verify
+4. Check. Wait until `api` is healthy, then confirm that an attachment from 26.0 opens, and that the connection test of an existing integration works. Sign in as `admin@reportportal.internal`.
 
-Follow the same verification steps as Option A.
+## Safety and rollback
 
-## Post-Migration Verification
-
-### Service Health Check
-
-```bash
-# Check all containers are running
-docker compose ps
-
-# Check API health
-curl http://localhost:8080/api/health
-
-```
-
-### Authentication Check
-
-```bash
-# Test new token endpoint
-curl -X POST http://localhost:8080/api/sso/oauth/token \
-  -H "Content-Type: application/x-www-form-urlencoded" \
-  -d "grant_type=password&username=admin@reportportal.internal&password=erebus&client_id=ui&client_secret=uiman"
-```
-
-### Data Verification
-
-Via UI:
-
-1. Login with `admin@reportportal.internal`
-2. Navigate to existing project
-3. Open a launch from 26.0
-4. Verify attachments are visible and downloadable
-5. Check that test logs display correctly
-
-Via Database:
-
-```bash
-# Connect to database
-docker exec -it reportportal-postgres-1 psql -U rpuser -d reportportal
-
-# Check attachment records
-SELECT COUNT(*) FROM attachment;
-
-# Check projects
-SELECT id, name FROM project;
-
-# Exit
-\q
-```
-
-Via Filesystem (if using filesystem storage):
-
-```bash
-# Check storage structure
-docker exec reportportal-api-1 ls -la /data/storage/
-
-# Check specific project attachments
-docker exec reportportal-api-1 find /data/storage/prj-* -type f | head -20
-```
-
-### Integration Test
-
-1. Go to Project Settings, Integrations
-2. Test connection for existing integrations (Jira, Slack, etc.)
-3. Verify integration secrets are decrypted correctly
-
-### Analyzer Test
-
-1. Run a new launch with failures
-2. Check that analyzer processes the results
-3. Verify ML models are accessible
-
-## Rollback Procedure
-
-If you encounter issues and need to rollback to 26.0:
-
-### Step 1: Stop 26.1
+- Back up PostgreSQL before you change the release. For filesystem storage, also back up the `storage` volume. For `multi` object storage, the copy only creates folders; it does not delete the original buckets, and those buckets are the rollback copy.
+- The database is not changed by the object copy. The 26.1 migrations change the schema when the new stack starts.
+- To roll back, stop 26.1, return to the 26.0.7 compose file and `.env`, restore the database, and start that file.
 
 ```bash
 docker compose down
-```
-
-### Step 2: Restore Database
-
-```bash
-# Start only PostgreSQL
-docker compose up -d postgres
-
-# Wait for it to be ready
-sleep 10
-
-# Drop current database
-docker exec reportportal-postgres-1 psql -U rpuser -c "DROP DATABASE reportportal;"
-docker exec reportportal-postgres-1 psql -U rpuser -c "CREATE DATABASE reportportal;"
-
-# Restore backup
-cat backup-26.0-YYYYMMDD.sql | docker exec -i reportportal-postgres-1 psql -U rpuser -d reportportal
-
-# Stop database
-docker compose down
-```
-
-### Step 3: Restore Configuration
-
-```bash
-# Checkout 26.0 branch/tag
 git checkout 26.0.7
+cp .env.26.0.7 .env
+# If you edited the 26.1 file in place instead of checking out a tag:
+# cp docker-compose.yml.26.0.7 docker-compose.yml
 
-# Restore .env file
-# (or manually edit to use 5.15.x versions)
-```
-
-### Step 4: Start 26.0
-
-```bash
-# Pull 26.0 images
-docker compose pull
-
-# Start services
+docker compose up -d postgres
+docker compose exec postgres psql -U rpuser -c "DROP DATABASE reportportal;"
+docker compose exec postgres psql -U rpuser -c "CREATE DATABASE reportportal;"
+docker compose exec -T postgres psql -U rpuser -d reportportal < backup-26.0.7.sql
 docker compose up -d
-
-# Verify
-docker compose ps
 ```
 
-## Known Limitations
+Filesystem bytes are still on the volume, because 26.1 uses the same mount. For `multi`, 26.0 reads the original buckets, which the copy left in place.
 
-### Analyzer Models
+## Known limits
 
-The analyzer looks for models at the same paths after upgrade. Existing models should work, but you may need to retrain if you encounter issues.
-
-### Plugins
-
-Both old and new plugin versions may coexist in `rp-bucket/`. This is harmless but can be cleaned up manually.
-
-### User Accounts
-
-Built-in `superadmin` account is renamed to `admin@reportportal.internal`. External users (LDAP, SAML) are not affected. API tokens remain valid.
-
-### API Clients
-
-Update any scripts or CI/CD integrations that use `/uat/sso/oauth/token` to `/api/sso/oauth/token`, or use `superadmin` username to `admin@reportportal.internal`.
-
-### Storage Cleanup
-
-For filesystem storage, old data remains in place. Monitor disk usage and implement cleanup policies as needed:
-
-```bash
-# Example: Delete attachments older than 90 days
-find ./data/storage/prj-*/2024-* -type d -mtime +90 -exec rm -rf {} \;
-```
-
-## Troubleshooting
-
-### Migrations Fail
-
-```bash
-# Check migration logs
-docker compose logs migrations
-
-# Common causes:
-# - Database connection issues
-# - Insufficient disk space
-# - Corrupted database
-
-# Solution: Restore backup and retry
-```
-
-### API Returns 500 Errors
-
-```bash
-# Check API logs
-docker compose logs api
-
-# Common causes:
-# - Storage configuration incorrect
-# - Database migration incomplete
-# - Missing environment variables
-
-# Check storage connectivity
-docker exec reportportal-api-1 ls -la /data/storage/
-```
-
-### Attachments Return 404
-
-```bash
-# Check storage paths
-docker exec reportportal-api-1 find /data/storage/prj-* -type f | head -10
-
-# Check database records
-docker exec reportportal-postgres-1 psql -U rpuser -d reportportal -c "SELECT id, file_name, file_id FROM attachment LIMIT 5;"
-
-# Verify storage configuration in docker-compose.yml
-```
-
-### Login Fails
-
-```bash
-# Try new username
-# Old: superadmin
-# New: admin@reportportal.internal
-
-# Check API logs for authentication errors
-docker compose logs api | grep -i auth
-```
-
-### Issue: UAT or Index Containers Still Running
-
-```bash
-# Remove orphaned containers
-docker compose down --remove-orphans
-
-# Or manually remove
-docker rm -f reportportal-uat-1 reportportal-index-1
-```
-
-## Migration Checklist
-
-Use this checklist to track your migration progress:
-
-**Pre-Migration**
-
-- [ ] Backup PostgreSQL database
-- [ ] Backup storage directory (if filesystem)
-- [ ] Document current configuration
-- [ ] Check current versions
-- [ ] Review breaking changes
-
-**Migration**
-
-- [ ] Update git repository to 26.1 branch/tag
-- [ ] Update `.env` file with new versions
-- [ ] Update storage configuration (if needed)
-- [ ] Pull new Docker images
-- [ ] Run `docker compose up -d --remove-orphans`
-- [ ] Monitor migration logs
-
-**Verification**
-
-- [ ] All services healthy
-- [ ] UI accessible
-- [ ] Login with new username works
-- [ ] Existing launches visible
-- [ ] Attachments downloadable
-- [ ] Integrations working
-- [ ] Analyzer functional
-
-**Post-Migration**
-
-- [ ] Update API client scripts
-- [ ] Update CI/CD configurations
-- [ ] Notify users of username change
-- [ ] Monitor logs for errors
-- [ ] Plan storage cleanup policy
-
-**Cleanup** (after 1-2 weeks)
-
-- [ ] Remove old backups
-- [ ] Remove orphaned containers
-- [ ] Clean up old plugin versions
-
-## Getting Help
-
-If you encounter issues during migration:
-
-1. Check logs: `docker compose logs -f api jobs migrations`
-2. Review this guide: Ensure all steps were followed
-3. Check GitHub Issues: [reportportal/reportportal](https://github.com/reportportal/reportportal/issues)
-4. Community Slack: [ReportPortal Slack](https://slack.epmrpp.reportportal.io/)
-5. Documentation: [ReportPortal Docs](https://reportportal.io/docs/)
-
-## Additional Resources
-
-- [Kubernetes Migration Guide](https://github.com/reportportal/kubernetes/wiki/Migration-v26.1)
-- [S3-Compatible Storage Configuration](https://github.com/reportportal/kubernetes/blob/feature/26.1/docs/s3-compatible-storage.md)
-- [Release Notes](https://github.com/reportportal/reportportal/releases)
-- [Docker Compose Configuration Reference](https://github.com/reportportal/reportportal/blob/develop/docker-compose.yml)
-
-## Summary
-
-For most Docker Compose users with filesystem storage:
-
-1. Update `.env` file with new versions (6.0.0)
-2. Run `docker compose up -d --remove-orphans`
-3. Login with `admin@reportportal.internal`
-4. Verify attachments work
-
-Total downtime: ~5-10 minutes (during migrations)
-
-Data migration: None needed for filesystem storage
+- Docker Compose does not copy objects and does not rewrite `attachment.file_id`. The copy in Option B is the only data move. Filesystem and `single` need none.
+- The analyzer looks for models at `<bucket>/analyzer/prj-<projectId>/` after the upgrade. Confirm one model; the compose file does not move it. On filesystem storage the models stay on the `analyzer-storage` volume at `FILESYSTEM_DEFAULT_PATH` (`/data/storage/analyzer`). `DATASTORE_PATH` does not point at that directory.
+- Leaving `ANALYZER_BINARYSTORE_TYPE` set makes service-auto-analyzer 6.0.0 log a deprecation warning on start. Remove the variable. The type in use is `DATASTORE_TYPE`.
+- 26.1 renames the built-in user in the database (`superadmin` becomes `admin@reportportal.internal`). Sign in with the new name. Accounts from LDAP or SAML are unchanged. API tokens remain valid.
+- Clients that called `/uat/sso/oauth/token` call `/api/sso/oauth/token` instead.
+- The plugin copy leaves the old and the new plugin jar versions side by side under `rp-bucket/rp-bucket/`. The page still loads. Remove the old jars once you no longer need the 26.0 copies.
+- `uat` or `index` still running means the stack was started without `--remove-orphans`. Run `docker compose up -d --remove-orphans` again.
