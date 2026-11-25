@@ -18,6 +18,8 @@
 
 > ElasticSearch to OpenSearch data migration isn't required.
 
+> ⚠️ **Changing the volume paths in steps 1 and 2 is optional.** The released [24.1](https://github.com/reportportal/reportportal/blob/24.1/docker-compose.yml) and [24.2](https://github.com/reportportal/reportportal/blob/24.2/docker-compose.yml) `docker-compose.yml` files use the named volumes `storage` and `postgres`. If you change the paths, stop ReportPortal and copy the existing data to the new paths first. Otherwise the services start with empty storage and an **empty database**.
+
 ## 1. Update storage volume paths
 
 Apply this change to the **API, UAT, Jobs, Analyzer and Analyzer Train** services in `docker-compose.yml`.
