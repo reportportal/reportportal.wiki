@@ -1,3 +1,5 @@
+> 🏠 [Docker Wiki home](https://github.com/reportportal/reportportal/wiki) · ☸️ Kubernetes/Helm version of this guide: [Migration-v25 in the Kubernetes Wiki](https://github.com/reportportal/kubernetes/wiki/Migration-v25)
+
 [![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/reportportal-io)](https://artifacthub.io/packages/search?repo=reportportal-io)
 [![Join Slack chat!](https://img.shields.io/badge/slack-join-brightgreen.svg)](https://slack.epmrpp.reportportal.io/)
 [![stackoverflow](https://img.shields.io/badge/reportportal-stackoverflow-orange.svg?style=flat)](http://stackoverflow.com/questions/tagged/reportportal)
@@ -194,3 +196,5 @@ docker compose -p reportportal up -d
 > ⚠️ **Note**: Using PostgreSQL 16 with 25.2 is not officially supported and may cause issues. It's recommended to complete the full migration to PostgreSQL 17.
 
 ---
+
+➡️ Next: [Migration v26](https://github.com/reportportal/reportportal/wiki/Migration-v26)

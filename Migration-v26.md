@@ -1,3 +1,5 @@
+> 🏠 [Docker Wiki home](https://github.com/reportportal/reportportal/wiki) · ☸️ Kubernetes/Helm version of this guide: [Migration-v26 in the Kubernetes Wiki](https://github.com/reportportal/kubernetes/wiki/Migration-v26)
+
 # Migration to 26.0.5
 
 <img alt="Component Update 26 0 5" src="https://github.com/user-attachments/assets/a6ca3552-ed26-4bb2-a19a-874197ebd6f6" />
@@ -151,3 +153,7 @@ Because OpenSearch was recreated with fresh volumes, the search indices must be 
 * Log into ReportPortal UI as a **Superadmin**.
 * Navigate to **Project Settings** → **Analyzer**.
 * Click **Generate Index** (or **Reindex All**) to populate OpenSearch with log data from PostgreSQL.
+
+---
+
+➡️ Next: [Migration v26.1 (26.0 → 26.1)](https://github.com/reportportal/reportportal/wiki/Migration-v26.1)

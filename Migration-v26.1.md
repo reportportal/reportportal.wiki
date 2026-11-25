@@ -1,3 +1,5 @@
+> 🏠 [Docker Wiki home](https://github.com/reportportal/reportportal/wiki) · ☸️ Kubernetes/Helm version of this guide: [Migration-v26.1 in the Kubernetes Wiki](https://github.com/reportportal/kubernetes/wiki/Migration-v26.1)
+
 # Migration from ReportPortal 26.0 to 26.1
 
 This guide is for administrators moving a Docker Compose installation from ReportPortal 26.0.7 to 26.1. Read [Breaking changes](#breaking-changes) first. Docker Compose does not copy objects and does not rewrite paths in PostgreSQL.

@@ -1,3 +1,5 @@
+> 🏠 [Docker Wiki home](https://github.com/reportportal/reportportal/wiki)
+
 This guide will walk you through backing up your current PostgreSQL database, removing existing containers and volumes, downloading the latest release, and restoring the PostgreSQL dump
 
 ## Step 0: Backup Postgres and Storage
