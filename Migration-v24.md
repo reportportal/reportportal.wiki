@@ -18,49 +18,46 @@
 
 > ElasticSearch to OpenSearch data migration isn't required.
 
-> ⚠️ **Changing the volume paths in steps 1 and 2 is optional.** The released [24.1](https://github.com/reportportal/reportportal/blob/24.1/docker-compose.yml) and [24.2](https://github.com/reportportal/reportportal/blob/24.2/docker-compose.yml) `docker-compose.yml` files use the named volumes `storage` and `postgres`. If you change the paths, stop ReportPortal and copy the existing data to the new paths first. Otherwise the services start with empty storage and an **empty database**.
+> ⚠️ The 24.1 and 24.2 `docker-compose.yml` files use `bitnami/rabbitmq` images that are no longer on Docker Hub. Replace `bitnami/` with `bitnamilegacy/` and keep the same tag, for example `bitnamilegacy/rabbitmq:3.12.2-debian-11-r8`.
 
-## 1. Update storage volume paths
+## 1. Point the 24.1 `docker-compose.yml` to your existing data
 
-Apply this change to the **API, UAT, Jobs, Analyzer and Analyzer Train** services in `docker-compose.yml`.
+The 24.1 file stores data in the named volumes `storage` and `postgres`. The files ReportPortal wrote through MinIO are read directly from the new storage path; no copy or conversion is needed. You only have to mount the place where your data is now:
 
-Before 24.1:
+| Upgrading from (default setup) | Your data is in | Action |
+| --- | --- | --- |
+| 5.7.x, 23.1.x (Linux/macOS) | Folders `./data/storage` and `./data/postgres` | Replace the named volumes with these folders (below) |
+| 5.7.x, 23.1.x, 23.2 (Windows) | Named volumes `minio` and `postgres` | Replace `storage` with `minio` (below) and add `minio:` under `volumes:` |
+| 23.2 (Linux/macOS) | Named volumes `storage` and `postgres` | Keep the volumes as they are |
+| Custom setup | Your own paths or volumes | Mount them the same way |
 
-```yaml
-volumes:
-  - storage:/data/storage
-```
+> ⚠️ If the mounts don't match your existing data, ReportPortal starts normally but **empty**: no launches, no attachments, default users. Named volumes are prefixed with the Compose project name, so use the same project name as before (for example `-p reportportal`).
 
-From 24.1:
-
-```yaml
-volumes:
-  - ./local_path_to_your_storage:/data/storage
-```
-
-## 2. Update the PostgreSQL volume path
-
-Before 24.1:
+**API, UAT, Jobs, Analyzer and Analyzer Train:**
 
 ```yaml
 volumes:
-  - postgres:/var/lib/postgresql/data
+  # - storage:/data/storage       # 24.1 default
+  - ./data/storage:/data/storage  # or minio:/data/storage on Windows
 ```
 
-From 24.1:
+**PostgreSQL:**
 
 ```yaml
 volumes:
-  - ./local_path_to_your_postgres_data:/var/lib/postgresql/data
+  # - postgres:/var/lib/postgresql/data       # 24.1 default
+  - ./data/postgres:/var/lib/postgresql/data  # Windows: keep postgres:/var/lib/postgresql/data
 ```
 
-## 3. Upgrade ReportPortal
+## 2. Upgrade ReportPortal
 
-Remove orphan containers during the upgrade with `--remove-orphans`:
+Remove orphan containers (MinIO, Elasticsearch) during the upgrade with `--remove-orphans`, and use your existing project name:
 
 ```bash
-docker compose up -d --force-recreate --remove-orphans
+docker compose -p reportportal up -d --force-recreate --remove-orphans
 ```
+
+Analyzer models trained before 24.1 aren't carried over. The analyzer trains new models from your data over time.
 
 # Migration to 24.2
 
@@ -92,8 +89,9 @@ docker compose -p reportportal up -d --force-recreate
 
 ## PostgreSQL note
 
-PostgreSQL 16 was introduced after 24.2 (in the `master` branch); upgrading PostgreSQL 12 → 16 is **not required** for 24.2.
-When you do upgrade, follow [Upgrading PostgreSQL for ReportPortal](https://github.com/reportportal/reportportal/wiki/Upgrading-PostgreSQL-for-ReportPortal).
+24.2 uses PostgreSQL 12; upgrading PostgreSQL is **not required** for 24.2.
+
+> ⚠️ The **24.2.2 and 24.2.3** `docker-compose.yml` files switch to PostgreSQL 16 (`bitnami/postgresql:16.6.0`, now `bitnamilegacy/postgresql:16.6.0`), which can't use the PostgreSQL 12 volume: the `postgres` container keeps restarting with `Permission denied`. Upgrade the database with a dump and restore as in [Migration v25 → PostgreSQL 12](https://github.com/reportportal/reportportal/wiki/Migration-v25#postgresql-12), using the 24.2.2 or 24.2.3 `docker-compose.yml` instead of the 25.1 one.
 
 ---
 
